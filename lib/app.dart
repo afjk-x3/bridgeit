@@ -5,6 +5,7 @@ import 'content/lexicon.dart';
 import 'content/models.dart';
 import 'progress/progress_store.dart';
 import 'progress/results_store.dart';
+import 'progress/sound_settings.dart';
 import 'report/answer_sender.dart';
 import 'screens/level1_screen.dart';
 import 'screens/level2_screen.dart';
@@ -20,6 +21,7 @@ class BridgeItApp extends StatelessWidget {
     required this.content,
     required this.progress,
     required this.results,
+    required this.sound,
     required this.writing,
     this.sender = const AnswerSender(),
   });
@@ -27,6 +29,7 @@ class BridgeItApp extends StatelessWidget {
   final GameContent content;
   final ProgressStore progress;
   final ResultsStore results;
+  final SoundSettings sound;
   final WritingTools writing;
   final AnswerSender sender;
 
@@ -39,6 +42,7 @@ class BridgeItApp extends StatelessWidget {
         Provider<AnswerSender>.value(value: sender),
         ChangeNotifierProvider<ProgressStore>.value(value: progress),
         ChangeNotifierProvider<ResultsStore>.value(value: results),
+        ChangeNotifierProvider<SoundSettings>.value(value: sound),
       ],
       child: MaterialApp(
         title: 'BridgeIt',

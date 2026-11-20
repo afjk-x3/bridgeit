@@ -8,6 +8,7 @@ import 'content/lexicon.dart';
 import 'content/models.dart';
 import 'progress/progress_store.dart';
 import 'progress/results_store.dart';
+import 'progress/sound_settings.dart';
 import 'screens/content_error_screen.dart';
 import 'theme/app_theme.dart';
 
@@ -22,6 +23,7 @@ Future<void> main() async {
         content: content,
         progress: ProgressStore(prefs, content.unlockCodes),
         results: ResultsStore(prefs),
+        sound: SoundSettings(prefs),
         writing: await loadWritingTools(rootBundle, content),
       ),
     );

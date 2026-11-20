@@ -154,7 +154,7 @@ Still unanswered: grade level, teacher-guided or self-paced, sound effects, appr
 
 - The place scene keeps the Canva "Map" button so students *may* view more places; the travelogue opens after the first. Ask whether they meant only one place.
 - A finished level can be replayed; the report keeps the **first** completed attempt.
-- Sound on/off button; montage Skip after one full pass; name/section max 40 characters.
+- Sound on/off button (built 21 November: `SoundSettings`, `SoundButton` in the level app bar, mutes by volume 0); montage Skip after one full pass (Next already does this, no separate button); name/section max 40 characters.
 - Typo fixes in the screens (PRD Section 9). The client never ticked them.
 - The welcome form line "Before we go, who is helping me today?" is our wording.
 - The code box stays visible while any level is locked, though Canva hides it on the first menu screen, so a teacher can always unlock early.

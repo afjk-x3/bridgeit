@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:provider/provider.dart';
 
+import '../progress/sound_settings.dart';
 import '../theme/app_theme.dart';
 
 /// Plays the Level 1 song. Without an asset, or if it cannot be loaded, it
@@ -38,6 +40,7 @@ class _SongPlayerState extends State<SongPlayer> with WidgetsBindingObserver {
   static const _tick = Duration(milliseconds: 100);
 
   AudioPlayer? _player;
+  late final SoundSettings _sound;
   final _subscriptions = <StreamSubscription<Object?>>[];
   Timer? _silentTimer;
   bool _loading = false;
@@ -51,6 +54,7 @@ class _SongPlayerState extends State<SongPlayer> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _sound = context.read<SoundSettings>()..addListener(_applyVolume);
     final path = widget.assetPath;
     if (path != null) {
       _loading = true;
@@ -62,11 +66,14 @@ class _SongPlayerState extends State<SongPlayer> with WidgetsBindingObserver {
     }
   }
 
+  void _applyVolume() => _player?.setVolume(_sound.volume);
+
   Future<void> _load(String path) async {
     final player = AudioPlayer();
     _player = player;
     try {
       await player.setAsset(path);
+      await player.setVolume(_sound.volume);
       _subscriptions
         ..add(player.positionStream.listen(_moved))
         ..add(player.playerStateStream.listen(_stateChanged));
@@ -141,6 +148,7 @@ class _SongPlayerState extends State<SongPlayer> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _sound.removeListener(_applyVolume);
     _silentTimer?.cancel();
     for (final subscription in _subscriptions) {
       subscription.cancel();

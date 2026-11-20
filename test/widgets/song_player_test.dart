@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:bridgeit/progress/sound_settings.dart';
 import 'package:bridgeit/widgets/song_player.dart';
 
 const _length = Duration(seconds: 2);
@@ -10,18 +13,28 @@ Widget _player({
   String? asset,
   ValueChanged<Duration>? onPosition,
   VoidCallback? onCompleted,
-}) => MaterialApp(
-  home: Scaffold(
-    body: SongPlayer(
-      assetPath: asset,
-      silentLength: _length,
-      onPosition: onPosition,
-      onCompleted: onCompleted,
+}) => ChangeNotifierProvider(
+  create: (_) => SoundSettings(_prefs),
+  child: MaterialApp(
+    home: Scaffold(
+      body: SongPlayer(
+        assetPath: asset,
+        silentLength: _length,
+        onPosition: onPosition,
+        onCompleted: onCompleted,
+      ),
     ),
   ),
 );
 
+late SharedPreferences _prefs;
+
 void main() {
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    _prefs = await SharedPreferences.getInstance();
+  });
+
   testWidgets('the player is a bare strip for the lyrics card to hold', (
     tester,
   ) async {

@@ -7,6 +7,7 @@ import 'package:bridgeit/content/content_repository.dart';
 import 'package:bridgeit/content/lexicon.dart';
 import 'package:bridgeit/progress/progress_store.dart';
 import 'package:bridgeit/progress/results_store.dart';
+import 'package:bridgeit/progress/sound_settings.dart';
 import 'package:bridgeit/report/answer_sender.dart';
 
 /// Records what would go to the share sheet, without touching the platform.
@@ -44,7 +45,7 @@ Future<void> pumpApp(
     if (!newStudent) ..._profile,
     ...prefs,
   });
-  final (content, progress, results, writing) = (await tester.runAsync(
+  final (content, progress, results, sound, writing) = (await tester.runAsync(
     () async {
       final content = await loadGameContent(rootBundle);
       final shared = await SharedPreferences.getInstance();
@@ -52,6 +53,7 @@ Future<void> pumpApp(
         content,
         ProgressStore(shared, content.unlockCodes),
         ResultsStore(shared),
+        SoundSettings(shared),
         await loadWritingTools(rootBundle, content),
       );
     },
@@ -61,6 +63,7 @@ Future<void> pumpApp(
       content: content,
       progress: progress,
       results: results,
+      sound: sound,
       writing: writing,
       sender: sender,
     ),

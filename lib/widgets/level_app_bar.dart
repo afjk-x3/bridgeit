@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 import 'journey_sheet.dart';
+import 'sound_button.dart';
 
 /// The bar on every level screen: back, the level's name and the map icon.
 /// [kicker] replaces the "LEVEL n" line; [dark] gives a navy bar.
@@ -37,11 +38,10 @@ AppBar levelAppBar(
       ],
     ),
     actions: [
-      if (journey)
-        const Padding(
-          padding: EdgeInsets.only(right: 16),
-          child: JourneyButton(),
-        ),
+      const SoundButton(),
+      const SizedBox(width: 8),
+      if (journey) const JourneyButton(),
+      const SizedBox(width: 16),
     ],
   );
 }

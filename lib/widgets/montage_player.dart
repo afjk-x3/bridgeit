@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:provider/provider.dart';
 
 import '../content/models.dart';
+import '../progress/sound_settings.dart';
 import '../theme/app_theme.dart';
 
 const _pictureTime = Duration(seconds: 4);
@@ -39,6 +41,7 @@ class _MontagePlayerState extends State<MontagePlayer>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   late final AnimationController _clock;
   AudioPlayer? _music;
+  late final SoundSettings _sound;
   int _index = 0;
   late bool _passed = widget.passed;
 
@@ -57,14 +60,18 @@ class _MontagePlayerState extends State<MontagePlayer>
           )
           ..addStatusListener(_pictureEnded)
           ..forward();
+    _sound = context.read<SoundSettings>()..addListener(_applyVolume);
     _playMusic();
   }
+
+  void _applyVolume() => _music?.setVolume(_sound.volume);
 
   Future<void> _playMusic() async {
     try {
       final player = AudioPlayer();
       _music = player;
       await player.setAsset(widget.musicAsset);
+      await player.setVolume(_sound.volume);
       await player.setLoopMode(LoopMode.all);
       if (mounted) player.play();
     } catch (_) {
@@ -96,6 +103,7 @@ class _MontagePlayerState extends State<MontagePlayer>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _sound.removeListener(_applyVolume);
     _clock.dispose();
     _music?.dispose();
     super.dispose();
