@@ -110,23 +110,45 @@ class BridgeScene extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            AspectRatio(
-              aspectRatio: _size.width / _size.height,
-              child: Semantics(
-                container: true,
-                explicitChildNodes: true,
-                label: _labels[state],
-                child: ClipRect(
-                  child: LayoutBuilder(
-                    builder: (context, box) {
-                      final s = box.maxWidth / _size.width;
-                      Rect at(double l, double t, double w, double h) =>
-                          Rect.fromLTWH(l * s, t * s, w * s, h * s);
-                      return Stack(
+            LayoutBuilder(
+              builder: (context, box) {
+                final s = box.maxWidth / _size.width;
+                final panelWidth = min(
+                  _halfEnd * s,
+                  (box.maxWidth - _gapSize.width) / 2,
+                );
+                final style = DefaultTextStyle.of(context).style
+                    .merge(_DeckClause.style);
+                final measure = TextPainter(
+                  textDirection: Directionality.of(context),
+                  textScaler: MediaQuery.textScalerOf(context),
+                );
+                double heightFor(String text) {
+                  measure.text = TextSpan(text: text, style: style);
+                  measure.layout(maxWidth: panelWidth - 2 * _DeckClause.inset);
+                  return measure.height;
+                }
+
+                final textHeight = max(heightFor(clause), heightFor(right));
+                measure.dispose();
+                final extra = max(
+                  0.0,
+                  (textHeight + 8) / s - (_slabBottom - _slabTop),
+                );
+                Rect at(double l, double t, double w, double h) =>
+                    Rect.fromLTWH(l * s, t * s, w * s, h * s);
+                return AspectRatio(
+                  aspectRatio: _size.width / (_size.height + extra),
+                  child: Semantics(
+                    container: true,
+                    explicitChildNodes: true,
+                    label: _labels[state],
+                    child: ClipRect(
+                      child: Stack(
                         children: [
                           Positioned.fill(
                             child: CustomPaint(
-                              painter: _BackPainter(complete, cracks),
+                              painter: _BackPainter(complete, cracks, extra),
                             ),
                           ),
                           for (final (i, side) in const [
@@ -137,7 +159,7 @@ class BridgeScene extends StatelessWidget {
                               Positioned.fromRect(
                                 rect: at(
                                   i == 0 ? 50 : 296,
-                                  _trussBottom,
+                                  _trussBottom + extra,
                                   44,
                                   _size.height - _trussBottom,
                                 ),
@@ -146,7 +168,7 @@ class BridgeScene extends StatelessWidget {
                                 ),
                               ),
                           for (final (i, pier) in piers.indexed)
-                            _pier(i + 1, pier, s),
+                            _pier(i + 1, pier, s, extra),
                           Positioned.fill(
                             child: BridgeWobble(
                               key: const ValueKey('wobble'),
@@ -166,7 +188,11 @@ class BridgeScene extends StatelessWidget {
                                       curve: Curves.easeIn,
                                       builder: (context, fall, _) =>
                                           CustomPaint(
-                                            painter: _DeckPainter(state, fall),
+                                            painter: _DeckPainter(
+                                              state,
+                                              fall,
+                                              extra,
+                                            ),
                                           ),
                                     ),
                                   ),
@@ -176,7 +202,7 @@ class BridgeScene extends StatelessWidget {
                                         0,
                                         _slabTop,
                                         _size.width,
-                                        _slabBottom - _slabTop,
+                                        _slabBottom + extra - _slabTop,
                                       ),
                                       child: Semantics(
                                         label: sentence,
@@ -185,12 +211,12 @@ class BridgeScene extends StatelessWidget {
                                           children: [
                                             _DeckClause(
                                               clause,
-                                              width: _halfEnd * s,
+                                              width: panelWidth,
                                             ),
                                             const Spacer(),
                                             _DeckClause(
                                               right,
-                                              width: _halfEnd * s,
+                                              width: panelWidth,
                                             ),
                                           ],
                                         ),
@@ -201,7 +227,9 @@ class BridgeScene extends StatelessWidget {
                                       left: 0,
                                       right: 0,
                                       top:
-                                          (_slabTop + _slabBottom) / 2 * s -
+                                          (_slabTop + _slabBottom + extra) /
+                                              2 *
+                                              s -
                                           _gapSize.height / 2,
                                       child: Center(
                                         child: SizedBox.fromSize(
@@ -212,18 +240,29 @@ class BridgeScene extends StatelessWidget {
                                         ),
                                       ),
                                     ),
-                                  _car(s, box.maxWidth),
+                                  _car(s, extra),
                                 ],
                               ),
                             ),
                           ),
                         ],
-                      );
-                    },
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+            if (state != BridgeState.broken)
+              ExcludeSemantics(
+                child: Text(
+                  sentence,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
               ),
-            ),
             if (piers.isNotEmpty) _Caption(piers),
           ],
         ),
@@ -231,13 +270,13 @@ class BridgeScene extends StatelessWidget {
     );
   }
 
-  Widget _pier(int n, BridgePier pier, double s) {
+  Widget _pier(int n, BridgePier pier, double s, double extra) {
     final single = piersNeeded == 1;
     final cx = single ? _size.width / 2 : _pierX[n] ?? _pierX[2]!;
     final width = (single ? _norPierWidth : _pierWidth) * s;
     return Positioned(
       left: cx * s - width / 2,
-      top: _trussBottom * s,
+      top: (_trussBottom + extra) * s,
       width: width,
       height: (_size.height - _trussBottom) * s,
       child: Container(
@@ -271,7 +310,7 @@ class BridgeScene extends StatelessWidget {
     );
   }
 
-  Widget _car(double s, double width) => Positioned(
+  Widget _car(double s, double extra) => Positioned(
     left: 0,
     right: 0,
     top: _slabTop * s - _carSize.height,
@@ -299,7 +338,9 @@ class BridgeScene extends StatelessWidget {
               return Transform.translate(
                 offset: Offset(
                   roll * (_halfEnd - _carStart - _carSize.width / 2) * s,
-                  Curves.easeIn.transform(fall) * (_carRestY - _deckTop) * s,
+                  Curves.easeIn.transform(fall) *
+                      (_carRestY + extra - _deckTop) *
+                      s,
                 ),
                 child: Transform.rotate(angle: fall * 0.9, child: car),
               );
@@ -478,6 +519,13 @@ class _BridgeWobbleState extends State<BridgeWobble>
 class _DeckClause extends StatelessWidget {
   const _DeckClause(this.text, {required this.width});
 
+  static const inset = 8.0;
+  static const style = TextStyle(
+    color: AppColors.card,
+    fontSize: 14,
+    fontWeight: FontWeight.w800,
+    height: 1.15,
+  );
   final String text;
   final double width;
 
@@ -486,20 +534,8 @@ class _DeckClause extends StatelessWidget {
     width: width,
     child: Center(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 6),
-        child: Text(
-          text,
-          textAlign: TextAlign.center,
-          maxLines: 2,
-          softWrap: true,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            color: AppColors.card,
-            fontSize: 14,
-            fontWeight: FontWeight.w800,
-            height: 1.15,
-          ),
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: inset),
+        child: Text(text, textAlign: TextAlign.center, style: style),
       ),
     ),
   );
@@ -521,12 +557,15 @@ class _PlacedWord extends StatelessWidget {
         border: Border.all(color: AppColors.correct, width: 3),
       ),
       // The piece keeps its comma once the bridge is built.
-      child: Text(
-        ', $word',
-        style: const TextStyle(
-          color: AppColors.cliff,
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          ', $word',
+          style: const TextStyle(
+            color: AppColors.cliff,
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+          ),
         ),
       ),
     );
@@ -574,7 +613,9 @@ class _Caption extends StatelessWidget {
 
 /// Everything that stays still: river, banks, cables, towers and footings.
 class _BackPainter extends CustomPainter {
-  _BackPainter(this.whole, this.cracks);
+  _BackPainter(this.whole, this.cracks, [this.extra = 0]);
+
+  final double extra;
 
   /// The deck is joined, so one cable spans the river.
   final bool whole;
@@ -585,7 +626,7 @@ class _BackPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.scale(size.width / _size.width);
-    final (w, h) = (_size.width, _size.height);
+    final (w, h) = (_size.width, _size.height + extra);
     final fill = Paint();
     final line = Paint()
       ..color = AppColors.ink
@@ -610,12 +651,15 @@ class _BackPainter extends CustomPainter {
       ..lineTo(w, 200)
       ..lineTo(0, 200)
       ..close();
+    canvas.save();
+    canvas.translate(0, extra);
     canvas.drawPath(hill, fill..color = AppColors.lightTeal);
     canvas.drawPath(hill, line..strokeWidth = 2);
     canvas.drawRect(
-      Rect.fromLTWH(0, 196, w, h - 196),
+      Rect.fromLTWH(0, 196, w, _size.height - 196),
       fill..color = AppColors.water,
     );
+    canvas.restore();
 
     // Stone bank walls with grassy tops.
     for (final wall in [
@@ -680,7 +724,7 @@ class _BackPainter extends CustomPainter {
 
     // Towers, then their footings in the river.
     for (final (i, x) in const [58.0, 304.0].indexed) {
-      final tower = Rect.fromLTWH(x, 6, 28, 190);
+      final tower = Rect.fromLTWH(x, 6, 28, 190 + extra);
       canvas.drawRect(tower, fill..color = AppColors.tower);
       canvas.drawRect(tower, line..strokeWidth = 3);
       line.strokeWidth = 2;
@@ -690,7 +734,12 @@ class _BackPainter extends CustomPainter {
         Rect.fromLTWH(x - 4, 2, 36, 8),
         fill..color = AppColors.ink,
       );
-      final footing = Rect.fromLTWH(x - 8, _trussBottom, 44, h - _trussBottom);
+      final footing = Rect.fromLTWH(
+        x - 8,
+        _trussBottom + extra,
+        44,
+        _size.height - _trussBottom,
+      );
       canvas.drawRect(footing, fill..color = AppColors.stone);
       canvas.drawRect(footing, line..strokeWidth = 3);
       if (cracks > i) _crack(canvas, footing);
@@ -699,7 +748,7 @@ class _BackPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_BackPainter old) =>
-      old.whole != whole || old.cracks != cracks;
+      old.whole != whole || old.cracks != cracks || old.extra != extra;
 
   /// A jagged split down the support, with a chip knocked out of its top.
   void _crack(Canvas canvas, Rect footing) {
@@ -735,10 +784,15 @@ class _BackPainter extends CustomPainter {
 /// The deck: whole once built, split with jagged ends while open, and tilting
 /// into the river by [fall] when broken.
 class _DeckPainter extends CustomPainter {
-  _DeckPainter(this.state, this.fall);
+  _DeckPainter(this.state, this.fall, [this.extra = 0]);
+
+  final double extra;
 
   final BridgeState state;
   final double fall;
+
+  double get slabBottom => _slabBottom + extra;
+  double get trussBottom => _trussBottom + extra;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -755,8 +809,8 @@ class _DeckPainter extends CustomPainter {
     }
 
     if (state == BridgeState.built) {
-      draw(Path()..addRect(Rect.fromLTRB(0, _slabTop, w, _slabBottom)));
-      draw(Path()..addRect(Rect.fromLTRB(0, _slabBottom, w, _trussBottom)));
+      draw(Path()..addRect(Rect.fromLTRB(0, _slabTop, w, slabBottom)));
+      draw(Path()..addRect(Rect.fromLTRB(0, slabBottom, w, trussBottom)));
       _truss(canvas, 0, w);
       return;
     }
@@ -776,25 +830,27 @@ class _DeckPainter extends CustomPainter {
         Path()
           ..moveTo(0, _slabTop)
           ..lineTo(_halfEnd, _slabTop)
-          ..lineTo(_halfEnd - 6, 134)
-          ..lineTo(_halfEnd + 2, 150)
-          ..lineTo(_halfEnd - 6, 166)
-          ..lineTo(_halfEnd, _slabBottom)
-          ..lineTo(0, _slabBottom)
+          ..lineTo(_halfEnd - 6, 134 + extra * .25)
+          ..lineTo(_halfEnd + 2, 150 + extra * .5)
+          ..lineTo(_halfEnd - 6, 166 + extra * .75)
+          ..lineTo(_halfEnd, slabBottom)
+          ..lineTo(0, slabBottom)
           ..close(),
       );
       draw(
         Path()
-          ..moveTo(0, _slabBottom)
-          ..lineTo(_halfEnd, _slabBottom)
-          ..lineTo(_halfEnd - 4, _trussBottom)
-          ..lineTo(0, _trussBottom)
+          ..moveTo(0, slabBottom)
+          ..lineTo(_halfEnd, slabBottom)
+          ..lineTo(_halfEnd - 4, trussBottom)
+          ..lineTo(0, trussBottom)
           ..close(),
       );
       _truss(canvas, 0, _halfEnd - 6);
       canvas.restore();
     }
 
+    canvas.save();
+    canvas.translate(0, extra);
     // Rubble in the gap, and splashes where it fell.
     for (final stone in [
       [
@@ -825,13 +881,14 @@ class _DeckPainter extends CustomPainter {
         splash,
       );
     }
+    canvas.restore();
   }
 
   void _truss(Canvas canvas, double from, double to) {
-    final zig = Path()..moveTo(from, _trussBottom);
+    final zig = Path()..moveTo(from, trussBottom);
     var up = true;
     for (var x = from + 12; x <= to; x += 12, up = !up) {
-      zig.lineTo(x, up ? _slabBottom : _trussBottom);
+      zig.lineTo(x, up ? slabBottom : trussBottom);
     }
     canvas.drawPath(
       zig,
@@ -844,7 +901,7 @@ class _DeckPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_DeckPainter old) =>
-      old.state != state || old.fall != fall;
+      old.state != state || old.fall != fall || old.extra != extra;
 }
 
 class _CarPainter extends CustomPainter {

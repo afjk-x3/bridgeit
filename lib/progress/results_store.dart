@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../content/models.dart';
+
 class Profile {
   const Profile({required this.name, required this.section});
 
@@ -15,11 +17,13 @@ class Profile {
 class Level2Resume {
   const Level2Resume({
     required this.bridgeIndex,
+    this.bridgeId,
     required this.written,
     this.stats = const [],
   });
 
   final int bridgeIndex;
+  final String? bridgeId;
   final List<List<String>> written;
 
   /// Each bridge's numbers for the report, one map per bridge so far.
@@ -51,6 +55,36 @@ class ResultsStore extends ChangeNotifier {
 
   Profile? get profile => _profile;
 
+  /// Legacy saves use FANBOYS order. New installations sample uniformly
+  /// from the other permutations and keep that draw across replays.
+  Future<List<String>> level2Order({required bool completed}) async {
+    const key = 'level2_order_v1';
+    bool valid(List<String> ids) =>
+        ids.length == fanboys.length && ids.toSet().containsAll(fanboys);
+
+    final saved = _prefs.get(key);
+    if (saved is List && saved.every((id) => id is String)) {
+      final ids = saved.cast<String>();
+      if (valid(ids)) return ids;
+    }
+
+    final resume = level2Resume;
+    final recorded = [
+      for (final row in resume?.stats ?? const <Map<String, dynamic>>[])
+        if (row['conjunction'] is String) row['conjunction'] as String,
+    ];
+    final order = valid(recorded) ? recorded : [...fanboys];
+    if (resume == null && !completed && !results.containsKey('2')) {
+      do {
+        order.shuffle();
+      } while (listEquals(order, fanboys));
+    }
+    if (!await _prefs.setStringList(key, order)) {
+      throw StateError('Could not save the bridge order.');
+    }
+    return order;
+  }
+
   /// A corrupt value reads as a fresh start.
   Level2Resume? get level2Resume {
     final raw = _prefs.getString(_level2Key);
@@ -59,6 +93,7 @@ class ResultsStore extends ChangeNotifier {
       final json = jsonDecode(raw) as Map<String, dynamic>;
       return Level2Resume(
         bridgeIndex: json['bridgeIndex'] as int,
+        bridgeId: json['bridgeId'] as String?,
         written: [
           for (final bridge in json['written'] as List)
             [for (final sentence in bridge as List) sentence as String],
@@ -77,6 +112,7 @@ class ResultsStore extends ChangeNotifier {
     _level2Key,
     jsonEncode({
       'bridgeIndex': resume.bridgeIndex,
+      if (resume.bridgeId != null) 'bridgeId': resume.bridgeId,
       'written': resume.written,
       'stats': resume.stats,
     }),

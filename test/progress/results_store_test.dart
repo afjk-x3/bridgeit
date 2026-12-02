@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:bridgeit/progress/results_store.dart';
+import 'package:bridgeit/content/models.dart';
 
 Future<ResultsStore> _store(Map<String, Object> prefs) async {
   SharedPreferences.setMockInitialValues(prefs);
@@ -9,6 +10,64 @@ Future<ResultsStore> _store(Map<String, Object> prefs) async {
 }
 
 void main() {
+  test(
+    'new orders contain every bridge once and survive reload and replay',
+    () async {
+      for (var i = 0; i < 32; i++) {
+        final store = await _store({});
+        final order = await store.level2Order(completed: false);
+        expect(order, unorderedEquals(fanboys));
+        expect(order, isNot(orderedEquals(fanboys)));
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.reload();
+        await store.clearLevel2Resume();
+        expect(await ResultsStore(prefs).level2Order(completed: true), order);
+      }
+    },
+  );
+
+  test(
+    'legacy progress and completed results retain their original order',
+    () async {
+      for (final seed in [
+        {
+          'level2_resume_v1':
+              '{"bridgeIndex":3,"written":[["Existing response."]]}',
+        },
+        {'results_v1': '{"2":{"bridges":[]}}'},
+      ]) {
+        final store = await _store(seed);
+        expect(await store.level2Order(completed: false), fanboys);
+      }
+      expect(await (await _store({})).level2Order(completed: true), fanboys);
+    },
+  );
+
+  test(
+    'invalid order recovers the sequence recorded with student work',
+    () async {
+      final store = await _store({'level2_order_v1': List.filled(7, 'and')});
+      final order = fanboys.reversed.toList();
+      await store.saveLevel2Resume(
+        Level2Resume(
+          bridgeIndex: 2,
+          bridgeId: order[2],
+          written: [
+            [],
+            [],
+            ['Existing response.'],
+          ],
+          stats: [
+            for (final id in order) {'conjunction': id},
+          ],
+        ),
+      );
+      expect(await store.level2Order(completed: false), order);
+      expect(store.level2Resume!.bridgeId, order[2]);
+      expect(store.level2Resume!.written[2], ['Existing response.']);
+    },
+  );
+
   test('starts with no profile', () async {
     expect((await _store({})).profile, isNull);
   });

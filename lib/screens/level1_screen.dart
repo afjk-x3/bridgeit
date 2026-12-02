@@ -35,13 +35,14 @@ class _Level1ScreenState extends State<Level1Screen> {
   final _clock = LevelClock();
   _Step _step = _Step.intro;
   int _plays = 0;
-  int _line = 0;
+  late int _line;
   bool _songEnded = false;
 
   @override
   void initState() {
     super.initState();
     _content = context.read<GameContent>().level1;
+    _line = activeLine(_content.lyrics, 0);
     _required = context.read<ProgressStore>().isCompleted(1)
         ? 0
         : _content.playsRequired;
@@ -57,7 +58,8 @@ class _Level1ScreenState extends State<Level1Screen> {
 
   void _go(_Step step) => setState(() {
     _step = step;
-    _line = 0;
+    _line = activeLine(_content.lyrics, 0);
+    _songEnded = false;
   });
 
   void _positionChanged(Duration position) {
@@ -160,7 +162,8 @@ class _Level1ScreenState extends State<Level1Screen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (lyrics[_line].image case final image?) ...[
+                    if ((_line < 0 ? null : lyrics[_line].image)
+                        case final image?) ...[
                       SvgPicture.asset(
                         image,
                         height: 96,
@@ -168,13 +171,14 @@ class _Level1ScreenState extends State<Level1Screen> {
                       ),
                       const SizedBox(height: 8),
                     ],
-                    Text(
-                      lyrics[_line].text,
-                      key: const ValueKey('lyric-now'),
-                      style: text.titleLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
+                    if (_line >= 0)
+                      Text(
+                        lyrics[_line].text,
+                        key: const ValueKey('lyric-now'),
+                        style: text.titleLarge?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                    ),
                     const SizedBox(height: 8),
                     for (final line in lyrics.skip(_line + 1).take(2))
                       Padding(

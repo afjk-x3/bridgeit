@@ -92,9 +92,12 @@ class _Level2ScreenState extends State<Level2Screen> {
   late final Level2Content _content;
   late final Map<String, List<QuickFact>> _quickFacts;
   late final WritingTools _writing;
-  late final List<List<String>> _written;
+  late final Future<void> _ready;
+  late final List<String> _order;
+  final _written = <String, List<String>>{};
+  late final Map<String, Bridge> _byConjunction;
   // Each bridge's numbers for the report.
-  late final List<Map<String, dynamic>> _stats;
+  final _stats = <String, Map<String, dynamic>>{};
   final _clock = LevelClock();
   // This bridge's time from before the clock started.
   int _earlierMs = 0;
@@ -112,13 +115,14 @@ class _Level2ScreenState extends State<Level2Screen> {
   // Passed, but a clause couldn't be confirmed.
   bool _unsure = false;
 
-  Bridge get _bridge => _content.bridges[_index];
+  String get _id => _order[_index];
+  Bridge get _bridge => _byConjunction[_id]!;
 
   static String _triesLeft(int n) => '$n ${n == 1 ? 'try' : 'tries'} left';
   bool get _placedWrong =>
       _placed != null && _round.triedWrong.contains(_placed!.toLowerCase());
   List<QuickFact> get _facts => _quickFacts[_bridge.conjunction] ?? const [];
-  List<String> get _foundations => _written[_index];
+  List<String> get _foundations => _written[_id]!;
 
   /// The written sentences as piers: the first uses the conjunction, the
   /// second the Quick Facts word it was written with.
@@ -135,6 +139,10 @@ class _Level2ScreenState extends State<Level2Screen> {
   @override
   void initState() {
     super.initState();
+    _ready = _load();
+  }
+
+  Future<void> _load() async {
     final game = context.read<GameContent>();
     _content = game.level2;
     _quickFacts = game.quickFacts;
@@ -142,27 +150,38 @@ class _Level2ScreenState extends State<Level2Screen> {
       for (final pair in game.level1.matchIt) pair.conjunction: pair.function,
     };
     _writing = context.read<WritingTools>();
-    _written = [for (final _ in _content.bridges) <String>[]];
-    _stats = [
-      for (final bridge in _content.bridges)
-        {
-          'conjunction': bridge.conjunction,
-          'wrongTries': 0,
-          'collapses': 0,
-          'activeMs': 0,
-          'sentences': <Map<String, dynamic>>[],
-        },
-    ];
-    final resume = context.read<ResultsStore>().level2Resume;
-    if (resume != null && resume.bridgeIndex < _content.bridges.length) {
-      _index = resume.bridgeIndex;
-      for (var i = 0; i < resume.written.length; i++) {
-        if (i < _written.length) _written[i].addAll(resume.written[i]);
+    final store = context.read<ResultsStore>();
+    _order = await store.level2Order(
+      completed: context.read<ProgressStore>().isCompleted(2),
+    );
+    if (!mounted) return;
+    _byConjunction = {for (final b in _content.bridges) b.conjunction: b};
+    final resume = store.level2Resume;
+    for (final id in _order) {
+      _written[id] = [];
+      _stats[id] = {
+        'conjunction': id,
+        'wrongTries': 0,
+        'collapses': 0,
+        'activeMs': 0,
+        'sentences': <Map<String, dynamic>>[],
+      };
+    }
+    if (resume != null &&
+        resume.bridgeIndex >= 0 &&
+        resume.bridgeIndex < _order.length) {
+      for (final (position, id) in _order.indexed) {
+        final row = resume.stats.elementAtOrNull(position);
+        final savedId = row?['conjunction'] ?? id;
+        if (!_byConjunction.containsKey(savedId)) continue;
+        _written[savedId]!.addAll(
+          resume.written.elementAtOrNull(position) ?? [],
+        );
+        if (row != null) _stats[savedId as String] = row;
       }
-      for (var i = 0; i < resume.stats.length; i++) {
-        if (i < _stats.length) _stats[i] = resume.stats[i];
-      }
-      _earlierMs = _stats[_index]['activeMs'] as int;
+      final active = _order.indexOf(resume.bridgeId ?? '');
+      _index = active >= 0 ? active : resume.bridgeIndex;
+      _earlierMs = _stats[_id]!['activeMs'] as int;
       _step = _Step.build;
     }
     _round = _newRound();
@@ -190,15 +209,20 @@ class _Level2ScreenState extends State<Level2Screen> {
       : _Step.sturdy;
 
   void _count(String stat) =>
-      _stats[_index][stat] = (_stats[_index][stat] as int) + 1;
+      _stats[_id]![stat] = (_stats[_id]![stat] as int) + 1;
 
   void _recordTime() =>
-      _stats[_index]['activeMs'] = _earlierMs + _clock.elapsedMs;
+      _stats[_id]!['activeMs'] = _earlierMs + _clock.elapsedMs;
 
   Future<void> _save() {
     _recordTime();
     return context.read<ResultsStore>().saveLevel2Resume(
-      Level2Resume(bridgeIndex: _index, written: _written, stats: _stats),
+      Level2Resume(
+        bridgeIndex: _index,
+        bridgeId: _id,
+        written: [for (final id in _order) _written[id]!],
+        stats: [for (final id in _order) _stats[id]!],
+      ),
     );
   }
 
@@ -227,6 +251,7 @@ class _Level2ScreenState extends State<Level2Screen> {
           _placed = null;
       }
     });
+    if (_lastWrong != null) _save();
   }
 
   void _tryAgain() => setState(() {
@@ -238,7 +263,7 @@ class _Level2ScreenState extends State<Level2Screen> {
   List<String> get _forbidden => [
     '${_bridge.left}, ${_bridge.conjunction} ${_bridge.right}',
     ..._bridge.examples,
-    for (final sentences in _written) ...sentences,
+    for (final sentences in _written.values) ...sentences,
   ];
 
   String? _submit(String text, String word, WordRule rule) {
@@ -253,7 +278,7 @@ class _Level2ScreenState extends State<Level2Screen> {
       case Failed(:final reason):
         return checkMessage(reason, word, rule);
       case Passed(:final unsureClause):
-        (_stats[_index]['sentences'] as List).add({
+        (_stats[_id]!['sentences'] as List).add({
           'text': text.trim(),
           'attempts': _attempts,
           'spellingWarnings': _writing.spelling.check(text).length,
@@ -287,7 +312,9 @@ class _Level2ScreenState extends State<Level2Screen> {
     if (_index == _content.bridges.length - 1) {
       final results = context.read<ResultsStore>();
       final progress = context.read<ProgressStore>();
-      await results.saveResult(2, {'bridges': _stats});
+      await results.saveResult(2, {
+        'bridges': [for (final id in _order) _stats[id]!],
+      });
       await progress.markCompleted(2);
       await results.clearLevel2Resume();
       if (mounted) setState(() => _step = _Step.done);
@@ -314,7 +341,27 @@ class _Level2ScreenState extends State<Level2Screen> {
       : BridgeState.open;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => FutureBuilder<void>(
+    future: _ready,
+    builder: (context, snapshot) {
+      if (snapshot.hasError) {
+        return Scaffold(
+          appBar: levelAppBar(context, 2, 'Building Bridges'),
+          body: const Center(
+            child: Text(
+              'Could not load bridge progress. Please reopen Level 2.',
+            ),
+          ),
+        );
+      }
+      if (snapshot.connectionState != ConnectionState.done) {
+        return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      }
+      return _level();
+    },
+  );
+
+  Widget _level() {
     return Scaffold(
       appBar: switch (_step) {
         // The story and the level's end are not about one bridge.
@@ -515,8 +562,8 @@ class _Level2ScreenState extends State<Level2Screen> {
               checklistWord: conjunction,
               hint: [
                 describeWord(conjunction, _functions[conjunction] ?? ''),
-                if (_bridge.examples.isNotEmpty)
-                  'Another example: ${_bridge.examples.first}',
+                for (final example in _bridge.examples)
+                  'Another example: $example',
               ].join(' '),
               onSubmit: (text) => _submit(text, conjunction, WordRule.fanboys),
             ),

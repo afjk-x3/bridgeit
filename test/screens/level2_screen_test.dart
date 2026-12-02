@@ -1,4 +1,8 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
@@ -7,6 +11,7 @@ import 'package:bridgeit/game/sentence_checker.dart';
 import 'package:bridgeit/progress/progress_store.dart';
 import 'package:bridgeit/progress/results_store.dart';
 import 'package:bridgeit/screens/level2_screen.dart';
+import 'package:bridgeit/report/answer_report.dart';
 import 'package:bridgeit/widgets/bridge_scene.dart';
 import 'package:bridgeit/widgets/conjunction_piece.dart';
 import 'package:bridgeit/widgets/writing_panel.dart';
@@ -35,6 +40,7 @@ Future<void> _open(
     tester,
     prefs: {
       'unlocked_levels': ['2'],
+      if (!prefs.containsKey('level2_resume_v1')) 'level2_order_v1': fanboys,
       ...prefs,
     },
   );
@@ -55,7 +61,15 @@ GameContent _game(WidgetTester tester) =>
 Bridge _first(WidgetTester tester) => _game(tester).level2.bridges.first;
 
 Future<void> _tap(WidgetTester tester, String text) async {
-  await tester.ensureVisible(find.text(text));
+  final target = find.text(text);
+  if (target.evaluate().isEmpty) {
+    await tester.scrollUntilVisible(
+      target,
+      150,
+      scrollable: find.byType(Scrollable).first,
+    );
+  }
+  await tester.ensureVisible(target);
   await tester.pumpAndSettle();
   await tester.tap(find.text(text));
   await tester.pumpAndSettle();
@@ -70,7 +84,16 @@ Future<void> _tryPiece(WidgetTester tester, String word) async {
 }
 
 Future<void> _write(WidgetTester tester, String text) async {
-  await tester.enterText(find.byType(TextField), text);
+  final field = find.byType(TextField);
+  if (field.evaluate().isEmpty) {
+    await tester.scrollUntilVisible(
+      field,
+      160,
+      scrollable: find.byType(Scrollable).first,
+    );
+  }
+  await tester.ensureVisible(field);
+  await tester.enterText(field, text);
   await tester.pump();
   await _tap(tester, 'Submit');
 }
@@ -90,9 +113,11 @@ String _similar(int i, QuickFact fact) {
 }
 
 /// Plays one bridge from the tray to the far cliff.
-Future<void> _playBridge(WidgetTester tester, int i) async {
+Future<void> _playBridge(WidgetTester tester, int i, {String? id}) async {
   final game = _game(tester);
-  final bridge = game.level2.bridges[i];
+  final bridge = id == null
+      ? game.level2.bridges[i]
+      : game.level2.bridges.singleWhere((b) => b.conjunction == id);
   await _tryPiece(tester, bridge.conjunction);
   await _tap(tester, 'Strengthen the Bridge');
   await _write(tester, _sentence(i, bridge.conjunction));
@@ -258,10 +283,9 @@ void main() {
 
     await _write(tester, 'bad');
 
-    expect(
-      find.textContaining('Another example: ${bridge.examples.first}'),
-      findsOneWidget,
-    );
+    for (final example in bridge.examples) {
+      expect(find.textContaining('Another example: $example'), findsOneWidget);
+    }
     await tester.enterText(find.byType(TextField), 'bad, more');
     await tester.pump();
     expect(find.textContaining('Another example:'), findsOneWidget);
@@ -339,9 +363,13 @@ void main() {
     await _tryPiece(tester, 'for');
     await _tap(tester, 'Strengthen the Bridge');
 
-    await _write(tester, bridge.examples.first);
-
-    expect(find.textContaining("Don't copy"), findsOneWidget);
+    for (final sample in [
+      '${bridge.left}, ${bridge.conjunction} ${bridge.right}',
+      ...bridge.examples,
+    ]) {
+      await _write(tester, sample);
+      expect(find.textContaining("Don't copy"), findsOneWidget);
+    }
   });
 
   testWidgets('sentences become foundations and Quick Facts follow '
@@ -418,6 +446,56 @@ void main() {
     );
   });
 
+  for (final index in [0, 1, 3, 5, 6]) {
+    testWidgets(
+      'Quick Facts bridge ${index + 1} keeps references and input accessible',
+      (tester) async {
+        const accepted =
+            'The students stayed inside the classroom after lunch while the rain fell outside.';
+        await _open(
+          tester,
+          prefs: {
+            'level2_resume_v1': jsonEncode({
+              'bridgeIndex': index,
+              'written': [
+                for (var i = 0; i < index; i++) [],
+                [accepted],
+              ],
+            }),
+          },
+        );
+        tester.view.physicalSize = const Size(320, 640);
+        tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await tester.pumpAndSettle();
+        final game = _game(tester);
+        final bridge = game.level2.bridges[index];
+        final original =
+            '${bridge.left}, ${bridge.conjunction} ${bridge.right}';
+        for (final fact in game.quickFacts[bridge.conjunction]!) {
+          expect(find.text(fact.word), findsOneWidget);
+        }
+        await tester.scrollUntilVisible(
+          find.text(original),
+          120,
+          scrollable: find.byType(Scrollable).first,
+        );
+        expect(find.text(original), findsOneWidget);
+        expect(_inCaption(accepted), findsOneWidget);
+        tester.view.viewInsets = const FakeViewPadding(bottom: 235);
+        await tester.pumpAndSettle();
+        await _write(tester, 'A sentence without a Quick Facts word.');
+        final feedback = find.textContaining(
+          'Use one of the words from Quick Facts',
+        );
+        await tester.ensureVisible(feedback);
+        await tester.pumpAndSettle();
+        expect(feedback.hitTestable(), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
   testWidgets('nor has one sentence only', (tester) async {
     await _open(
       tester,
@@ -435,14 +513,17 @@ void main() {
   testWidgets('all 7 bridges take 12 sentences and finish the level', (
     tester,
   ) async {
-    await _openBridge(tester);
+    final order = fanboys.reversed.toList();
+    await _open(tester, prefs: {'level2_order_v1': order});
+    await _tap(tester, 'Next');
     final progress = tester
         .element(find.byType(Level2Screen))
         .read<ProgressStore>();
 
     for (var i = 0; i < 7; i++) {
       expect(_inBar('LEVEL 2 · BRIDGE ${i + 1} OF 7'), findsOneWidget);
-      await _playBridge(tester, i);
+      if (i == 0) await _tryPiece(tester, 'for');
+      await _playBridge(tester, i, id: order[i]);
     }
 
     expect(find.text(_done), findsOneWidget);
@@ -456,7 +537,22 @@ void main() {
     expect(bridges, hasLength(7));
     final sentences = bridges.expand((b) => (b as Map)['sentences'] as List);
     expect(sentences, hasLength(12));
-    expect((bridges.first as Map)['conjunction'], 'for');
+    expect(bridges.map((b) => b['conjunction']), order);
+    final lines = reportLines(
+      null,
+      results.results,
+      DateTime(2026),
+    ).map((line) => line.$2).toList();
+    for (final (i, id) in order.indexed) {
+      final start = lines.indexOf("Bridge '$id'");
+      expect(start, greaterThanOrEqualTo(0));
+      expect(lines[start + 1], startsWith('Wrong tries: ${i == 0 ? 1 : 0},'));
+      expect(lines[start + 2], '"${_sentence(i, id)}"');
+    }
+    final pdf = await tester.runAsync(
+      () => buildAnswerReport(null, results.results, DateTime(2026)),
+    );
+    expect(ascii.decode(pdf!.sublist(0, 5)), '%PDF-');
     expect((sentences.first as Map)['attempts'], 1);
   });
 
@@ -512,6 +608,33 @@ void main() {
     expect(_inBar('LEVEL 2 · BRIDGE 2 OF 7'), findsOneWidget);
   });
 
+  testWidgets('shuffled writing resumes with its foundations and report row', (
+    tester,
+  ) async {
+    final order = ['and', 'nor', 'yet', 'for', 'so', 'but', 'or'];
+    await _open(tester, prefs: {'level2_order_v1': order});
+    await _tap(tester, 'Next');
+    await _playBridge(tester, 0, id: 'and');
+    await _tryPiece(tester, 'so');
+    await _tryPiece(tester, 'nor');
+    await _tap(tester, 'Strengthen the Bridge');
+    final sentence = _sentence(1, 'nor');
+    await _write(tester, sentence);
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    await _tap(tester, 'Building Bridges');
+    expect(_inBar('LEVEL 2 · BRIDGE 2 OF 7'), findsOneWidget);
+    expect(_inCaption(sentence), findsOneWidget);
+    expect(find.text(_sturdy), findsOneWidget);
+    final resume = tester
+        .element(find.byType(Level2Screen))
+        .read<ResultsStore>()
+        .level2Resume!;
+    expect(resume.bridgeId, 'nor');
+    final row = resume.stats.singleWhere((r) => r['conjunction'] == 'nor');
+    expect(row['wrongTries'], 1);
+    expect(row['sentences'].single['text'], sentence);
+  });
   testWidgets('a student continues after an accepted sentence', (tester) async {
     await _open(
       tester,
@@ -530,6 +653,119 @@ void main() {
 
     expect(find.textContaining('Oh no! The bridge is broken'), findsOneWidget);
   });
+
+  for (var i = 0; i < 7; i++) {
+    testWidgets('bridge ${i + 1} wraps fully on a small phone at 200%', (
+      tester,
+    ) async {
+      final font = rootBundle.load('assets/fonts/Nunito-Variable.ttf');
+      await (FontLoader('Nunito')..addFont(font)).load();
+      await _open(
+        tester,
+        prefs: {'level2_resume_v1': '{"bridgeIndex":$i,"written":[]}'},
+      );
+      tester.view.physicalSize = const Size(320, 640);
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await tester.pumpAndSettle();
+      final bridge = _game(tester).level2.bridges[i];
+
+      Future<void> read(String text) async {
+        final label = find.text(text);
+        if (label.evaluate().isEmpty) {
+          await tester.scrollUntilVisible(
+            label,
+            160,
+            scrollable: find.byType(Scrollable).first,
+          );
+        }
+        await tester.ensureVisible(label);
+        await tester.pumpAndSettle();
+        final paragraph = tester.renderObject<RenderParagraph>(label);
+        expect(paragraph.didExceedMaxLines, isFalse);
+        expect(tester.getRect(label).width, lessThanOrEqualTo(320));
+        // Scrolling brings the last line into view even for a tall caption.
+        await Scrollable.ensureVisible(tester.element(label), alignment: 1);
+        await tester.pumpAndSettle();
+        final end = paragraph
+            .getBoxesForSelection(
+              TextSelection(
+                baseOffset: text.length - 1,
+                extentOffset: text.length,
+              ),
+            )
+            .last;
+        final point = paragraph.localToGlobal(end.toRect().center);
+        expect(tester.getRect(label).contains(point), isTrue);
+        expect(
+          tester.getRect(find.byType(Scrollable).first).contains(point),
+          isTrue,
+        );
+      }
+
+      expect(find.byTooltip('Sound on'), findsNothing);
+      expect(find.byTooltip('Sound off'), findsNothing);
+      for (final clause in [bridge.left, bridge.right]) {
+        final label = find.text(clause);
+        final paragraph = tester.renderObject<RenderParagraph>(label);
+        expect(paragraph.didExceedMaxLines, isFalse);
+        final lastGlyph = paragraph
+            .getBoxesForSelection(
+              TextSelection(
+                baseOffset: clause.length - 1,
+                extentOffset: clause.length,
+              ),
+            )
+            .last
+            .toRect();
+        expect(
+          (Offset.zero & paragraph.size).contains(lastGlyph.center),
+          isTrue,
+        );
+        expect(tester.getRect(label).overlaps(tester.getRect(_gap)), isFalse);
+      }
+      await read('${bridge.left}, _____ ${bridge.right}');
+      final wrong = bridge.hints.keys.first;
+      Future<void> choose(String word) async {
+        await tester.tap(_piece(word));
+        await tester.pump();
+        await tester.ensureVisible(_gap);
+        await tester.pumpAndSettle();
+        await tester.tap(_gap);
+        await tester.pump();
+        final tile = find.descendant(of: _gap, matching: find.text(', $word'));
+        final glyphs = tester.renderObject<RenderParagraph>(tile);
+        final last = glyphs
+            .getBoxesForSelection(
+              TextSelection(
+                baseOffset: word.length + 1,
+                extentOffset: word.length + 2,
+              ),
+            )
+            .last;
+        expect(
+          tester
+              .getRect(_gap)
+              .contains(glyphs.localToGlobal(last.toRect().center)),
+          isTrue,
+        );
+        await _tap(tester, 'Cross the bridge');
+      }
+
+      await choose(wrong);
+      await read(bridge.hints[wrong]!);
+      await choose(bridge.conjunction);
+      await read('That is correct! ${bridge.explanation}');
+      await _tap(tester, 'Strengthen the Bridge');
+      await _tap(tester, 'Submit');
+      final exampleHint = tester
+          .widget<Text>(find.textContaining(bridge.examples.last))
+          .data!;
+      expect(exampleHint, contains(bridge.examples.first));
+      await read(exampleHint);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('every step fits a 360x640 phone', (tester) async {
     await _open(tester);

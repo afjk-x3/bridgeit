@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
@@ -29,7 +30,7 @@ Future<void> _openLevel(
   WidgetTester tester, {
   Map<String, Object> prefs = const {},
 }) async {
-  await pumpApp(tester, prefs: prefs);
+  await pumpApp(tester, silentSong: true, prefs: prefs);
   await openMenu(tester);
   await tester.tap(find.text('Conjunction Theme Song'));
   await tester.pumpAndSettle();
@@ -106,12 +107,42 @@ void main() {
     await _openLevel(tester);
     final lyrics = _content(tester).lyrics;
     Text now() => tester.widget<Text>(find.byKey(const ValueKey('lyric-now')));
-    expect(now().data, lyrics.first.text);
+    if (lyrics.first.startMs > 0) {
+      expect(find.byKey(const ValueKey('lyric-now')), findsNothing);
+    } else {
+      expect(now().data, lyrics.first.text);
+    }
 
-    await tester.pump(Duration(milliseconds: lyrics[2].startMs));
+    await tester.tap(find.byTooltip('Sound on'));
+    await tester.pump(Duration(milliseconds: lyrics[2].startMs + 100));
+    expect(find.byTooltip('Sound off'), findsOneWidget);
+    expect(find.text('0/3'), findsOneWidget);
 
     expect(now().data, lyrics[2].text);
     expect(find.text(lyrics[3].text), findsOneWidget);
+  });
+
+  testWidgets('each lyric wraps on a small phone at large text size', (
+    tester,
+  ) async {
+    final font = rootBundle.load('assets/fonts/Nunito-Variable.ttf');
+    await (FontLoader('Nunito')..addFont(font)).load();
+    await _openLevel(tester);
+    await tester.tap(find.byTooltip('Pause'));
+    tester.view.physicalSize = const Size(360, 640);
+    tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final song = tester.widget<SongPlayer>(find.byType(SongPlayer));
+    for (final line in _content(tester).lyrics) {
+      song.onPosition!(Duration(milliseconds: line.startMs));
+      await tester.pump();
+      final active = find.byKey(const ValueKey('lyric-now'));
+      final rendered = tester.renderObject<RenderParagraph>(active);
+      expect(tester.widget<Text>(active).data, line.text);
+      expect(rendered.didExceedMaxLines, isFalse);
+      await tester.ensureVisible(active);
+      expect(tester.takeException(), isNull);
+    }
   });
 
   testWidgets('plays are kept after leaving the level', (tester) async {
@@ -149,7 +180,7 @@ void main() {
     await _tapText(tester, 'Next');
 
     await _tapText(tester, _listen);
-    expect(find.byKey(const ValueKey('lyric-now')), findsOneWidget);
+    expect(find.text(_content(tester).lyrics.first.text), findsOneWidget);
     expect(find.text('SING ALONG!'), findsNothing);
     expect(
       find.descendant(of: find.byType(Card), matching: find.byType(SongPlayer)),
@@ -280,7 +311,7 @@ void main() {
 
   testWidgets('Send my answers shares the recorded result', (tester) async {
     final sender = FakeSender();
-    await pumpApp(tester, sender: sender);
+    await pumpApp(tester, silentSong: true, sender: sender);
     await openMenu(tester);
     await tester.tap(find.text('Conjunction Theme Song'));
     await tester.pumpAndSettle();
@@ -299,7 +330,7 @@ void main() {
   });
 
   testWidgets('a failed send says so', (tester) async {
-    await pumpApp(tester, sender: FakeSender(fails: true));
+    await pumpApp(tester, silentSong: true, sender: FakeSender(fails: true));
     await openMenu(tester);
     await tester.tap(find.text('Conjunction Theme Song'));
     await tester.pumpAndSettle();

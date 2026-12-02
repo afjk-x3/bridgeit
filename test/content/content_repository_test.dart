@@ -97,10 +97,42 @@ void main() {
     final content = await loadGameContent(rootBundle);
     expect(content.unlockCodes[2], 'BRIDGE2');
     expect(content.level1.playsRequired, 3);
-    expect(content.level1.audioAsset, isNull);
+    expect(content.level1.audioAsset, 'assets/audio/theme_song.mp3');
+    expect(
+      (await rootBundle.load(content.level1.audioAsset!)).lengthInBytes,
+      3237545,
+    );
+    expect(content.level1.lyrics, hasLength(35));
+    final illustrations = content.level1.lyrics
+        .map((l) => l.image)
+        .nonNulls
+        .toSet();
+    expect(illustrations, {
+      for (final word in fanboys) 'assets/images/lyrics/$word.svg',
+    });
+    for (final image in illustrations) {
+      expect((await rootBundle.load(image)).lengthInBytes, greaterThan(0));
+    }
     expect(content.level1.matchIt, hasLength(7));
     expect(content.level2.maxWrongAnswers, 3);
     expect(content.level2.bridges.map((b) => b.conjunction), fanboys);
+    for (final bridge in content.level2.bridges) {
+      expect(bridge.left, isNot(endsWith(',')));
+      expect(bridge.right, endsWith('.'));
+      expect(
+        bridge.hints.keys.toSet(),
+        fanboys.toSet()..remove(bridge.conjunction),
+      );
+      expect(bridge.examples.toSet(), hasLength(2));
+      for (final message in [
+        bridge.explanation,
+        bridge.defaultHint,
+        ...bridge.hints.values,
+        ...bridge.examples,
+      ]) {
+        expect(message.trim(), isNotEmpty);
+      }
+    }
     expect(content.minClauseWords, 2);
     expect(content.level3.places, hasLength(7));
     expect(content.level3.travelogue.maxSentences, 7);

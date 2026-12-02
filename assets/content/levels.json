@@ -1,21 +1,49 @@
 {
-  "_note": "PLACEHOLDER until the client's files arrive: lyrics, timings, bridges, unlock codes. Captions (PRD Appendix A) await client approval.",
+  "_note": "Client theme song, lyrics and bridge sentences. Bridge feedback and examples await client approval. Captions (PRD Appendix A) await client approval.",
   "schemaVersion": 2,
   "unlockCodes": {
     "2": "BRIDGE2",
     "3": "BRIDGE3"
   },
   "level1": {
-    "audioAsset": null,
+    "audioAsset": "assets/audio/theme_song.mp3",
     "playsRequired": 3,
     "lyrics": [
-      { "startMs": 0, "text": "And is when we join similar situations", "image": "assets/images/lyrics/and.svg" },
-      { "startMs": 6000, "text": "For is when we give the reason why", "image": "assets/images/lyrics/for.svg" },
-      { "startMs": 12000, "text": "Nor is used when none chosen from the given option", "image": "assets/images/lyrics/nor.svg" },
-      { "startMs": 18000, "text": "But is when two ideas clash", "image": "assets/images/lyrics/but.svg" },
-      { "startMs": 24000, "text": "Or is when we have a choice", "image": "assets/images/lyrics/or.svg" },
-      { "startMs": 30000, "text": "Yet is when the ending is a surprise", "image": "assets/images/lyrics/yet.svg" },
-      { "startMs": 36000, "text": "So is when we show the result", "image": "assets/images/lyrics/so.svg" }
+      {"startMs":1060,"text":"When two ideas are ready to meet,","image":null},
+      {"startMs":4800,"text":"A little joining word makes them complete.","image":null},
+      {"startMs":8660,"text":"Words, phrases, clauses—side by side,","image":null},
+      {"startMs":12420,"text":"FANBOYS helps them take the ride!","image":null},
+      {"startMs":16560,"text":"F-A-N-B-O-Y-S!","image":null},
+      {"startMs":20100,"text":"Join ideas with a smooth success!","image":null},
+      {"startMs":23100,"text":"Coordinating conjunctions, hear them say:","image":null},
+      {"startMs":27240,"text":"We join equal parts in every way!","image":null},
+      {"startMs":31360,"text":"For gives a reason, it tells us why,","image":"assets/images/lyrics/for.svg"},
+      {"startMs":34160,"text":"And adds ideas, side by side.","image":"assets/images/lyrics/and.svg"},
+      {"startMs":37840,"text":"Nor says \"not this, and not that too,\"","image":"assets/images/lyrics/nor.svg"},
+      {"startMs":41480,"text":"But shows contrast between the two.","image":"assets/images/lyrics/but.svg"},
+      {"startMs":44900,"text":"Or gives choices—you choose one way,","image":"assets/images/lyrics/or.svg"},
+      {"startMs":48320,"text":"Yet shows contrast, come what may.","image":"assets/images/lyrics/yet.svg"},
+      {"startMs":51720,"text":"So shows results, what happened then—","image":"assets/images/lyrics/so.svg"},
+      {"startMs":55980,"text":"F-A-N-B-O-Y-S again!","image":null},
+      {"startMs":59860,"text":"F-A-N-B-O-Y-S!","image":null},
+      {"startMs":63980,"text":"Join ideas with a smooth success!","image":null},
+      {"startMs":67400,"text":"Words and phrases, clauses too—","image":null},
+      {"startMs":71240,"text":"FANBOYS helps connect them through!","image":null},
+      {"startMs":75100,"text":"I stayed home, for it rained all day,","image":"assets/images/lyrics/for.svg"},
+      {"startMs":78580,"text":"I sang a song, and danced away.","image":"assets/images/lyrics/and.svg"},
+      {"startMs":81500,"text":"I won't shout, nor will I fight,","image":"assets/images/lyrics/nor.svg"},
+      {"startMs":85040,"text":"I wanted to play, but I had to stay,","image":"assets/images/lyrics/but.svg"},
+      {"startMs":89620,"text":"You can read or write tonight.","image":"assets/images/lyrics/or.svg"},
+      {"startMs":92220,"text":"It was getting late, yet I wanted to play.","image":"assets/images/lyrics/yet.svg"},
+      {"startMs":95440,"text":"I finished my work, so I could play,","image":"assets/images/lyrics/so.svg"},
+      {"startMs":99040,"text":"FANBOYS connects our words each day!","image":null},
+      {"startMs":105040,"text":"F-A-N-B-O-Y-S!","image":null},
+      {"startMs":108500,"text":"Join ideas with a smooth success!","image":null},
+      {"startMs":111660,"text":"Coordinating conjunctions, hear them say:","image":null},
+      {"startMs":115640,"text":"They join equal parts in every way!","image":null},
+      {"startMs":118880,"text":"Words and phrases, clauses too—","image":null},
+      {"startMs":122080,"text":"FANBOYS helps connect them through!","image":null},
+      {"startMs":126600,"text":"F-A-N-B-O-Y-S!","image":null}
     ],
     "matchIt": [
       { "conjunction": "for", "function": "Expresses a reason or explanation." },
@@ -32,87 +60,136 @@
     "bridges": [
       {
         "conjunction": "for",
-        "left": "She went to bed early",
-        "right": "she was tired.",
-        "explanation": "'she was tired' explains why 'She went to bed early', so we use 'for'.",
+        "left": "Elizabeth closed the windows",
+        "right": "the noise outside was disturbing the class.",
+        "explanation": "'For' introduces the reason Elizabeth closed the windows: the noise was disturbing the class.",
         "hints": {
-          "so": "'so' is used to show result or consequence.",
-          "but": "'but' is used to show contrast between ideas."
+          "and": "'And' adds another event. Here the noise explains Elizabeth's action.",
+          "nor": "'Nor' adds a second negative idea. Look for the reason Elizabeth acted.",
+          "but": "'But' signals contrast. The noise explains the decision to close the windows.",
+          "or": "'Or' offers a choice. Elizabeth's action has a reason here.",
+          "yet": "'Yet' suggests a surprise. Closing the windows makes sense given the noise.",
+          "so": "'So' introduces a result. The noise was the reason for closing the windows."
         },
-        "defaultHint": "That word doesn't connect these ideas. Think about how they relate.",
-        "examples": ["I stayed home, for it was raining heavily."]
+        "defaultHint": "What made Elizabeth close the windows?",
+        "examples": [
+          "We took our umbrellas, for dark clouds filled the sky.",
+          "I spoke softly, for my brother was asleep."
+        ]
       },
       {
         "conjunction": "and",
-        "left": "The sun was shining",
-        "right": "the birds were singing.",
-        "explanation": "Both clauses describe the same happy morning, so we use 'and' to add them together.",
+        "left": "The teacher distributed the activity sheets",
+        "right": "the students began answering the questions.",
+        "explanation": "'And' adds the students' action to the teacher's action. We learn what happened next.",
         "hints": {
-          "but": "'but' is used to show contrast between ideas.",
-          "or": "'or' is used to present choices or alternatives."
+          "for": "'For' introduces a reason. This bridge asks you to add the next classroom action.",
+          "nor": "'Nor' adds a negative idea. Both classroom actions happened.",
+          "but": "'But' signals contrast. The students' action follows the teacher's action naturally.",
+          "or": "'Or' offers a choice. The sentence reports both actions.",
+          "yet": "'Yet' highlights a surprise. Answering questions after getting the sheets is expected.",
+          "so": "'So' can suggest a result. This bridge asks you to add the next action without saying one caused the other."
         },
-        "defaultHint": "That word doesn't connect these ideas. Think about how they relate.",
-        "examples": ["We packed our bags, and we left before sunrise."]
+        "defaultHint": "Which word lets you tell both actions in order?",
+        "examples": [
+          "Ana drew the map, and Ben wrote the names.",
+          "We washed the dishes, and our cousins swept the floor."
+        ]
       },
       {
         "conjunction": "nor",
-        "left": "He does not like coffee",
-        "right": "does he drink tea.",
-        "explanation": "Both clauses are negative, so we use 'nor' to connect them.",
+        "left": "Mr. Santos did not submit his assignment",
+        "right": "did he explain his reason for being late.",
+        "explanation": "'Nor' adds a second thing Mr. Santos did not do. After 'nor', we say 'did he explain'.",
         "hints": {
-          "and": "'and' is used to add related ideas, but both of these ideas are negative.",
-          "or": "'or' is used to present choices or alternatives."
+          "for": "'For' gives a reason. Here we learn something else Mr. Santos did not do.",
+          "and": "'And' adds information. The wording 'did he explain' calls for a word that continues the negative.",
+          "but": "'But' signals contrast. Missing the assignment and giving no explanation are two negatives.",
+          "or": "'Or' offers alternatives. The sentence says Mr. Santos did neither thing.",
+          "yet": "'Yet' highlights a surprise. Here the second clause continues the negative idea.",
+          "so": "'So' gives a result. The sentence adds another thing Mr. Santos did not do."
         },
-        "defaultHint": "Look at the two ideas again. Are they both negative?",
-        "examples": ["She did not call me, nor did she send a message."]
+        "defaultHint": "Which word pairs the first negative with 'did he explain'?",
+        "examples": [
+          "The bell did not ring, nor did the clock chime.",
+          "We did not miss the bus, nor did we arrive late."
+        ]
       },
       {
         "conjunction": "but",
-        "left": "I like pizza",
-        "right": "I don't like onions.",
-        "explanation": "Liking pizza and not liking onions are in contrast, so we use 'but'.",
+        "left": "I wanted to join the competition",
+        "right": "I had another important commitment.",
+        "explanation": "'But' contrasts the speaker's wish to join the competition with a commitment that got in the way.",
         "hints": {
-          "so": "'so' is used to show result or consequence.",
-          "and": "'and' is used to add related ideas, but these two ideas clash."
+          "for": "'For' gives a reason. The commitment gets in the way of the wish to compete.",
+          "and": "'And' adds a fact. Look for a word that brings out the conflict.",
+          "nor": "'Nor' adds a negative. The speaker states both a wish and an obstacle.",
+          "or": "'Or' offers a choice. The speaker describes a wish and a conflicting commitment.",
+          "yet": "'Yet' can express contrast too. This bridge asks for the ordinary contrast between a wish and an obstacle.",
+          "so": "'So' gives a result. Wanting to compete did not cause the other commitment."
         },
-        "defaultHint": "Do these two ideas agree, or do they clash? Pick the word that fits.",
-        "examples": ["The road was long, but the view was beautiful."]
+        "defaultHint": "Which word sets the wish against the obstacle?",
+        "examples": [
+          "I looked for my pen, but my bag was empty.",
+          "We planned to play outside, but the rain began."
+        ]
       },
       {
         "conjunction": "or",
-        "left": "I can walk to school",
-        "right": "I can take the bus.",
-        "explanation": "These are two choices and you can only pick one, so we use 'or'.",
+        "left": "You may work with your classmates",
+        "right": "you may complete the activity independently.",
+        "explanation": "'Or' presents two ways to complete the activity. You can choose to work with classmates or work alone.",
         "hints": {
-          "and": "'and' is used to add related ideas, but here you can only pick one way to go.",
-          "but": "'but' is used to show contrast between ideas, and these are not opposites."
+          "for": "'For' gives a reason. Working alone is another option.",
+          "and": "'And' adds ideas together. The task lets the student choose between two ways of working.",
+          "nor": "'Nor' adds a negative. Both ways of working are allowed.",
+          "but": "'But' signals contrast. Here the teacher offers students a choice.",
+          "yet": "'Yet' suggests a surprise. Working alone is an option the student may choose.",
+          "so": "'So' gives a result. Working alone is an alternative to working with classmates."
         },
-        "defaultHint": "Look at the two ideas again. Is it adding, contrasting, or giving a choice?",
-        "examples": ["We can eat now, or we can wait for the others."]
+        "defaultHint": "Is the student being offered a choice?",
+        "examples": [
+          "We can walk to school, or we can take the bus.",
+          "You may draw a picture, or you may write a story."
+        ]
       },
       {
         "conjunction": "yet",
-        "left": "The test was very hard",
-        "right": "she finished it early.",
-        "explanation": "Finishing early is an unexpected result of a hard test, so we use 'yet'.",
+        "left": "The boys at the back found the lesson challenging",
+        "right": "they actively participated in the classroom discussion.",
+        "explanation": "'Yet' highlights a surprise: even though the boys found the lesson difficult, they took an active part.",
         "hints": {
-          "so": "'so' is used to show result or consequence, but this result is a surprise.",
-          "for": "'for' is used to give a reason."
+          "for": "'For' introduces a reason. Here participation is surprising despite the difficulty.",
+          "and": "'And' adds a fact. This bridge emphasizes how surprising the boys' participation was.",
+          "nor": "'Nor' adds a negative. The boys did take part in the discussion.",
+          "but": "'But' can express this contrast too. This bridge asks you to emphasize the surprise.",
+          "or": "'Or' offers a choice. Both the difficulty and the participation were real.",
+          "so": "'So' suggests a result. Here the boys took part despite finding the lesson hard."
         },
-        "defaultHint": "Is the second idea what you would expect, or is it a surprise?",
-        "examples": ["He was tired, yet he kept on walking."]
+        "defaultHint": "Which word emphasizes that the boys participated despite the difficulty?",
+        "examples": [
+          "The puzzle was hard, yet my sister solved it quickly.",
+          "The path was steep, yet we reached the top before lunch."
+        ]
       },
       {
         "conjunction": "so",
-        "left": "I'm very tired",
-        "right": "I will sleep.",
-        "explanation": "Sleeping is the result of being tired, so we use 'so'.",
+        "left": "The electricity went out",
+        "right": "the students continued their discussion outside.",
+        "explanation": "'So' introduces the result of the power cut: the students moved their discussion outside.",
         "hints": {
-          "but": "'but' is used to show contrast between ideas.",
-          "for": "'for' is used to give a reason, but sleeping is not the reason you are tired."
+          "for": "'For' would introduce a reason for the power cut. Going outside was the students' response.",
+          "and": "'And' can list both events. This bridge asks you to show why the students went outside.",
+          "nor": "'Nor' adds a negative. The students continued their discussion.",
+          "but": "'But' signals contrast. Here the move outside is a response to the power cut.",
+          "or": "'Or' offers a choice. The students went outside after the power cut.",
+          "yet": "'Yet' could emphasize that the discussion continued despite the power cut. This bridge emphasizes the resulting move outside."
         },
-        "defaultHint": "That word doesn't connect these ideas. Think about how they relate.",
-        "examples": ["The rain stopped, so we went outside."]
+        "defaultHint": "What did the students do as a result of the power cut?",
+        "examples": [
+          "Our rice was ready, so we set the table.",
+          "I left my ruler at home, so my friend lent me one."
+        ]
       }
     ]
   },

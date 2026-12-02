@@ -1,9 +1,10 @@
 # Media credits
 
-Every photo and track in the app, with its source and license. The same list is in the app, under Credits. Photos are resized from the originals.
+Every photo and track in the app, with available source and license information. Photos are resized from the originals.
 
 | File | Title | Author | License | Source |
 |---|---|---|---|---|
+| `assets/audio/theme_song.mp3` | Conjunction Theme Song | Artist and composer pending confirmation | Rights holder, license and distribution permission pending confirmation | Original MP3 supplied by the client |
 | `assets/images/places/la_paz/1.jpg` | Laoag Sand Dunes WPS wide (La Paz, Laoag, Ilocos Norte; 11-17-2022).jpg | Patrickroque01 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Laoag_Sand_Dunes_WPS_wide_(La_Paz,_Laoag,_Ilocos_Norte;_11-17-2022).jpg) |
 | `assets/images/places/la_paz/2.jpg` | 4x4 riders at La Paz Sand Dunes, Laoag, 2015.jpg | Luzviminda7641 | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:4x4_riders_at_La_Paz_Sand_Dunes,_Laoag,_2015.jpg) |
 | `assets/images/places/la_paz/3.jpg` | Laoag Sand Dunes, Ilocos Norte, Apr 2025 (2).jpg | Ralff Nestor Nacor | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Laoag_Sand_Dunes,_Ilocos_Norte,_Apr_2025_(2).jpg) |

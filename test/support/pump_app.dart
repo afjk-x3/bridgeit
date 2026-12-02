@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -32,6 +34,7 @@ Future<void> pumpApp(
   WidgetTester tester, {
   Map<String, Object> prefs = const {},
   bool newStudent = false,
+  bool silentSong = false,
   AnswerSender sender = const AnswerSender(),
 }) async {
   tester.view.physicalSize = const Size(411, 891);
@@ -47,7 +50,12 @@ Future<void> pumpApp(
   });
   final (content, progress, results, sound, writing) = (await tester.runAsync(
     () async {
-      final content = await loadGameContent(rootBundle);
+      final json = jsonDecode(
+        await rootBundle.loadString('assets/content/levels.json'),
+      );
+      // Screen tests advance fake time without a native audio engine.
+      if (silentSong) json['level1']['audioAsset'] = null;
+      final content = parseGameContent(jsonEncode(json));
       final shared = await SharedPreferences.getInstance();
       return (
         content,

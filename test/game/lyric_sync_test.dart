@@ -10,7 +10,9 @@ void main() {
   final lyrics = [_line(500), _line(1000), _line(2000)];
 
   test('follows the last line that has started', () {
-    expect(activeLine(lyrics, 0), 0);
+    expect(activeLine(lyrics, 0), -1);
+    expect(activeLine(lyrics, 499), -1);
+    expect(activeLine(lyrics, 500), 0);
     expect(activeLine(lyrics, 999), 0);
     expect(activeLine(lyrics, 1000), 1);
     expect(activeLine(lyrics, 1999), 1);

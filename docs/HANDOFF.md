@@ -2,7 +2,19 @@
 
 Context for picking up this work in a new session. Read the latest session below first, then the older notes, [PRD.md](PRD.md) (client view) and [DEV-PRD.md](DEV-PRD.md) (build plan).
 
-## Latest session: 3 November 2026 (afternoon)
+## Latest session: 1 December 2026 — Task 10
+
+The client supplied the Level 1 MP3, 35 printed lyric lines and seven official Level 2 sentences. The original 139.160-second recording and all supplied text are integrated on `v2`. The starting tree was clean at `eaa07d0`, one commit ahead of the local remote-tracking branch.
+
+The [Task 10 implementation report](TASK-10-REPORT.md) lists every changed file, cue, illustration, explanation, example and acceptance check. Timings come from local acoustic alignment and independent word-timed transcription. All cues remain subject to listening approval, especially the final chorus and apparent second closing chant. The client's printed wording is preserved.
+
+The seven bridge prompts now wrap beneath the deck previews. All 42 wrong-choice hints, seven fallback hints, seven explanations and 14 examples are developer-authored. Ask the client about the single-answer treatment of AND/SO and BUT/YET. Sound and progress keep the existing preference keys. Level 3 content matches the baseline.
+
+Baseline analysis was clean and 332 tests passed. After integration the analyzer was clean, 340 tests passed and the signed release APK built. Offline API 36.1 emulator checks covered native song audio, synchronized captions, volume persistence, the complete seven-bridge writing sequence and the travelogue ending. The detailed matrix distinguishes the release builds and outstanding physical-device listening check.
+
+Pending client decisions include cue and wording approval, the educational drafts, song attribution and distribution permission, Level 3 photos and caption approval, and the earlier grade, delivery, credits, art/logo, sound and comma-rule questions. No release was published.
+
+## 3 November 2026 (afternoon)
 
 **State of `v2`:** pushed to `origin/v2` with nothing uncommitted. `flutter analyze` is clean and 331 tests pass. The release APK on the [v0.2.0-test.1 release](https://github.com/afjk-x3/bridgeit/releases/tag/v0.2.0-test.1) (`BridgeIt-v0.2.0-test1.apk`) was replaced with a build of `1c3f200`. It is signed with the release key, so it installs over last night's build. The version is still `0.2.0+2`, the tag still points at its older commit, and the release notes don't mention this session's changes.
 

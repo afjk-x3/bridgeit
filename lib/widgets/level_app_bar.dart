@@ -38,8 +38,8 @@ AppBar levelAppBar(
       ],
     ),
     actions: [
-      const SoundButton(),
-      const SizedBox(width: 8),
+      if (level != 2) const SoundButton(),
+      if (level != 2 && journey) const SizedBox(width: 8),
       if (journey) const JourneyButton(),
       const SizedBox(width: 16),
     ],

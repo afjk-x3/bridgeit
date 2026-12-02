@@ -52,12 +52,15 @@ class BridgeGap extends StatelessWidget {
                 width: 3,
               ),
             ),
-            child: Text(
-              placed == null ? '?' : ', $placed',
-              style: const TextStyle(
-                color: AppColors.ink,
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                placed == null ? '?' : ', $placed',
+                style: const TextStyle(
+                  color: AppColors.ink,
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ),

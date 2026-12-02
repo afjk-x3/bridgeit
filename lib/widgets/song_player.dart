@@ -74,8 +74,13 @@ class _SongPlayerState extends State<SongPlayer> with WidgetsBindingObserver {
     try {
       await player.setAsset(path);
       await player.setVolume(_sound.volume);
+      if (!mounted) return;
       _subscriptions
-        ..add(player.positionStream.listen(_moved))
+        ..add(
+          player.positionStream.listen((position) {
+            if (!_ended) _moved(position);
+          }),
+        )
         ..add(player.playerStateStream.listen(_stateChanged));
     } catch (_) {
       // Missing or unplayable asset: fall back to silent playback.
