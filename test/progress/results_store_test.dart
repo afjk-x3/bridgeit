@@ -139,6 +139,17 @@ void main() {
     }
   });
 
+  test('each Level 3 place written about is remembered once', () async {
+    final store = await _store({});
+    expect(store.level3Done, isEmpty);
+    await store.markLevel3Done('saud');
+    await store.markLevel3Done('paoay');
+    await store.markLevel3Done('saud');
+    expect(store.level3Done, {'saud', 'paoay'});
+    final prefs = await SharedPreferences.getInstance();
+    expect(ResultsStore(prefs).level3Done, {'saud', 'paoay'});
+  });
+
   test('corrupt profile JSON reads as no profile', () async {
     for (final bad in ['{not json', '[]', '{"name":1,"section":"A"}']) {
       expect((await _store({'profile_v1': bad})).profile, isNull, reason: bad);
@@ -151,9 +162,9 @@ void main() {
       final store = await _store({});
       expect(store.level3Resume, isNull);
       await store.saveLevel3Resume(
-        const Level3Resume(placeId: 'la_paz', draft: 'We went.'),
+        const Level3Resume(placeId: 'saud', draft: 'We went.'),
       );
-      expect(store.level3Resume?.placeId, 'la_paz');
+      expect(store.level3Resume?.placeId, 'saud');
       expect(store.level3Resume?.draft, 'We went.');
       await store.clearLevel3Resume();
       expect(store.level3Resume, isNull);

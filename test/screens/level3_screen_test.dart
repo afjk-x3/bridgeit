@@ -47,9 +47,9 @@ Future<void> _reachMap(WidgetTester tester) async {
 }
 
 /// Chooses the first place. The montage loops, so only pump its frames.
-/// Picks La Paz on the map and drives there.
-Future<void> _driveToLaPaz(WidgetTester tester) async {
-  final pin = find.byKey(const ValueKey('pin-la_paz'));
+/// Picks Saud Beach on the map and drives there.
+Future<void> _driveToSaud(WidgetTester tester) async {
+  final pin = find.byKey(const ValueKey('pin-saud'));
   await tester.ensureVisible(pin);
   await tester.pump();
   await tester.tap(pin);
@@ -62,7 +62,7 @@ Future<void> _driveToLaPaz(WidgetTester tester) async {
 
 Future<void> _reachMontage(WidgetTester tester) async {
   await _reachMap(tester);
-  await _driveToLaPaz(tester);
+  await _driveToSaud(tester);
 }
 
 Future<void> _pumpPass(WidgetTester tester) async {
@@ -201,6 +201,10 @@ void main() {
     expect(find.textContaining('Congratulations'), findsOneWidget);
     expect(progress.isCompleted(3), isTrue);
     expect(
+      tester.element(find.byType(Level3Screen)).read<ResultsStore>().level3Done,
+      {'saud'},
+    );
+    expect(
       tester
           .element(find.byType(Level3Screen))
           .read<ResultsStore>()
@@ -214,7 +218,7 @@ void main() {
                 .read<ResultsStore>()
                 .results['3']
             as Map<String, dynamic>;
-    expect(result['place'], 'Laoag La Paz Sand Dunes');
+    expect(result['place'], 'Saud Beach, Pagudpud');
     expect(result['entry'], _entry);
     expect(result['sentences'], 5);
     expect(result['conjunctions'], ['and', 'but', 'yet', 'so']);
@@ -232,7 +236,7 @@ void main() {
     await _reachEditor(tester);
     await tester.enterText(
       find.byType(TextField),
-      'We ran, and the crabz sandboard sat. We saw birds, and big crabs.',
+      'We ran, and the crabz saud sat. We saw birds, and big crabs.',
     );
     await tester.pump(const Duration(milliseconds: 350));
 
@@ -266,7 +270,7 @@ void main() {
     await _tap(tester, 'Proceed');
     expect(tester.takeException(), isNull);
 
-    await _driveToLaPaz(tester);
+    await _driveToSaud(tester);
     await _pumpPass(tester);
     expect(tester.takeException(), isNull);
   });
@@ -287,7 +291,7 @@ void main() {
     tester,
   ) async {
     await _reachMap(tester);
-    final pin = find.byKey(const ValueKey('pin-la_paz'));
+    final pin = find.byKey(const ValueKey('pin-saud'));
     await tester.ensureVisible(pin);
     await tester.pump();
     await tester.tap(pin);
@@ -334,11 +338,32 @@ void main() {
           .read<ResultsStore>()
           .level3Resume
           ?.placeId,
-      'la_paz',
+      'saud',
     );
   });
 
   testWidgets('a held place reopens at its instructions with the draft', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      prefs: {
+        'unlocked_levels': ['3'],
+        'level3_resume_v1':
+            '{"placeId":"saud","draft":"We went to the dunes."}',
+      },
+    );
+    await openMenu(tester);
+    await tester.tap(find.text('Travelogue'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('YOUR ENTRY NEEDS'), findsOneWidget);
+    await _tap(tester, 'Next');
+    expect(find.text('We went to the dunes.'), findsOneWidget);
+    expect(find.textContaining('Saud Beach, Pagudpud'), findsOneWidget);
+  });
+
+  testWidgets('a draft held for a removed place is kept for the next place', (
     tester,
   ) async {
     await pumpApp(
@@ -353,9 +378,55 @@ void main() {
     await tester.tap(find.text('Travelogue'));
     await tester.pumpAndSettle();
 
-    expect(find.text('YOUR ENTRY NEEDS'), findsOneWidget);
+    // The old place is gone, so the student starts at the toll gate again.
+    expect(find.textContaining('toll gate'), findsOneWidget);
+    await _tap(tester, 'Next');
+    await _tap(tester, 'Proceed');
+    await _driveToSaud(tester);
+    await _pumpPass(tester);
+
+    final saved = tester
+        .element(find.byType(Level3Screen))
+        .read<ResultsStore>()
+        .level3Resume;
+    expect(saved?.placeId, 'saud');
+    expect(saved?.draft, 'We went to the dunes.');
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    await _tap(tester, 'Next');
     await _tap(tester, 'Next');
     expect(find.text('We went to the dunes.'), findsOneWidget);
-    expect(find.textContaining('Laoag La Paz Sand Dunes'), findsOneWidget);
   });
+
+  for (final (label, prefs) in [
+    (
+      'saved by place id',
+      <String, Object>{
+        'level3_done_v1': ['saud'],
+      },
+    ),
+    (
+      'an older install that kept only the first place name',
+      <String, Object>{'results_v1': '{"3":{"place":"Saud Beach, Pagudpud"}}'},
+    ),
+  ]) {
+    testWidgets('the map checks a finished place: $label', (tester) async {
+      await pumpApp(
+        tester,
+        prefs: {
+          'unlocked_levels': ['3'],
+          ...prefs,
+        },
+      );
+      await openMenu(tester);
+      await tester.tap(find.text('Travelogue'));
+      await tester.pumpAndSettle();
+      await _tap(tester, 'Next');
+      await _tap(tester, 'Proceed');
+
+      expect(find.byKey(const ValueKey('done-saud')), findsOneWidget);
+      expect(find.byKey(const ValueKey('done-bangui')), findsNothing);
+    });
+  }
 }

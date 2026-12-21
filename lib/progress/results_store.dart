@@ -47,6 +47,7 @@ class ResultsStore extends ChangeNotifier {
   static const _profileKey = 'profile_v1';
   static const _level2Key = 'level2_resume_v1';
   static const _level3Key = 'level3_resume_v1';
+  static const _level3DoneKey = 'level3_done_v1';
   static const _level1PlaysKey = 'level1_plays_v1';
   static const _resultsKey = 'results_v1';
 
@@ -141,6 +142,13 @@ class ResultsStore extends ChangeNotifier {
   );
 
   Future<void> clearLevel3Resume() => _prefs.remove(_level3Key);
+
+  /// Ids of the Level 3 places whose travelogue has been submitted.
+  Set<String> get level3Done =>
+      (_prefs.getStringList(_level3DoneKey) ?? const <String>[]).toSet();
+
+  Future<void> markLevel3Done(String placeId) =>
+      _prefs.setStringList(_level3DoneKey, {...level3Done, placeId}.toList());
 
   /// Full plays of the Level 1 song so far, kept when the student leaves.
   int get level1Plays => _prefs.getInt(_level1PlaysKey) ?? 0;

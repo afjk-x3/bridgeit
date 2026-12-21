@@ -134,7 +134,7 @@ void main() {
       }
     }
     expect(content.minClauseWords, 2);
-    expect(content.level3.places, hasLength(7));
+    expect(content.level3.places, hasLength(5));
     expect(content.level3.travelogue.maxSentences, 7);
 
     final first = content.quickFacts['for']!.first;
@@ -143,10 +143,55 @@ void main() {
     expect(content.quickFacts['so']!.first.rule, QuickFactRule.linking);
 
     final place = content.level3.places.first;
-    expect(place.id, 'la_paz');
-    expect(place.pinX, 0.4);
+    expect(place.id, 'saud');
+    expect(place.pinX, 0.7);
     expect(place.pictures, hasLength(5));
   });
+
+  test(
+    'the five places keep their photos, and Paoay loops its three',
+    () async {
+      final content = await loadGameContent(rootBundle);
+      final places = content.level3.places;
+      expect(places.map((p) => p.id), [
+        'saud',
+        'bangui',
+        'bell_tower',
+        'fort_ilocandia',
+        'paoay',
+      ]);
+
+      // Every other place shows five different photos, and no two photos in
+      // the app are the same file.
+      final seen = <int>{};
+      for (final place in places.where((p) => p.id != 'paoay')) {
+        final files = place.pictures.map((p) => p.asset).toList();
+        expect(files.toSet(), hasLength(5), reason: place.id);
+        for (final file in files) {
+          final bytes = (await rootBundle.load(file)).buffer.asUint8List();
+          expect(bytes, isNotEmpty, reason: file);
+          final fingerprint = Object.hash(bytes.length, Object.hashAll(bytes));
+          expect(seen.add(fingerprint), isTrue, reason: '$file copies a photo');
+        }
+      }
+
+      // The client has three Paoay photos, so its five slots cycle them. The
+      // loop from slot 5 back to slot 1 must not show one photo twice in a row.
+      final paoay = places.last.pictures.map((p) => p.asset).toList();
+      expect(paoay, hasLength(5));
+      expect(paoay.toSet(), hasLength(3));
+      for (final file in paoay.toSet()) {
+        expect((await rootBundle.load(file)).lengthInBytes, greaterThan(0));
+      }
+      for (var i = 0; i < paoay.length; i++) {
+        expect(
+          paoay[i],
+          isNot(paoay[(i + 1) % paoay.length]),
+          reason: 'slot ${i + 1} to slot ${(i + 1) % paoay.length + 1}',
+        );
+      }
+    },
+  );
 
   test('the bridges ask for 12 written sentences', () async {
     final content = await loadGameContent(rootBundle);

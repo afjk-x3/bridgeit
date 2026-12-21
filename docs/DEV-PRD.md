@@ -96,13 +96,13 @@ Steps inside a level are a local state machine (an enum per screen), not routes,
   "level3": {
     "musicAsset": "assets/audio/montage_placeholder.mp3",
     "travelogue": { "minSentences": 5, "maxSentences": 7, "minConjunctions": 4 },
-    "places": [                         // exactly 7
+    "places": [                         // exactly 5
       {
-        "id": "la_paz",
-        "name": "Laoag La Paz Sand Dunes",
-        "mapPin": { "x": 0.42, "y": 0.18 },   // fraction of the map image
+        "id": "saud",
+        "name": "Saud Beach, Pagudpud",
+        "mapPin": { "x": 0.7, "y": 0.47 },   // fraction of the map image
         "pictures": [                          // exactly 5
-          { "asset": "assets/images/places/la_paz/1.webp", "caption": "The La Paz Sand Dunes stretch along the coast of Laoag City." }
+          { "asset": "assets/images/places/saud/1.jpg", "caption": "Soft golden sand curves along Saud Beach under a cloudy blue sky." }
         ]
       }
     ]
@@ -115,7 +115,7 @@ Validation (in `ContentRepository`, failing with a `ContentException` that names
 - 7 `matchIt` entries and 7 `bridges`, each FANBOYS word exactly once.
 - Every bridge's `hints` keys are FANBOYS words other than its own.
 - `quickFacts` keys are FANBOYS words; `rule` is `joining` or `linking`.
-- 7 places with 5 pictures each; `mapPin` values in 0..1.
+- 5 places with 5 picture entries each; `mapPin` values in 0..1. A place may point several entries at the same file: Paoay has three client photos, so its entries cycle `1.jpg`, `2.jpg`, `3.jpg`, `1.jpg`, `2.jpg` and the montage still lasts 5 x 4 s. No other place repeats a file.
 - `minSentences <= maxSentences`, all limits >= 1.
 - Lyric `startMs` strictly increasing.
 
@@ -235,7 +235,7 @@ Wrap reads in try/catch and treat bad JSON as empty, so a corrupt value can't br
 | Level menu | Canva pages 3/9/18: three cards, tick when completed, code box |
 | Level 1 | Driver's-seat background; song card with play counter; sing-along card synced to `startMs`; MatchIt intro (Yes / listen again); MatchIt board with drag targets and tap-select; Submit |
 | Level 2 | Story card → per bridge: `BridgeScene` with the two clauses, `PieceTray` (wrong pieces fade), Cross the bridge, hint/explanation card, collapse animation on the 3rd wrong try; then a writing panel (single text field, check result message, spelling underline); Quick Facts popover from tapping the conjunction; foundations stack under the deck; car crosses; resume support |
-| Level 3 | Toll gate scene; map with 7 pins (tap → car moves to the pin); montage: 5 images, ~4 s each, Ken Burns zoom + crossfade, caption bar, music via `just_audio`, Skip after the first pass; instructions notebook; travelogue editor with highlight spans, counter, Submit; ending |
+| Level 3 | Toll gate scene; map with 5 pins (tap → car moves to the pin); montage: 5 images, ~4 s each, Ken Burns zoom + crossfade, caption bar, music via `just_audio`, Skip after the first pass; instructions notebook; travelogue editor with highlight spans, counter, Submit; ending |
 | Journey sheet | Levels done + car position along a simple path |
 
 Text from the screens gets the typo fixes in client PRD Section 9.
@@ -259,7 +259,7 @@ Pin exact versions that support Dart 3.13 and add them in one commit with a note
 | Lyric pictures | `assets/images/lyrics/<word>.svg` | Done: one per FANBOYS line, set in `level1.lyrics` |
 | App icon | `android/app/src/main/res/mipmap-*` | We make a simplified icon-only logo; hangers get too dense at small sizes |
 | Scenes, car, bridge parts | `assets/images/scenes/…` | We make them, SVG, in the same outline style |
-| Montage pictures (35) | `assets/images/places/<id>/1..5.jpg` | Done: free-licensed Wikimedia Commons photos, sources in `docs/MEDIA-CREDITS.md` and the in-app Credits |
+| Montage pictures (23 files, 25 slots) | `assets/images/places/<id>/1..5.jpg` (Paoay `1..3.jpg`) | Done: client photos for Saud, Bangui, Laoag Sinking Bell Tower, Fort Ilocandia and Paoay. Photographers and distribution permission are pending client confirmation; see `docs/MEDIA-CREDITS.md` and the in-app Credits |
 | Map | `assets/images/map.svg` | We make it. `level3` pins are placeholders until then |
 | Theme song | `assets/audio/theme_song.mp3` | Client, expected 7 November, with line timings |
 | Montage music | `assets/audio/montage.ogg` | Done: "Carefree" by Kevin MacLeod, CC BY 3.0; replace if the client sends one |
@@ -303,7 +303,7 @@ The client owes only the 7 sentence pairs, the song and its timings; the art is 
 | 6 | Level 2: 7-bridge flow, collapse, writing steps, Quick Facts, foundations, resume | 4–5 | Done, needs art |
 | 7 | Level 3: toll gate, map, montage player, `TravelogueAnalyzer`, editor, ending | 4–5 | Done, needs art and music |
 | 8 | `ActiveTimer`, `ResultsStore` results, PDF report, share | 3 | Done |
-| 9 | Art: character poses, scenes, car, bridge parts, map, 35 photos, app icon | 4–6 | Done |
+| 9 | Art: character poses, scenes, car, bridge parts, map, 23 client photos in 25 slots, app icon | 4–6 | Done |
 | 10 | Swap in client song, timings, sentences | 1 | |
 | 11 | Real-phone testing, fixes, one client review round | 3–4 | |
 | | **Total** | **30–39** | |

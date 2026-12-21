@@ -12,16 +12,18 @@ Place _place(String id, String name) =>
 
 // Content order, as in levels.json.
 final _places = [
-  _place('la_paz', 'Laoag La Paz Sand Dunes'),
-  _place('burgos', 'Burgos Lighthouse (Cape Bojeador)'),
-  _place('bangui', 'Bangui Windmills'),
   _place('paoay', 'San Agustin Church of Paoay'),
+  _place('fort_ilocandia', 'Fort Ilocandia'),
   _place('saud', 'Saud Beach, Pagudpud'),
-  _place('badoc', 'La Virgen Milagrosa de Badoc Church'),
-  _place('pangil', 'Pangil Coral Rock Formations, Currimao'),
+  _place('bell_tower', 'Laoag Sinking Bell Tower'),
+  _place('bangui', 'Bangui Windmills'),
 ];
 
-Future<List<Place>> _pump(WidgetTester tester, {Size? size}) async {
+Future<List<Place>> _pump(
+  WidgetTester tester, {
+  Size? size,
+  Set<String> finished = const {},
+}) async {
   if (size != null) {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -32,7 +34,11 @@ Future<List<Place>> _pump(WidgetTester tester, {Size? size}) async {
     MaterialApp(
       theme: buildAppTheme(),
       home: Scaffold(
-        body: PlaceMap(places: _places, onChosen: chosen.add),
+        body: PlaceMap(
+          places: _places,
+          onChosen: chosen.add,
+          finished: finished,
+        ),
       ),
     ),
   );
@@ -46,9 +52,9 @@ void main() {
   test('places run north to south; unknown ids come last', () {
     final order = mapOrder([..._places, _place('vigan', 'Vigan')]);
     expect(order.first.id, 'saud');
-    expect(order[6].id, 'badoc');
+    expect(order[4].id, 'paoay');
     expect(order.last.id, 'vigan');
-    expect(order.map((p) => p.id).take(7), northToSouth);
+    expect(order.map((p) => p.id).take(5), northToSouth);
   });
 
   testWidgets('Drive waits for a place, then drives there', (tester) async {
@@ -56,17 +62,32 @@ void main() {
     expect(find.text('Choose a place'), findsOneWidget);
     expect(_drive(tester).onPressed, isNull);
 
-    await tester.tap(find.byKey(const ValueKey('pin-burgos')));
+    await tester.tap(find.byKey(const ValueKey('pin-bangui')));
     await tester.pump();
-    expect(
-      find.text('Drive to Burgos Lighthouse (Cape Bojeador)'),
-      findsOneWidget,
-    );
+    expect(find.text('Drive to Bangui Windmills'), findsOneWidget);
     expect(chosen, isEmpty);
 
     await tester.tap(find.byType(FilledButton));
     await tester.pumpAndSettle();
-    expect(chosen.single.id, 'burgos');
+    expect(chosen.single.id, 'bangui');
+  });
+
+  testWidgets('places already written about carry a check mark', (
+    tester,
+  ) async {
+    await _pump(tester, finished: {'saud', 'paoay'});
+    expect(find.byKey(const ValueKey('done-saud')), findsOneWidget);
+    expect(find.byKey(const ValueKey('done-paoay')), findsOneWidget);
+    expect(find.byKey(const ValueKey('done-bangui')), findsNothing);
+    expect(
+      find.bySemanticsLabel(RegExp(r'Saud Beach, Pagudpud, finished')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('no place is checked before any is finished', (tester) async {
+    await _pump(tester);
+    expect(find.byIcon(Icons.check), findsNothing);
   });
 
   testWidgets('every place is reachable on a 360x640 phone', (tester) async {

@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 
 import 'models.dart';
 
-const _placeCount = 7;
+const _placeCount = 5;
 const _picturesPerPlace = 5;
 
 Future<GameContent> loadGameContent(

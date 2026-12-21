@@ -63,12 +63,16 @@ class _Level3ScreenState extends State<Level3Screen> {
       _place = held.first;
       _draft = resume!.draft;
       _step = _Step.instructions;
+    } else if (resume != null) {
+      // The held place was removed from the app. Keep the student's draft:
+      // they choose a new place, and the draft is held with it.
+      _draft = resume.draft;
     }
   }
 
-  void _hold({String draft = ''}) => context
-      .read<ResultsStore>()
-      .saveLevel3Resume(Level3Resume(placeId: _place!.id, draft: draft));
+  void _hold({String? draft}) => context.read<ResultsStore>().saveLevel3Resume(
+    Level3Resume(placeId: _place!.id, draft: draft ?? _draft),
+  );
 
   @override
   void dispose() {
@@ -99,6 +103,7 @@ class _Level3ScreenState extends State<Level3Screen> {
       'spellingWarnings': _spelling.check(entry).length,
       'activeMs': _clock.elapsedMs,
     });
+    if (_place != null) await results.markLevel3Done(_place!.id);
     await progress.markCompleted(3);
     await results.clearLevel3Resume();
     if (mounted) _go(_Step.ending);
@@ -203,6 +208,18 @@ class _Level3ScreenState extends State<Level3Screen> {
     _Step.ending => _buildEnding(),
   };
 
+  /// Places already written about. An older install kept only the name of
+  /// its first place, so that one counts too.
+  Set<String> _finishedPlaces() {
+    final results = context.read<ResultsStore>();
+    final first = (results.results['3'] as Map?)?['place'];
+    return {
+      ...results.level3Done,
+      for (final place in _content.places)
+        if (place.name == first) place.id,
+    };
+  }
+
   Widget _buildMap() {
     return Padding(
       padding: const EdgeInsets.all(16),
@@ -242,6 +259,7 @@ class _Level3ScreenState extends State<Level3Screen> {
           Expanded(
             child: PlaceMap(
               places: _content.places,
+              finished: _finishedPlaces(),
               onChosen: (place) => setState(() {
                 _place = place;
                 _step = _Step.montage;

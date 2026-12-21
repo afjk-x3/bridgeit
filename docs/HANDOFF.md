@@ -2,7 +2,22 @@
 
 Context for picking up this work in a new session. Read the latest session below first, then the older notes, [PRD.md](PRD.md) (client view) and [DEV-PRD.md](DEV-PRD.md) (build plan).
 
-## Latest session: 1 December 2026 — Task 10
+## 20 December 2026 — Level 3 cut to five destinations (uncommitted on `v2`)
+
+Level 3 now has five places in north-to-south map order: Saud Beach (`saud`), Bangui Windmills (`bangui`), Laoag Sinking Bell Tower (`bell_tower`), Fort Ilocandia (`fort_ilocandia`) and San Agustin Church of Paoay (`paoay`). `la_paz`, `burgos`, `badoc` and `pangil` are removed, with their photo folders and icons. The photos are the client's, resized to 1080 px JPEG with no EXIF. Paoay has three photo files and cycles `1, 2, 3, 1, 2` in `levels.json`, so its montage still lasts 20 s. This supersedes the seven-destination parts of [the final client asset handoff](HANDOFF-FINAL-CLIENT-ASSETS.md).
+
+- **Saved draft:** a `level3_resume_v1` place that no longer exists drops the montage hold but keeps the draft, which pre-fills the editor for the next place (`level3_screen.dart`, `_hold`). No other save key changed.
+- **Credits are pending.** Both credits files say "supplied by the client" with the photographer and distribution permission still to confirm. Bangui's six `att.*`/hash-named files and Paoay's third photo have no camera data.
+- **Open decisions:** the client must confirm that the nine Fort Ilocandia beach photos show Fort Ilocandia (no landmark is visible; phone GPS only). The bell tower is Laoag's, not Bacarra's (the sign in the photo and GPS agree). Portrait photos sit under the caption panel by about 6–11% at full zoom; `montage_player.dart` is unchanged.
+- **Checks:** analyzer clean, 351 tests pass, release APK built and checked offline on an isolated AVD (`BridgeIt_QA_five`) for all 25 slots. Emulator audio was off, so the montage music was not heard.
+- **Finished-place check (21 December):** the Level 3 map shows a green check on each place the student has submitted a travelogue for. New save key `level3_done_v1` (a list of place ids, written on submit). An install that finished Level 3 before this change has no list, so the place named in its first result (`results_v1`) is checked too. The key is not cleared on replay.
+- Nothing is committed. `docs/PRD.md` is untouched.
+
+## 3 December 2026 — final client photo handoff
+
+Start with [the final client asset handoff](HANDOFF-FINAL-CLIENT-ASSETS.md) for the released v2 baseline, 35-photo inventory, integration checklist and next-session prompt. The entries below preserve earlier session records.
+
+## 1 December 2026 — Task 10
 
 The client supplied the Level 1 MP3, 35 printed lyric lines and seven official Level 2 sentences. The original 139.160-second recording and all supplied text are integrated on `v2`. The starting tree was clean at `eaa07d0`, one commit ahead of the local remote-tracking branch.
 

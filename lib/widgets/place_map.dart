@@ -10,11 +10,9 @@ import '../theme/app_theme.dart';
 const northToSouth = [
   'saud',
   'bangui',
-  'burgos',
-  'la_paz',
+  'bell_tower',
+  'fort_ilocandia',
   'paoay',
-  'pangil',
-  'badoc',
 ];
 
 /// [places] north to south; ids not in [northToSouth] follow in content order.
@@ -51,9 +49,17 @@ const _carSize = Size(40, 20);
 /// place, then "Drive to …" drives the car along the road to it and calls
 /// [onChosen].
 class PlaceMap extends StatefulWidget {
-  const PlaceMap({super.key, required this.places, required this.onChosen});
+  const PlaceMap({
+    super.key,
+    required this.places,
+    required this.onChosen,
+    this.finished = const {},
+  });
 
   final List<Place> places;
+
+  /// Ids of places the student has already written about; they get a check.
+  final Set<String> finished;
   final ValueChanged<Place> onChosen;
 
   @override
@@ -225,6 +231,7 @@ class _PlaceMapState extends State<PlaceMap>
           place: place,
           number: i + 1,
           selected: identical(place, selected),
+          finished: widget.finished.contains(place.id),
           onTap: driving ? null : () => setState(() => _selected = place),
         ),
       ),
@@ -266,57 +273,82 @@ class _PlaceCard extends StatelessWidget {
     required this.place,
     required this.number,
     required this.selected,
+    required this.finished,
     required this.onTap,
   });
 
   final Place place;
   final int number;
   final bool selected;
+  final bool finished;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
     selected: selected,
-    label: '$number, ${place.name}',
+    label: '$number, ${place.name}${finished ? ', finished' : ''}',
     excludeSemantics: true,
     onTap: onTap,
     child: GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 48),
-        padding: const EdgeInsets.all(6),
-        decoration: BoxDecoration(
-          color: AppColors.card,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: selected ? AppColors.accent : AppColors.ink,
-            width: selected ? 3 : 2,
-          ),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SvgPicture.asset(
-              'assets/images/places/icons/${place.id}.svg',
-              width: 54,
-              height: 33,
-              excludeFromSemantics: true,
-              errorBuilder: (_, _, _) => const SizedBox(height: 33),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              place.name,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w800,
-                height: 1.2,
+      child: Stack(
+        clipBehavior: Clip.none,
+        // Keep the card as wide as the map gives it.
+        fit: StackFit.passthrough,
+        children: [
+          Container(
+            constraints: const BoxConstraints(minHeight: 48),
+            padding: const EdgeInsets.all(6),
+            decoration: BoxDecoration(
+              color: AppColors.card,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: selected ? AppColors.accent : AppColors.ink,
+                width: selected ? 3 : 2,
               ),
             ),
-          ],
-        ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SvgPicture.asset(
+                  'assets/images/places/icons/${place.id}.svg',
+                  width: 54,
+                  height: 33,
+                  excludeFromSemantics: true,
+                  errorBuilder: (_, _, _) => const SizedBox(height: 33),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  place.name,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                    height: 1.2,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (finished)
+            Positioned(
+              top: -8,
+              right: -6,
+              child: Container(
+                key: ValueKey('done-${place.id}'),
+                width: 22,
+                height: 22,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.correct,
+                  border: Border.all(color: AppColors.ink, width: 2),
+                ),
+                child: const Icon(Icons.check, size: 14, color: AppColors.card),
+              ),
+            ),
+        ],
       ),
     ),
   );

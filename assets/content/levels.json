@@ -229,27 +229,15 @@
     },
     "places": [
       {
-        "id": "la_paz",
-        "name": "Laoag La Paz Sand Dunes",
-        "mapPin": { "x": 0.4, "y": 0.12 },
+        "id": "saud",
+        "name": "Saud Beach, Pagudpud",
+        "mapPin": { "x": 0.7, "y": 0.47 },
         "pictures": [
-          { "asset": "assets/images/places/la_paz/1.jpg", "caption": "The La Paz Sand Dunes stretch along the coast of Laoag City." },
-          { "asset": "assets/images/places/la_paz/2.jpg", "caption": "Visitors ride 4x4 jeeps up and down the dunes." },
-          { "asset": "assets/images/places/la_paz/3.jpg", "caption": "Sliding down the slopes on a sandboard is a favorite activity." },
-          { "asset": "assets/images/places/la_paz/4.jpg", "caption": "The wind shapes the sand into waves and ridges." },
-          { "asset": "assets/images/places/la_paz/5.jpg", "caption": "At sunset, the dunes turn gold and orange." }
-        ]
-      },
-      {
-        "id": "burgos",
-        "name": "Burgos Lighthouse (Cape Bojeador)",
-        "mapPin": { "x": 0.72, "y": 0.2 },
-        "pictures": [
-          { "asset": "assets/images/places/burgos/1.jpg", "caption": "Cape Bojeador Lighthouse stands on a hill in Burgos." },
-          { "asset": "assets/images/places/burgos/2.jpg", "caption": "It was first lit in 1892, during the Spanish period." },
-          { "asset": "assets/images/places/burgos/3.jpg", "caption": "A brick path leads up to the lighthouse tower." },
-          { "asset": "assets/images/places/burgos/4.jpg", "caption": "From the hill, visitors can see the wide blue sea." },
-          { "asset": "assets/images/places/burgos/5.jpg", "caption": "The lighthouse still guides ships at night." }
+          { "asset": "assets/images/places/saud/1.jpg", "caption": "Soft golden sand curves along Saud Beach under a cloudy blue sky." },
+          { "asset": "assets/images/places/saud/2.jpg", "caption": "Blue boats rest on the sand under tall palm trees." },
+          { "asset": "assets/images/places/saud/3.jpg", "caption": "Tall palm trees reach up toward the clouds above the sand." },
+          { "asset": "assets/images/places/saud/4.jpg", "caption": "A small boat waits at the water's edge as clouds drift by." },
+          { "asset": "assets/images/places/saud/5.jpg", "caption": "Waves wash over dark rocks near the beach." }
         ]
       },
       {
@@ -257,11 +245,35 @@
         "name": "Bangui Windmills",
         "mapPin": { "x": 0.35, "y": 0.33 },
         "pictures": [
-          { "asset": "assets/images/places/bangui/1.jpg", "caption": "The Bangui Windmills line the shore of Bangui Bay." },
-          { "asset": "assets/images/places/bangui/2.jpg", "caption": "Twenty giant wind turbines stand in a row." },
-          { "asset": "assets/images/places/bangui/3.jpg", "caption": "The turbines turn the strong sea wind into electricity." },
-          { "asset": "assets/images/places/bangui/4.jpg", "caption": "Waves crash on the rocky beach below the windmills." },
-          { "asset": "assets/images/places/bangui/5.jpg", "caption": "The windmills look beautiful against the deep blue sky." }
+          { "asset": "assets/images/places/bangui/1.jpg", "caption": "A long row of windmills stands far down the shore, past the waves." },
+          { "asset": "assets/images/places/bangui/2.jpg", "caption": "White windmills line the green ridge above the sea." },
+          { "asset": "assets/images/places/bangui/3.jpg", "caption": "Up close, a windmill tower and its long blades reach into the blue sky." },
+          { "asset": "assets/images/places/bangui/4.jpg", "caption": "A rainbow glows beside the windmills and the sandy shore." },
+          { "asset": "assets/images/places/bangui/5.jpg", "caption": "At sunset, the windmills stand dark against an orange sky." }
+        ]
+      },
+      {
+        "id": "bell_tower",
+        "name": "Laoag Sinking Bell Tower",
+        "mapPin": { "x": 0.5, "y": 0.4 },
+        "pictures": [
+          { "asset": "assets/images/places/bell_tower/1.jpg", "caption": "A sign near the tower welcomes visitors to the Laoag City church and belltower." },
+          { "asset": "assets/images/places/bell_tower/2.jpg", "caption": "A street lamp stands beside the tall brick tower." },
+          { "asset": "assets/images/places/bell_tower/3.jpg", "caption": "Plants grow on the upper levels, near the arched openings." },
+          { "asset": "assets/images/places/bell_tower/4.jpg", "caption": "Red bricks show through the worn walls of the tower." },
+          { "asset": "assets/images/places/bell_tower/5.jpg", "caption": "Looking up, the tower's levels climb toward the sky." }
+        ]
+      },
+      {
+        "id": "fort_ilocandia",
+        "name": "Fort Ilocandia",
+        "mapPin": { "x": 0.4, "y": 0.46 },
+        "pictures": [
+          { "asset": "assets/images/places/fort_ilocandia/1.jpg", "caption": "A log rests on the dark sand as the sun shines through the clouds." },
+          { "asset": "assets/images/places/fort_ilocandia/2.jpg", "caption": "The setting sun makes a gold path on the waves." },
+          { "asset": "assets/images/places/fort_ilocandia/3.jpg", "caption": "A red sun sinks into the sea as waves roll in." },
+          { "asset": "assets/images/places/fort_ilocandia/4.jpg", "caption": "Thatched huts stand on the sand under an orange sky." },
+          { "asset": "assets/images/places/fort_ilocandia/5.jpg", "caption": "Lights shine over the beach tables as evening falls." }
         ]
       },
       {
@@ -269,47 +281,11 @@
         "name": "San Agustin Church of Paoay",
         "mapPin": { "x": 0.3, "y": 0.52 },
         "pictures": [
-          { "asset": "assets/images/places/paoay/1.jpg", "caption": "San Agustin Church in Paoay is a UNESCO World Heritage Site." },
-          { "asset": "assets/images/places/paoay/2.jpg", "caption": "It was finished in 1710 and built of coral stone and bricks." },
-          { "asset": "assets/images/places/paoay/3.jpg", "caption": "Its huge side buttresses help it stand strong during earthquakes." },
-          { "asset": "assets/images/places/paoay/4.jpg", "caption": "A separate bell tower stands beside the church." },
-          { "asset": "assets/images/places/paoay/5.jpg", "caption": "Visitors walk around the grounds to admire its old walls." }
-        ]
-      },
-      {
-        "id": "saud",
-        "name": "Saud Beach, Pagudpud",
-        "mapPin": { "x": 0.7, "y": 0.47 },
-        "pictures": [
-          { "asset": "assets/images/places/saud/1.jpg", "caption": "Saud Beach in Pagudpud has fine white sand." },
-          { "asset": "assets/images/places/saud/2.jpg", "caption": "Coconut trees line the shore." },
-          { "asset": "assets/images/places/saud/3.jpg", "caption": "The clear blue water is calm and good for swimming." },
-          { "asset": "assets/images/places/saud/4.jpg", "caption": "Families swim and play near the shore." },
-          { "asset": "assets/images/places/saud/5.jpg", "caption": "In the afternoon, the beach is quiet and peaceful." }
-        ]
-      },
-      {
-        "id": "badoc",
-        "name": "La Virgen Milagrosa de Badoc Church",
-        "mapPin": { "x": 0.62, "y": 0.84 },
-        "pictures": [
-          { "asset": "assets/images/places/badoc/1.jpg", "caption": "The church in Badoc is home to La Virgen Milagrosa." },
-          { "asset": "assets/images/places/badoc/2.jpg", "caption": "A legend says fishermen found the image of the Virgin floating at sea." },
-          { "asset": "assets/images/places/badoc/3.jpg", "caption": "The church has thick walls and an old stone facade." },
-          { "asset": "assets/images/places/badoc/4.jpg", "caption": "Many people visit to pray and light candles." },
-          { "asset": "assets/images/places/badoc/5.jpg", "caption": "The church stands at the heart of the town of Badoc." }
-        ]
-      },
-      {
-        "id": "pangil",
-        "name": "Pangil Coral Rock Formations, Currimao",
-        "mapPin": { "x": 0.12, "y": 0.7 },
-        "pictures": [
-          { "asset": "assets/images/places/pangil/1.jpg", "caption": "Colorful fishing boats line the beach of Currimao." },
-          { "asset": "assets/images/places/pangil/2.jpg", "caption": "Fishers work together to pull in their nets." },
-          { "asset": "assets/images/places/pangil/3.jpg", "caption": "A fisher pushes off from the shallow water." },
-          { "asset": "assets/images/places/pangil/4.jpg", "caption": "Bright boats rest on the sand between trips." },
-          { "asset": "assets/images/places/pangil/5.jpg", "caption": "At sunset, the rocks in the water glow in warm colors." }
+          { "asset": "assets/images/places/paoay/1.jpg", "caption": "The bell tower stands beside the church on a wide green lawn." },
+          { "asset": "assets/images/places/paoay/2.jpg", "caption": "Thick stone walls and pointed tops rise above the church front." },
+          { "asset": "assets/images/places/paoay/3.jpg", "caption": "On a cloudy day, the stone tower and church front look gray." },
+          { "asset": "assets/images/places/paoay/1.jpg", "caption": "Palm trees and a trimmed lawn grow around the church grounds." },
+          { "asset": "assets/images/places/paoay/2.jpg", "caption": "Green bushes sit in front, with a bright blue sky above the church." }
         ]
       }
     ]
