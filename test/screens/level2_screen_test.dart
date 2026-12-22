@@ -23,6 +23,9 @@ const _broke = "The bridge collapsed! Let's try this bridge again.";
 const _done = 'Level 2 done! Ask your teacher for the code.';
 const _sturdy = 'Now the bridge seems sturdy. I can finally cross!';
 const _factsTask = 'Task: Use one of these words to write another sentence.';
+const _joiningNote =
+    'No comma before it in the middle of a sentence. If it starts the '
+    'sentence, put a comma after its clause.';
 const _animals = ['dog', 'cat', 'bird', 'horse', 'pig', 'duck', 'goat'];
 
 final _gap = find.byKey(const ValueKey('gap'));
@@ -442,8 +445,28 @@ void main() {
     );
 
     for (final fact in _game(tester).quickFacts['and']!) {
-      expect(find.text(fact.word), findsOneWidget);
+      expect(find.text('; ${fact.word},'), findsOneWidget);
     }
+    expect(find.text(_joiningNote), findsNothing);
+  });
+
+  testWidgets('Quick Facts show each word with its punctuation', (
+    tester,
+  ) async {
+    await _open(
+      tester,
+      prefs: {
+        'level2_resume_v1': '{"bridgeIndex":3,"written":[[],[],[],["The dog ran, but I sat."]]}',
+      },
+    );
+
+    expect(find.text('although'), findsOneWidget);
+    expect(find.text('; however,'), findsOneWidget);
+    // Above the linking words, so "it" can only mean the joining word.
+    expect(
+      tester.getBottomLeft(find.text(_joiningNote)).dy,
+      lessThan(tester.getTopLeft(find.text('; however,')).dy),
+    );
   });
 
   testWidgets('a similar word follows its own punctuation', (tester) async {
@@ -490,7 +513,11 @@ void main() {
         final original =
             '${bridge.left}, ${bridge.conjunction} ${bridge.right}';
         for (final fact in game.quickFacts[bridge.conjunction]!) {
-          expect(find.text(fact.word), findsOneWidget);
+          final linking = fact.rule == QuickFactRule.linking;
+          expect(
+            find.text(linking ? '; ${fact.word},' : fact.word),
+            findsOneWidget,
+          );
         }
         await tester.scrollUntilVisible(
           find.text(original),

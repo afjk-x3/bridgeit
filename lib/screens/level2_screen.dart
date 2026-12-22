@@ -635,6 +635,7 @@ class _QuickFactsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final joining = facts.where((f) => f.rule == QuickFactRule.joining);
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -659,7 +660,19 @@ class _QuickFactsCard extends StatelessWidget {
           Wrap(
             spacing: 8,
             runSpacing: 8,
-            children: [for (final fact in facts) _FactWord(fact.word)],
+            children: [
+              for (final fact in joining) _FactWord(fact.word),
+              // Before the linking words: the note is not about them.
+              if (joining.isNotEmpty)
+                const Text(
+                  'No comma before it in the middle of a sentence. If it '
+                  'starts the sentence, put a comma after its clause.',
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                ),
+              for (final fact in facts)
+                if (fact.rule == QuickFactRule.linking)
+                  _FactWord('; ${fact.word},'),
+            ],
           ),
           const SizedBox(height: 8),
           Container(
