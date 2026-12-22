@@ -1,26 +1,62 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="BridgeIt app icon">
   <title>BridgeIt icon</title>
+  <defs>
+    <linearGradient id="teal" gradientUnits="userSpaceOnUse" x1="0" y1="62" x2="0" y2="185">
+      <stop offset="0" stop-color="#83C6AA" />
+      <stop offset="1" stop-color="#2D9090" />
+    </linearGradient>
+    <linearGradient id="ring-teal" gradientUnits="userSpaceOnUse" x1="0" y1="96" x2="0" y2="159">
+      <stop offset="0" stop-color="#85C2A6" />
+      <stop offset="1" stop-color="#3B8A94" />
+    </linearGradient>
+    <linearGradient id="ring-orange" gradientUnits="userSpaceOnUse" x1="0" y1="96" x2="0" y2="159">
+      <stop offset="0" stop-color="#E4AF7A" />
+      <stop offset="1" stop-color="#D5805F" />
+    </linearGradient>
+
+    <g id="span-half">
+      <path d="M150 77 Q200 100 245 106 M150 164 Q195 145 240 141 M166 82 V160 M190 90 V151 M214 98 V145" stroke="#0E2448" stroke-width="15"/>
+      <path d="M166 82 V160 M190 90 V151 M214 98 V145" stroke="url(#teal)" stroke-width="5" />
+      <path d="M150 77 Q200 100 245 106 M150 164 Q195 145 240 141" stroke="url(#teal)" stroke-width="9" />
+    </g>
+
+    <g id="pages-half">
+      <path d="M126 181 C170 182 215 194 245 211 C266 224 281 243 287 263 C278 246 262 232 240 214 C210 204 165 199 117 199Z" />
+      <path d="M114 208 C160 207 215 216 245 233 C260 242 268 250 273 258 C262 251 240 238 220 233 C190 226 150 225 105 228Z" />
+      <path d="M90 257 L100 239 C130 233 200 236 240 248 C256 254 268 266 276 270 C280 272 284 272 287 272 H289 V292 H275 V287 C275 284 272 282 268 281 C263 279 259.5 275 257.5 271 C255.5 267 250 264.5 241 262 C222 255 205 251 189 249 C150 246 110 250 90 257Z" />
+    </g>
+  </defs>
+
   <rect id="background" width="512" height="512" fill="#E6F5FF"/>
-  <g id="cables" fill="none" stroke-linecap="round">
-    <path d="M116 132 Q186 190 232 196 M396 132 Q326 190 280 196 M116 268 Q186 262 228 244 M396 268 Q326 262 284 244" stroke="#183870" stroke-width="22"/>
-    <path d="M116 132 Q186 190 232 196 M396 132 Q326 190 280 196 M116 268 Q186 262 228 244 M396 268 Q326 262 284 244" stroke="#55AB9E" stroke-width="12"/>
+
+  <!-- logo.svg without its wordmark, unedited: centred, and inside the circle of a round icon mask -->
+  <g id="logo" transform="translate(256 256) scale(1.08) translate(-287 -176.5)">
+  <!-- Bridge Assembly (Towers extended to y=192 behind book so zero white gap appears) -->
+  <g id="bridge" fill="none">
+    <use href="#span-half" />
+    <use href="#span-half" transform="matrix(-1 0 0 1 574 0)" />
+    <rect x="134" y="63" width="21" height="129" fill="url(#teal)" stroke="#0E2448" stroke-width="4" />
+    <rect x="419" y="63" width="21" height="129" fill="url(#teal)" stroke="#0E2448" stroke-width="4" />
   </g>
-  <g id="towers" fill="#309090" stroke="#183870" stroke-width="7">
-    <rect x="96" y="110" width="40" height="196"/>
-    <rect x="376" y="110" width="40" height="196"/>
+
+  <!-- Interlocking Open Chain Links (True Over/Under Weave) -->
+  <g id="links" fill="none" stroke-linecap="butt">
+    <!-- Base Orange C-Link (gap at bottom-left, passes under teal at bottom) -->
+    <!-- every endpoint lies on its ellipse (orange cx 309.5, teal cx 262.5, cy 127.5) so the redrawn arch overlays exactly -->
+    <path d="M298.26 150.22 A30 24.5 0 1 0 284.92 141.55" stroke="#0E2448" stroke-width="15" />
+    <path d="M299.49 150.59 A30 24.5 0 1 0 284.92 141.55" stroke="url(#ring-orange)" stroke-width="9" />
+    <!-- Full Teal C-Link (gap at top-right, passes over orange at bottom) -->
+    <path d="M283.71 110.18 A30 24.5 0 1 1 271.27 104.07" stroke="#0E2448" stroke-width="15" />
+    <path d="M284.44 110.79 A30 24.5 0 1 1 269.76 103.73" stroke="url(#ring-teal)" stroke-width="9" />
+    <!-- Upper-Left Orange Arch (redrawn over teal for true interlock) -->
+    <path d="M279.61 125.36 A30 24.5 0 0 1 304.29 103.37" stroke="#0E2448" stroke-width="15" />
+    <path d="M279.54 126.22 A30 24.5 0 0 1 305.32 103.24" stroke="url(#ring-orange)" stroke-width="9" />
   </g>
-  <g id="links" fill="none">
-    <ellipse cx="296" cy="220" rx="62" ry="46" stroke="#183870" stroke-width="30"/>
-    <ellipse cx="296" cy="220" rx="62" ry="46" stroke="#E09A6C" stroke-width="18"/>
-    <ellipse cx="216" cy="220" rx="62" ry="46" stroke="#183870" stroke-width="30"/>
-    <ellipse cx="216" cy="220" rx="62" ry="46" stroke="#309090" stroke-width="18"/>
-    <path d="M234 220 A62 46 0 0 0 276 264" stroke="#183870" stroke-width="30"/>
-    <path d="M236 208 A62 46 0 0 0 288 266" stroke="#E09A6C" stroke-width="18"/>
+
+  <!-- Open Book -->
+  <g id="book" fill="#183870">
+    <use href="#pages-half" />
+    <use href="#pages-half" transform="matrix(-1 0 0 1 574 0)" />
   </g>
-  <g id="book" fill="#1B3F78">
-    <path d="M96 312 L66 342 C150 346 220 364 256 412 C222 356 170 324 96 312Z"/>
-    <path d="M60 362 L42 396 C140 388 210 400 256 436 C210 386 140 366 60 362Z"/>
-    <path d="M416 312 L446 342 C362 346 292 364 256 412 C290 356 342 324 416 312Z"/>
-    <path d="M452 362 L470 396 C372 388 302 400 256 436 C302 386 372 366 452 362Z"/>
   </g>
 </svg>
