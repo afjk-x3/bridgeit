@@ -6,9 +6,7 @@ import '../report/answer_sender.dart';
 
 /// Builds the answer report and opens the share sheet.
 class SendAnswersButton extends StatefulWidget {
-  const SendAnswersButton({super.key, this.label = 'Send my answers'});
-
-  final String label;
+  const SendAnswersButton({super.key});
 
   @override
   State<SendAnswersButton> createState() => _SendAnswersButtonState();
@@ -37,7 +35,7 @@ class _SendAnswersButtonState extends State<SendAnswersButton> {
     return FilledButton.icon(
       onPressed: _sending ? null : _send,
       icon: const Icon(Icons.send),
-      label: Text(widget.label),
+      label: const Text('Send my answers'),
     );
   }
 }

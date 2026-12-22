@@ -12,6 +12,7 @@ import 'package:bridgeit/progress/progress_store.dart';
 import 'package:bridgeit/progress/results_store.dart';
 import 'package:bridgeit/screens/level2_screen.dart';
 import 'package:bridgeit/report/answer_report.dart';
+import 'package:bridgeit/report/answer_sender.dart';
 import 'package:bridgeit/widgets/bridge_scene.dart';
 import 'package:bridgeit/widgets/conjunction_piece.dart';
 import 'package:bridgeit/widgets/writing_panel.dart';
@@ -30,6 +31,7 @@ Finder _piece(String word) => find.byKey(ValueKey('piece-$word'));
 Future<void> _open(
   WidgetTester tester, {
   Map<String, Object> prefs = const {},
+  AnswerSender sender = const AnswerSender(),
 }) async {
   // The shaking bridge loops forever, so pumpAndSettle would never settle.
   // Its movement is tested on its own in bridge_scene_test.dart.
@@ -38,6 +40,7 @@ Future<void> _open(
   addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
   await pumpApp(
     tester,
+    sender: sender,
     prefs: {
       'unlocked_levels': ['2'],
       if (!prefs.containsKey('level2_resume_v1')) 'level2_order_v1': fanboys,
@@ -147,6 +150,20 @@ Finder _inBar(String text) =>
 bool _crossEnabled(WidgetTester tester) => tester
     .widget<FilledButton>(find.widgetWithText(FilledButton, 'Cross the bridge'))
     .enabled;
+
+/// Crosses the last bridge, which is already sturdy, to finish the level.
+Future<void> _finishLevel(WidgetTester tester, AnswerSender sender) async {
+  await _open(
+    tester,
+    sender: sender,
+    prefs: {
+      'level2_resume_v1':
+          '{"bridgeIndex":6,"written":[[],[],[],[],[],[],["A","B"]]}',
+    },
+  );
+  await _tap(tester, 'Cross the Bridge');
+  expect(find.text(_done), findsOneWidget);
+}
 
 void main() {
   testWidgets('starts with the story, then the first bridge', (tester) async {
@@ -554,6 +571,23 @@ void main() {
     );
     expect(ascii.decode(pdf!.sublist(0, 5)), '%PDF-');
     expect((sentences.first as Map)['attempts'], 1);
+  });
+
+  testWidgets('Send my answers shares the recorded result', (tester) async {
+    final sender = FakeSender();
+    await _finishLevel(tester, sender);
+
+    await _tap(tester, 'Send my answers');
+
+    expect((sender.sent!['2'] as Map)['bridges'], isA<List>());
+  });
+
+  testWidgets('a failed send says so', (tester) async {
+    await _finishLevel(tester, FakeSender(fails: true));
+
+    await _tap(tester, 'Send my answers');
+
+    expect(find.text("Couldn't send your answers. Try again."), findsOneWidget);
   });
 
   testWidgets('wrong tries, collapses and attempts are recorded and kept', (

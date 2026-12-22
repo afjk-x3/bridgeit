@@ -7,6 +7,7 @@ import 'package:bridgeit/progress/progress_store.dart';
 import 'package:bridgeit/progress/results_store.dart';
 import 'package:bridgeit/screens/level3_screen.dart';
 import 'package:bridgeit/screens/start_screen.dart';
+import 'package:bridgeit/widgets/send_answers_button.dart';
 import 'package:bridgeit/widgets/travelogue_editor.dart';
 
 import '../support/pump_app.dart';
@@ -223,7 +224,7 @@ void main() {
     expect(result['sentences'], 5);
     expect(result['conjunctions'], ['and', 'but', 'yet', 'so']);
     expect(result['spellingWarnings'], 0);
-    expect(find.text('Send my answers to my teacher'), findsOneWidget);
+    expect(find.byType(SendAnswersButton), findsNothing);
     expect(find.byTooltip('Journey'), findsNothing);
 
     await _tap(tester, 'Back to levels');

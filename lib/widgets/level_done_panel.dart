@@ -8,8 +8,9 @@ import 'send_answers_button.dart';
 import 'unlock_code_form.dart';
 
 /// Shown when level 1 or 2 is finished: a check, the teacher-code message, a
-/// way to send the answers and a way back to the level menu. It also asks for
-/// the teacher's code right here, then offers to play the level it unlocked.
+/// way to send the answers (level 2 only) and a way back to the level menu. It
+/// also asks for the teacher's code right here, then offers to play the level
+/// it unlocked.
 class LevelDonePanel extends StatefulWidget {
   const LevelDonePanel({super.key, required this.level});
 
@@ -53,8 +54,10 @@ class _LevelDonePanelState extends State<LevelDonePanel> {
           style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 24),
-        const SendAnswersButton(),
-        const SizedBox(height: 12),
+        if (widget.level == 2) ...[
+          const SendAnswersButton(),
+          const SizedBox(height: 12),
+        ],
         if (play != null)
           FilledButton(
             onPressed: () =>

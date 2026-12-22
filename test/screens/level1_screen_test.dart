@@ -5,7 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
 import 'package:bridgeit/content/models.dart';
+import 'package:bridgeit/progress/results_store.dart';
 import 'package:bridgeit/screens/level1_screen.dart';
+import 'package:bridgeit/widgets/send_answers_button.dart';
 import 'package:bridgeit/widgets/song_player.dart';
 
 import '../support/pump_app.dart';
@@ -314,40 +316,25 @@ void main() {
     expect(find.textContaining('Oh no! The bridge is broken'), findsOneWidget);
   });
 
-  testWidgets('Send my answers shares the recorded result', (tester) async {
-    final sender = FakeSender();
-    await pumpApp(tester, silentSong: true, sender: sender);
-    await openMenu(tester);
-    await tester.tap(find.text('Conjunction Theme Song'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Play the song'));
-    await tester.pumpAndSettle();
+  testWidgets('finishing records the result and offers no send button', (
+    tester,
+  ) async {
+    await _openLevel(tester);
     await _reachMatchIt(tester);
     await _placeAllRight(tester);
     await _tapText(tester, 'Submit');
 
-    await _tapText(tester, 'Send my answers');
-
-    final result = sender.sent!['1'] as Map<String, dynamic>;
+    expect(find.text(_done), findsOneWidget);
+    expect(find.byType(SendAnswersButton), findsNothing);
+    final result =
+        tester
+                .element(find.byType(Level1Screen))
+                .read<ResultsStore>()
+                .results['1']
+            as Map<String, dynamic>;
     expect(result['plays'], 3);
     expect(result['attempts'], [<String>[]]);
     expect(result['activeMs'], isA<int>());
-  });
-
-  testWidgets('a failed send says so', (tester) async {
-    await pumpApp(tester, silentSong: true, sender: FakeSender(fails: true));
-    await openMenu(tester);
-    await tester.tap(find.text('Conjunction Theme Song'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Play the song'));
-    await tester.pumpAndSettle();
-    await _reachMatchIt(tester);
-    await _placeAllRight(tester);
-    await _tapText(tester, 'Submit');
-
-    await _tapText(tester, 'Send my answers');
-
-    expect(find.text("Couldn't send your answers. Try again."), findsOneWidget);
   });
 
   testWidgets('the header reads MatchIt on the MatchIt steps', (tester) async {

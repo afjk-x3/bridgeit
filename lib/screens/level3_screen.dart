@@ -14,7 +14,6 @@ import '../widgets/level_app_bar.dart';
 import '../widgets/level_clock.dart';
 import '../widgets/montage_player.dart';
 import '../widgets/place_map.dart';
-import '../widgets/send_answers_button.dart';
 import '../widgets/speech_bubble.dart';
 import '../widgets/travelogue_editor.dart';
 
@@ -445,18 +444,9 @@ class _Level3ScreenState extends State<Level3Screen> {
                 borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
                 border: Border(top: BorderSide(color: AppColors.ink, width: 3)),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const SendAnswersButton(
-                    label: 'Send my answers to my teacher',
-                  ),
-                  const SizedBox(height: 10),
-                  OutlinedButton(
-                    onPressed: () => Navigator.maybePop(context),
-                    child: const Text('Back to levels'),
-                  ),
-                ],
+              child: OutlinedButton(
+                onPressed: () => Navigator.maybePop(context),
+                child: const Text('Back to levels'),
               ),
             ),
           ],
