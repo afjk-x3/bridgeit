@@ -42,8 +42,8 @@ Future<void> _openLevel(
 Future<void> _playOnce(WidgetTester tester) async {
   final content = _content(tester);
   // The first play starts by itself.
-  if (find.byTooltip('Play').evaluate().isNotEmpty) {
-    await tester.tap(find.byTooltip('Play'));
+  if (find.byTooltip('Pause').evaluate().isEmpty) {
+    await tester.tap(find.byTooltip('Replay'));
   }
   await tester.pump();
   await tester.pump(Duration(milliseconds: content.lyrics.last.startMs + 7000));
@@ -95,7 +95,12 @@ void main() {
     expect(find.text('1/3'), findsOneWidget);
     expect(nextEnabled(), isFalse);
     expect(find.byKey(const ValueKey('song-ended')), findsOneWidget);
-    expect(find.textContaining('2 more to go'), findsOneWidget);
+    expect(
+      find.text(
+        'The song has ended. Tap replay to hear it again: 2 more to go.',
+      ),
+      findsOneWidget,
+    );
 
     await _playOnce(tester);
     await _playOnce(tester);

@@ -188,7 +188,11 @@ class _SongPlayerState extends State<SongPlayer> with WidgetsBindingObserver {
                     ? const BorderSide(color: AppColors.accent, width: 3)
                     : null,
               ),
-              tooltip: _playing ? 'Pause' : 'Play',
+              tooltip: _playing
+                  ? 'Pause'
+                  : _ended
+                  ? 'Replay'
+                  : 'Play',
               icon: Icon(
                 _playing
                     ? Icons.pause

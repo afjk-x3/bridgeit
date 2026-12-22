@@ -226,7 +226,7 @@ class _Level1ScreenState extends State<Level1Screen> {
                             const SizedBox(width: 10),
                             Expanded(
                               child: Text(
-                                'The song has ended. Tap play to hear it again: '
+                                'The song has ended. Tap replay to hear it again: '
                                 '${_required - _plays} more to go.',
                                 key: const ValueKey('song-ended'),
                                 style: const TextStyle(

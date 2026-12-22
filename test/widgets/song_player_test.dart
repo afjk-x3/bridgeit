@@ -64,11 +64,13 @@ void main() {
 
     await tester.pump(const Duration(seconds: 2));
     expect(completed, 1);
-    expect(find.byTooltip('Play'), findsOneWidget);
+    expect(find.byTooltip('Replay'), findsOneWidget);
+    expect(find.byTooltip('Play'), findsNothing);
 
     // Playing again starts over and counts again.
-    await tester.tap(find.byTooltip('Play'));
+    await tester.tap(find.byTooltip('Replay'));
     await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byTooltip('Pause'), findsOneWidget);
     expect(positions.last, lessThan(const Duration(seconds: 1)));
     await tester.pump(const Duration(seconds: 2));
     expect(completed, 2);
