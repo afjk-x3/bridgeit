@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
+import '../audio/bridge_sound.dart';
 import '../audio/voice.dart';
 import '../content/lexicon.dart';
 import '../content/models.dart';
@@ -309,6 +310,8 @@ class _Level2ScreenState extends State<Level2Screen> {
 
   Future<void> _crossed() async {
     if (_step != _Step.crossing) return;
+    // The car can still arrive while the level slides away after Back.
+    if (ModalRoute.of(context)!.isActive) context.read<BridgeSound>().play();
     _recordTime();
     if (_index == _content.bridges.length - 1) {
       final results = context.read<ResultsStore>();

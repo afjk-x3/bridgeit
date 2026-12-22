@@ -3,6 +3,7 @@ import 'package:just_audio/just_audio.dart';
 import 'package:provider/provider.dart';
 
 import 'audio/background_music.dart';
+import 'audio/bridge_sound.dart';
 import 'audio/voice.dart';
 import 'content/lexicon.dart';
 import 'content/models.dart';
@@ -57,6 +58,10 @@ class BridgeItApp extends StatelessWidget {
           create: (context) =>
               Voice(newPlayer, sound, context.read<BackgroundMusic>()),
           dispose: (_, voice) => voice.dispose(),
+        ),
+        Provider<BridgeSound>(
+          create: (_) => BridgeSound(newPlayer, sound),
+          dispose: (_, cheer) => cheer.dispose(),
         ),
       ],
       child: MaterialApp(

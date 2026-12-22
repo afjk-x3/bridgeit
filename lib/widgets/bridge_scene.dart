@@ -323,7 +323,7 @@ class BridgeScene extends StatelessWidget {
           right: (_size.width - _carEnd) * s,
         ),
         child: AnimatedAlign(
-          duration: const Duration(milliseconds: 600),
+          duration: const Duration(milliseconds: 2500),
           curve: Curves.easeInOut,
           onEnd: onCrossed,
           alignment: Alignment(crossed ? 1 : -1, 0),

@@ -27,9 +27,12 @@ void main() {
   late FakePlayer music;
   // Every clip's player, in the order they were asked for.
   late List<FakePlayer> voices;
+  // The cheer after a bridge is not the voice.
+  Iterable<FakePlayer> clips() =>
+      voices.where((voice) => voice.asset != 'assets/audio/bridge_crossed.mp3');
 
   List<int> spoken() => [
-    for (final voice in voices)
+    for (final voice in clips())
       int.parse(
         RegExp(r'^assets/audio/voice/(\d\d)\.mp3$')
             .firstMatch(voice.asset!)![1]!,
@@ -37,7 +40,7 @@ void main() {
   ];
 
   Iterable<FakePlayer> speaking() =>
-      voices.where((voice) => voice.playing && !voice.disposed);
+      clips().where((voice) => voice.playing && !voice.disposed);
 
   /// Pumps the app. [voice] makes the player of the nth clip asked for.
   Future<void> pump(
