@@ -10,7 +10,7 @@ Eight changes from the client's review, one commit each, plus two follow-ups fro
 |---|---|---|
 | 1 | `bb8b49d` | The ended song's button and message say Replay |
 | 2 | `7ca60c5` | Only Level 2's done panel has "Send my answers" |
-| 3 | `3349f35` | The car crosses in 2.5 s and `BridgeSound` plays a cheer. **The sound file is not in the repo yet** |
+| 3 | `3349f35` | The car crosses in 2.5 s and `BridgeSound` plays a cheer. |
 | 4 | `e7dce49` | Quick Facts show `; however,` and `because`, with a note for joining words |
 | 5 | `32f8b0f` | Level 3 is written on paper; `level3.completionCode` (placeholder `FINISH3`) finishes it. The travelogue editor and analyzer are deleted |
 | 6 | `c640fe2` | `BackgroundMusic` loops at 30%; `MusicHold` pauses it for the song and the montage. Every screen has the sound button, Level 2 included |
@@ -23,15 +23,15 @@ Eight changes from the client's review, one commit each, plus two follow-ups fro
 - `assets/audio/background.mp3`: the instrumental of the FANBOYS song.
 - `assets/audio/voice/01.mp3` to `26.mp3`: the guide's lines, numbered as in [VOICE-SCRIPT.md](VOICE-SCRIPT.md).
 
-**Missing:** `assets/audio/bridge_crossed.mp3`. The owner picked "Level Up 03" by rhodesmas (https://freesound.org/s/320657/, CC BY 4.0), and both credits files already name it. The owner has not yet approved a download. Until the file is added, the crossing is silent.
+**The bridge sound:** `assets/audio/bridge_crossed.mp3` is "Level Up 03" by rhodesmas (https://freesound.org/s/320657/, CC BY 4.0), chosen by the owner. It is Freesound's 128 kbps MP3 preview, unedited, not the original WAV. No audio file is missing.
 
-**Checks:** analyzer clean, 402 tests pass, release APK builds. On the emulator `BridgeIt_QA_five`, all three levels were completed with the audio and with every audio file missing. Updating from the missing-audio build brought the sound back without clearing data.
+**Checks:** analyzer clean, 402 tests pass, release APK builds. On the emulator `BridgeIt_QA_five`, all three levels were completed with the audio and with every audio file missing. Updating from the missing-audio build brought the sound back without clearing data. The bridge sound started once, on arrival, at each of the seven bridges, and ran its full length after the next bridge loaded.
 
 **Still needs a listening check on a real phone** (the emulator only showed which players ran and at what volume)
 - Each clip says the words of its bubble in VOICE-SCRIPT.md, and plays on the right screen. The gaps between clips sound natural.
 - The balance of the voice (100%), music (30%, and 10% under the voice), theme song and montage music.
 - The seam where the background music loops, and how soon it starts after launch.
-- The bridge sound, once added: it plays on arrival and is not cut off by the next bridge.
+- The bridge sound: whether it sounds right and is not too loud beside the music (it plays at 100%).
 - A phone call, and unplugging headphones, during music and voice.
 
 **Behavior to know**
