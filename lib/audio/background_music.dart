@@ -6,6 +6,7 @@ import '../progress/sound_settings.dart';
 
 const _asset = 'assets/audio/background.mp3';
 const _musicVolume = 0.3;
+const _loweredVolume = 0.1;
 
 /// The quiet loop behind every screen. It plays whenever the app is in front
 /// and nothing holds it; a missing track leaves the app silent.
@@ -31,6 +32,7 @@ class BackgroundMusic {
   bool _inFront =
       WidgetsBinding.instance.lifecycleState != AppLifecycleState.paused;
   int _holds = 0;
+  bool _lowered = false;
 
   bool get _wanted => _inFront && _holds == 0;
 
@@ -61,9 +63,20 @@ class BackgroundMusic {
     _apply();
   }
 
+  /// Makes room for the guide's voice. Only the volume changes: playing here
+  /// would restart music that a phone call has paused.
+  set lowered(bool lowered) {
+    _lowered = lowered;
+    _applyVolume();
+  }
+
+  void _applyVolume() => _player.setVolume(
+    _sound.volume * (_lowered ? _loweredVolume : _musicVolume),
+  );
+
   void _apply() {
     if (!_loaded) return;
-    _player.setVolume(_sound.volume * _musicVolume);
+    _applyVolume();
     if (_wanted) {
       // Not awaited: play() only completes when playback stops.
       _player.play().ignore();

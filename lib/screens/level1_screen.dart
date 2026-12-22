@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
 import '../audio/background_music.dart';
+import '../audio/voice.dart';
 import '../content/models.dart';
 import '../game/lyric_sync.dart';
 import '../progress/progress_store.dart';
@@ -111,14 +112,20 @@ class _Level1ScreenState extends State<Level1Screen> {
   }
 
   Widget _buildStep() => switch (_step) {
-    _Step.intro => _SongIntro(
-      required: _content.playsRequired,
-      onPlay: () => _go(_Step.song),
+    _Step.intro => VoiceClips(
+      const [6],
+      child: _SongIntro(
+        required: _content.playsRequired,
+        onPlay: () => _go(_Step.song),
+      ),
     ),
     _Step.song => MusicHold(child: _buildSong()),
-    _Step.matchIntro => _MatchItIntro(
-      onYes: () => _go(_Step.match),
-      onListen: () => _go(_Step.song),
+    _Step.matchIntro => VoiceClips(
+      const [7],
+      child: _MatchItIntro(
+        onYes: () => _go(_Step.match),
+        onListen: () => _go(_Step.song),
+      ),
     ),
     _Step.match => Padding(
       padding: const EdgeInsets.all(16),

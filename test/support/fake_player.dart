@@ -14,6 +14,7 @@ class FakePlayer extends Fake implements AudioPlayer {
   final Future<void>? loading;
 
   final _playing = StreamController<bool>.broadcast();
+  final _state = StreamController<ProcessingState>.broadcast();
   String? asset;
   LoopMode? loop;
   bool disposed = false;
@@ -29,6 +30,12 @@ class FakePlayer extends Fake implements AudioPlayer {
 
   @override
   Stream<bool> get playingStream => _playing.stream;
+
+  @override
+  Stream<ProcessingState> get processingStateStream => _state.stream;
+
+  /// Plays to the end. Like just_audio, [playing] stays true.
+  void finish() => _state.add(ProcessingState.completed);
 
   @override
   Future<Duration?> setAsset(

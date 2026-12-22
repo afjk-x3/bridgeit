@@ -51,10 +51,9 @@ void main() {
       tester,
       silentSong: true,
       prefs: prefs,
-      newPlayer: () {
-        players++;
-        return music;
-      },
+      // The first player is the music. The voice, without its clips, stays out
+      // of the way.
+      newPlayer: () => players++ == 0 ? music : FakePlayer(missing: true),
     );
     await tester.pumpAndSettle();
   }
@@ -89,7 +88,6 @@ void main() {
     await _tap(tester, find.byTooltip('Back'));
     await _tap(tester, find.byTooltip('Back'));
 
-    expect(players, 1);
     expect(music.starts, 1);
 
     await tester.pumpWidget(const SizedBox());

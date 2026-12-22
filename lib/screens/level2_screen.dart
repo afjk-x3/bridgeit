@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
+import '../audio/voice.dart';
 import '../content/lexicon.dart';
 import '../content/models.dart';
 import '../game/bridge_round.dart';
@@ -377,10 +378,16 @@ class _Level2ScreenState extends State<Level2Screen> {
       },
       body: SafeArea(
         child: switch (_step) {
-          _Step.story => _buildStory(),
+          _Step.story => VoiceClips(const [8, 9], child: _buildStory()),
           _Step.done => const LevelDonePanel(level: 2),
           _Step.build => _buildBridge(),
-          _ => _buildAfterBridge(),
+          _ => VoiceClips(switch (_step) {
+            _Step.built => const [10],
+            _Step.writeConjunction => [strengthenClip(_bridge.conjunction)],
+            _Step.writeSimilar => const [],
+            // The same bubble stays while she crosses.
+            _ => const [18],
+          }, child: _buildAfterBridge()),
         },
       ),
     );

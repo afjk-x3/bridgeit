@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
+import '../audio/voice.dart';
 import '../progress/results_store.dart';
 import '../widgets/sound_button.dart';
 import '../widgets/speech_bubble.dart';
@@ -40,76 +41,79 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Stack(
-        children: [
-          if (!_asking)
-            const Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: BridgeStrip(),
-            ),
-          SafeArea(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Stack(
-                          alignment: Alignment.center,
-                          children: [
-                            SvgPicture.asset(
-                              'assets/images/logo.svg',
-                              height: 96,
-                              semanticsLabel: 'BridgeIt logo',
-                            ),
-                            const Align(
-                              alignment: Alignment.centerRight,
-                              child: SoundButton(),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 12),
-                        if (_asking) _buildForm() else _buildGreeting(),
-                      ],
+    return VoiceClips(
+      _asking ? const [1] : const [2, 3, 4, 5],
+      child: Scaffold(
+        body: Stack(
+          children: [
+            if (!_asking)
+              const Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: BridgeStrip(),
+              ),
+            SafeArea(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              SvgPicture.asset(
+                                'assets/images/logo.svg',
+                                height: 96,
+                                semanticsLabel: 'BridgeIt logo',
+                              ),
+                              const Align(
+                                alignment: Alignment.centerRight,
+                                child: SoundButton(),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          if (_asking) _buildForm() else _buildGreeting(),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
-                  child: _asking
-                      ? FilledButton(
-                          onPressed: _submit,
-                          child: const Text(
-                            "Let's get started, Bridge Builder!",
-                          ),
-                        )
-                      : Align(
-                          alignment: Alignment.centerRight,
-                          child: FilledButton(
-                            style: FilledButton.styleFrom(
-                              minimumSize: const Size(120, 52),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+                    child: _asking
+                        ? FilledButton(
+                            onPressed: _submit,
+                            child: const Text(
+                              "Let's get started, Bridge Builder!",
                             ),
-                            onPressed: () =>
-                                context.read<ResultsStore>().profile == null
-                                ? setState(() => _asking = true)
-                                : Navigator.pushReplacementNamed(
-                                    context,
-                                    '/levels',
-                                  ),
-                            child: const Text('Next'),
+                          )
+                        : Align(
+                            alignment: Alignment.centerRight,
+                            child: FilledButton(
+                              style: FilledButton.styleFrom(
+                                minimumSize: const Size(120, 52),
+                              ),
+                              onPressed: () =>
+                                  context.read<ResultsStore>().profile == null
+                                  ? setState(() => _asking = true)
+                                  : Navigator.pushReplacementNamed(
+                                      context,
+                                      '/levels',
+                                    ),
+                              child: const Text('Next'),
+                            ),
                           ),
-                        ),
-                ),
-              ],
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

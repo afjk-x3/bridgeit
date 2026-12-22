@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
 import '../audio/background_music.dart';
+import '../audio/voice.dart';
 import '../content/models.dart';
 import '../progress/progress_store.dart';
 import '../progress/results_store.dart';
@@ -134,29 +135,35 @@ class _Level3ScreenState extends State<Level3Screen> {
   }
 
   Widget _buildStep() => switch (_step) {
-    _Step.tollGate => _Story(
-      scene: true,
-      picture: 'assets/images/scenes/toll_gate.svg',
-      pictureLabel:
-          'Through the windshield, a toll booth with an attendant handing '
-          'out a ticket, and a striped barrier across the lane',
-      lines: const [
-        "We've finally arrived at the toll gate. Are you ready to pass "
-            'through?',
-      ],
-      button: 'Next',
-      onPressed: () => _go(_Step.crossed),
+    _Step.tollGate => VoiceClips(
+      const [19],
+      child: _Story(
+        scene: true,
+        picture: 'assets/images/scenes/toll_gate.svg',
+        pictureLabel:
+            'Through the windshield, a toll booth with an attendant handing '
+            'out a ticket, and a striped barrier across the lane',
+        lines: const [
+          "We've finally arrived at the toll gate. Are you ready to pass "
+              'through?',
+        ],
+        button: 'Next',
+        onPressed: () => _go(_Step.crossed),
+      ),
     ),
-    _Step.crossed => _Story(
-      footer: const BridgeStrip(crossed: true),
-      picture: 'assets/images/girl_drive.svg',
-      pictureLabel: 'Your guide, driving',
-      lines: const [
-        'I have finally crossed the bridge! Thank you, Bridge Builder! Now, '
-            "let's go explore, shall we?",
-      ],
-      button: 'Proceed',
-      onPressed: () => _go(_Step.map),
+    _Step.crossed => VoiceClips(
+      const [20],
+      child: _Story(
+        footer: const BridgeStrip(crossed: true),
+        picture: 'assets/images/girl_drive.svg',
+        pictureLabel: 'Your guide, driving',
+        lines: const [
+          'I have finally crossed the bridge! Thank you, Bridge Builder! Now, '
+              "let's go explore, shall we?",
+        ],
+        button: 'Proceed',
+        onPressed: () => _go(_Step.map),
+      ),
     ),
     _Step.map => _buildMap(),
     _Step.montage => MusicHold(
@@ -168,18 +175,21 @@ class _Level3ScreenState extends State<Level3Screen> {
         onPassed: _hold,
       ),
     ),
-    _Step.goodbye => _Story(
-      picture: 'assets/images/girl_journal.svg',
-      pictureLabel: 'Your guide, holding her journal',
-      lines: const [
-        'Thank you so much for joining me in this amazing experience!',
-        "I'll never forget this experience. I'll definitely write about it in "
-            'my travelogue journal. I hope you will too.',
-      ],
-      button: 'Next',
-      onPressed: () => _go(_Step.instructions),
+    _Step.goodbye => VoiceClips(
+      const [21, 22],
+      child: _Story(
+        picture: 'assets/images/girl_journal.svg',
+        pictureLabel: 'Your guide, holding her journal',
+        lines: const [
+          'Thank you so much for joining me in this amazing experience!',
+          "I'll never forget this experience. I'll definitely write about it in "
+              'my travelogue journal. I hope you will too.',
+        ],
+        button: 'Next',
+        onPressed: () => _go(_Step.instructions),
+      ),
     ),
-    _Step.instructions => _buildInstructions(),
+    _Step.instructions => VoiceClips(const [23], child: _buildInstructions()),
     _Step.code => Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -190,7 +200,7 @@ class _Level3ScreenState extends State<Level3Screen> {
         ),
       ),
     ),
-    _Step.ending => _buildEnding(),
+    _Step.ending => VoiceClips(const [24, 25, 26], child: _buildEnding()),
   };
 
   /// Places already written about. An older install kept only the name of

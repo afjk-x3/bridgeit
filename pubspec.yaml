@@ -73,6 +73,7 @@ flutter:
     - assets/images/places/icons/
     - assets/content/
     - assets/audio/
+    - assets/audio/voice/
     - assets/lexicon/
 
   # To add assets to your application, add an assets section, like this:
