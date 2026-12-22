@@ -126,11 +126,14 @@ class Place {
 
 class Level3Content {
   const Level3Content({
+    required this.completionCode,
     required this.musicAsset,
     required this.travelogue,
     required this.places,
   });
 
+  /// The teacher gives this once the student's paper entry is correct.
+  final String completionCode;
   final String musicAsset;
   final TravelogueRules travelogue;
   final List<Place> places;

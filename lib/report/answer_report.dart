@@ -100,13 +100,16 @@ List<ReportLine> _level2(Map<String, dynamic> result) {
 List<ReportLine> _level3(Map<String, dynamic> result) => [
   (ReportStyle.heading, 'Level 3: Travelogue'),
   (ReportStyle.body, 'Place: ${result['place']}'),
-  (ReportStyle.body, '${result['entry']}'),
-  (ReportStyle.body, 'Sentences: ${result['sentences']}'),
-  (
-    ReportStyle.body,
-    'Conjunctions counted: ${(result['conjunctions'] as List).join(', ')}',
-  ),
-  (ReportStyle.body, 'Spelling warnings: ${result['spellingWarnings']}'),
+  // Only older versions had the entry typed in the app.
+  if (result['entry'] != null) ...[
+    (ReportStyle.body, '${result['entry']}'),
+    (ReportStyle.body, 'Sentences: ${result['sentences']}'),
+    (
+      ReportStyle.body,
+      'Conjunctions counted: ${(result['conjunctions'] as List).join(', ')}',
+    ),
+    (ReportStyle.body, 'Spelling warnings: ${result['spellingWarnings']}'),
+  ],
   (ReportStyle.body, 'Active time: ${_duration(result['activeMs'] as int)}'),
 ];
 

@@ -31,7 +31,7 @@ class Level2Resume {
 }
 
 /// The Level 3 place a student is held to once its montage has played
-/// through, and their travelogue draft so far.
+/// through. [draft] is an entry typed in an older version, kept as saved.
 class Level3Resume {
   const Level3Resume({required this.placeId, this.draft = ''});
 
@@ -143,7 +143,7 @@ class ResultsStore extends ChangeNotifier {
 
   Future<void> clearLevel3Resume() => _prefs.remove(_level3Key);
 
-  /// Ids of the Level 3 places whose travelogue has been submitted.
+  /// Ids of the Level 3 places the student has finished.
   Set<String> get level3Done =>
       (_prefs.getStringList(_level3DoneKey) ?? const <String>[]).toSet();
 

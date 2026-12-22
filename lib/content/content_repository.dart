@@ -174,7 +174,12 @@ QuickFact _quickFact(Map<String, dynamic> raw, String path) => QuickFact(
 Level3Content _level3(Map<String, dynamic> raw) {
   final places = _list(raw['places'], 'level3.places');
   _checkCount(places, _placeCount, 'level3.places');
+  final code = _str(raw['completionCode'], 'level3.completionCode');
+  if (code.trim().isEmpty) {
+    throw const ContentException('level3.completionCode: must not be blank');
+  }
   return Level3Content(
+    completionCode: code,
     musicAsset: _str(raw['musicAsset'], 'level3.musicAsset'),
     travelogue: _travelogue(_obj(raw['travelogue'], 'level3.travelogue')),
     places: [

@@ -68,6 +68,8 @@ final List<_Case> _cases = [
   ('quickFacts.for[0].rule', (j) => j['quickFacts']['for'][0]['rule'] = 'x'),
   ('writing.minClauseWords', (j) => j['writing']['minClauseWords'] = 0),
   ('level3', (j) => j.remove('level3')),
+  ('level3.completionCode', (j) => j['level3'].remove('completionCode')),
+  ('level3.completionCode', (j) => j['level3']['completionCode'] = ' '),
   ('level3.musicAsset', (j) => j['level3']['musicAsset'] = null),
   ('level3.travelogue.minSentences', (j) => _travelogue(j)['minSentences'] = 0),
   ('level3.travelogue.maxSentences', (j) => _travelogue(j)['maxSentences'] = 0),
@@ -134,6 +136,7 @@ void main() {
       }
     }
     expect(content.minClauseWords, 2);
+    expect(content.level3.completionCode, 'FINISH3');
     expect(content.level3.places, hasLength(5));
     expect(content.level3.travelogue.maxSentences, 7);
 

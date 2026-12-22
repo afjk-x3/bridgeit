@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:bridgeit/content/models.dart';
 import 'package:bridgeit/progress/progress_store.dart';
@@ -8,16 +9,11 @@ import 'package:bridgeit/progress/results_store.dart';
 import 'package:bridgeit/screens/level3_screen.dart';
 import 'package:bridgeit/screens/start_screen.dart';
 import 'package:bridgeit/widgets/send_answers_button.dart';
-import 'package:bridgeit/widgets/travelogue_editor.dart';
+import 'package:bridgeit/widgets/unlock_code_form.dart';
 
 import '../support/pump_app.dart';
 
-const _entry =
-    'We went to the dunes, and we rode a jeep. '
-    'The sand was hot, but the wind was cool. '
-    'I wanted to stay, yet we had to go. '
-    'I was tired, so I slept in the car. '
-    'It was the best trip of my life.';
+const _wrongCode = "That code didn't work. Check with your teacher.";
 
 Future<void> _open(WidgetTester tester) async {
   await pumpApp(
@@ -49,8 +45,10 @@ Future<void> _reachMap(WidgetTester tester) async {
 
 /// Chooses the first place. The montage loops, so only pump its frames.
 /// Picks Saud Beach on the map and drives there.
-Future<void> _driveToSaud(WidgetTester tester) async {
-  final pin = find.byKey(const ValueKey('pin-saud'));
+Future<void> _driveToSaud(WidgetTester tester) => _driveTo(tester, 'saud');
+
+Future<void> _driveTo(WidgetTester tester, String id) async {
+  final pin = find.byKey(ValueKey('pin-$id'));
   await tester.ensureVisible(pin);
   await tester.pump();
   await tester.tap(pin);
@@ -73,24 +71,18 @@ Future<void> _pumpPass(WidgetTester tester) async {
   }
 }
 
-Future<void> _reachEditor(WidgetTester tester) async {
+Future<void> _reachCode(WidgetTester tester) async {
   await _reachMontage(tester);
+  await _montageToCode(tester);
+}
+
+Future<void> _montageToCode(WidgetTester tester) async {
   await _pumpPass(tester);
   await tester.tap(find.text('Next'));
   await tester.pumpAndSettle();
   await _tap(tester, 'Next');
   await _tap(tester, 'Next');
 }
-
-// The button's label says what is missing, so find it by its place.
-bool _submitEnabled(WidgetTester tester) => tester
-    .widget<FilledButton>(
-      find.descendant(
-        of: find.byType(TravelogueEditor),
-        matching: find.byType(FilledButton),
-      ),
-    )
-    .enabled;
 
 void main() {
   testWidgets('toll gate, then the crossing, then the map', (tester) async {
@@ -176,54 +168,40 @@ void main() {
       find.textContaining('a comma before each conjunction'),
       findsOneWidget,
     );
+    expect(
+      find.textContaining('On the answer sheet from your teacher'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('then enter the code'), findsOneWidget);
   });
 
-  testWidgets('Submit opens when the counters are met, and the level ends', (
+  testWidgets('the right code saves the place and time, and ends the level', (
     tester,
   ) async {
-    await _reachEditor(tester);
-    final progress = tester
-        .element(find.byType(Level3Screen))
-        .read<ProgressStore>();
-    expect(_submitEnabled(tester), isFalse);
+    await _reachCode(tester);
+    final context = tester.element(find.byType(Level3Screen));
+    final progress = context.read<ProgressStore>();
+    final results = context.read<ResultsStore>();
+    var completions = 0;
+    progress.addListener(() => completions++);
 
-    await tester.enterText(find.byType(TextField), 'We ran, and they sat.');
-    await tester.pump(const Duration(milliseconds: 350));
-    expect(find.textContaining('Sentences: 1 of 5–7'), findsOneWidget);
-    expect(find.textContaining('Conjunctions: 1 of 4'), findsOneWidget);
-    expect(_submitEnabled(tester), isFalse);
-
-    await tester.enterText(find.byType(TextField), _entry);
-    await tester.pump(const Duration(milliseconds: 350));
-    expect(_submitEnabled(tester), isTrue);
-
-    await _tap(tester, 'Submit');
+    await tester.enterText(find.byType(TextField), '  fInIsh3 ');
+    final submit = tester
+        .widget<FilledButton>(find.widgetWithText(FilledButton, 'Submit'))
+        .onPressed!;
+    submit();
+    submit();
+    await tester.pumpAndSettle();
 
     expect(find.textContaining('Congratulations'), findsOneWidget);
+    expect(completions, 1);
     expect(progress.isCompleted(3), isTrue);
-    expect(
-      tester.element(find.byType(Level3Screen)).read<ResultsStore>().level3Done,
-      {'saud'},
-    );
-    expect(
-      tester
-          .element(find.byType(Level3Screen))
-          .read<ResultsStore>()
-          .level3Resume,
-      isNull,
-    );
-
-    final result =
-        tester
-                .element(find.byType(Level3Screen))
-                .read<ResultsStore>()
-                .results['3']
-            as Map<String, dynamic>;
-    expect(result['place'], 'Saud Beach, Pagudpud');
-    expect(result['entry'], _entry);
-    expect(result['sentences'], 5);
-    expect(result['conjunctions'], ['and', 'but', 'yet', 'so']);
-    expect(result['spellingWarnings'], 0);
+    expect(results.level3Done, {'saud'});
+    expect(results.level3Resume, isNull);
+    expect(results.results['3'], {
+      'place': 'Saud Beach, Pagudpud',
+      'activeMs': isA<int>(),
+    });
     expect(find.byType(SendAnswersButton), findsNothing);
     expect(find.byTooltip('Journey'), findsNothing);
 
@@ -231,39 +209,51 @@ void main() {
     expect(find.text('Choose a level'), findsOneWidget);
   });
 
-  testWidgets('conjunctions are colored and unknown words underlined', (
-    tester,
-  ) async {
-    await _reachEditor(tester);
-    await tester.enterText(
-      find.byType(TextField),
-      'We ran, and the crabz saud sat. We saw birds, and big crabs.',
-    );
-    await tester.pump(const Duration(milliseconds: 350));
+  testWidgets('a wrong or blank code changes nothing', (tester) async {
+    await _reachCode(tester);
+    final prefs = await SharedPreferences.getInstance();
+    Map<String, Object?> saved() => {
+      for (final key in prefs.getKeys()) key: prefs.get(key),
+    };
+    final before = saved();
 
-    final span = tester
-        .widget<TextField>(find.byType(TextField))
-        .controller!
-        .buildTextSpan(
-          context: tester.element(find.byType(TextField)),
-          withComposing: false,
-        );
-    final parts = span.children!.whereType<TextSpan>();
-    expect(
-      parts
-          .where((s) => s.style?.fontWeight == FontWeight.bold)
-          .map((s) => s.text),
-      ['and'],
-    );
-    expect(
-      parts
-          .where((s) => s.style?.decoration == TextDecoration.underline)
-          .map((s) => s.text),
-      ['crabz'],
-    );
+    // BRIDGE3 unlocks the level but doesn't finish it.
+    for (final code in ['   ', 'NOPE', 'BRIDGE3']) {
+      await tester.enterText(find.byType(TextField), code);
+      await tester.pump();
+      expect(find.text(_wrongCode), findsNothing);
+      await _tap(tester, 'Submit');
+      expect(find.text(_wrongCode), findsOneWidget);
+      expect(find.byType(CodeForm), findsOneWidget);
+      expect(saved(), before);
+    }
   });
 
-  testWidgets('the map and editor fit a 360x640 phone', (tester) async {
+  testWidgets('a second place needs the code again', (tester) async {
+    await _reachCode(tester);
+    await tester.enterText(find.byType(TextField), 'FINISH3');
+    await _tap(tester, 'Submit');
+    await _tap(tester, 'Back to levels');
+
+    await _tap(tester, 'Travelogue');
+    await _tap(tester, 'Next');
+    await _tap(tester, 'Proceed');
+    await _driveTo(tester, 'bangui');
+    await _montageToCode(tester);
+    final results = tester
+        .element(find.byType(Level3Screen))
+        .read<ResultsStore>();
+    await _tap(tester, 'Submit');
+    expect(find.text(_wrongCode), findsOneWidget);
+    expect(results.level3Done, {'saud'});
+
+    await tester.enterText(find.byType(TextField), 'FINISH3');
+    await _tap(tester, 'Submit');
+    expect(find.textContaining('Congratulations'), findsOneWidget);
+    expect(results.level3Done, {'saud', 'bangui'});
+  });
+
+  testWidgets('the map and montage fit a 360x640 phone', (tester) async {
     await _open(tester);
     tester.view.physicalSize = const Size(360, 640);
     await tester.pump();
@@ -276,16 +266,27 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('the journal keeps its room while typing', (tester) async {
-    await _reachEditor(tester);
-    tester.view.physicalSize = const Size(360, 640);
+  testWidgets('the code form fits a small phone with large text and the '
+      'keyboard open', (tester) async {
+    await _reachCode(tester);
+    tester.view.physicalSize = const Size(320, 640);
     tester.view.viewInsets = const FakeViewPadding(bottom: 300);
-    addTearDown(tester.view.resetViewInsets);
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await tester.pumpAndSettle();
 
+    await tester.enterText(find.byType(TextField), 'NOPE');
+    await _tap(tester, 'Submit');
     expect(tester.takeException(), isNull);
-    expect(find.text('Write about:'), findsNothing);
+    expect(find.text(_wrongCode), findsOneWidget);
+
+    await tester.ensureVisible(find.byType(TextField));
+    await tester.pumpAndSettle();
     expect(find.byType(TextField).hitTestable(), findsOneWidget);
+    await tester.ensureVisible(find.text('Submit'));
+    await tester.pumpAndSettle();
+    expect(find.text('Submit').hitTestable(), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('Drive to stops taking taps once the car sets off', (
@@ -307,21 +308,21 @@ void main() {
     expect(tester.widget<ButtonStyleButton>(drive).onPressed, isNull);
   });
 
-  testWidgets('back from the travelogue returns to the instructions', (
+  testWidgets('back from the code screen returns to the instructions', (
     tester,
   ) async {
-    await _reachEditor(tester);
-    await tester.enterText(find.byType(TextField), 'We went to the dunes.');
-    await tester.pump();
+    await _reachCode(tester);
 
-    await tester.tap(find.byTooltip('Back'));
+    await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.byType(TravelogueEditor), findsNothing);
+    expect(find.byType(CodeForm), findsNothing);
     expect(find.byType(Level3Screen), findsOneWidget);
     expect(find.text('YOUR ENTRY NEEDS'), findsOneWidget);
 
     await _tap(tester, 'Next');
-    expect(find.text('We went to the dunes.'), findsOneWidget);
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    expect(find.text('YOUR ENTRY NEEDS'), findsOneWidget);
   });
 
   testWidgets('after one pass the place is held: no Map, only Next', (
@@ -343,7 +344,7 @@ void main() {
     );
   });
 
-  testWidgets('a held place reopens at its instructions with the draft', (
+  testWidgets('a held place with an old draft reopens at its instructions', (
     tester,
   ) async {
     await pumpApp(
@@ -360,8 +361,22 @@ void main() {
 
     expect(find.text('YOUR ENTRY NEEDS'), findsOneWidget);
     await _tap(tester, 'Next');
-    expect(find.text('We went to the dunes.'), findsOneWidget);
-    expect(find.textContaining('Saud Beach, Pagudpud'), findsOneWidget);
+    expect(find.byType(CodeForm), findsOneWidget);
+    expect(
+      tester
+          .element(find.byType(Level3Screen))
+          .read<ResultsStore>()
+          .level3Resume
+          ?.draft,
+      'We went to the dunes.',
+    );
+
+    await tester.enterText(find.byType(TextField), 'FINISH3');
+    await _tap(tester, 'Submit');
+    expect(
+      tester.element(find.byType(Level3Screen)).read<ResultsStore>().level3Done,
+      {'saud'},
+    );
   });
 
   testWidgets('a draft held for a removed place is kept for the next place', (
@@ -392,12 +407,6 @@ void main() {
         .level3Resume;
     expect(saved?.placeId, 'saud');
     expect(saved?.draft, 'We went to the dunes.');
-
-    await tester.tap(find.text('Next'));
-    await tester.pumpAndSettle();
-    await _tap(tester, 'Next');
-    await _tap(tester, 'Next');
-    expect(find.text('We went to the dunes.'), findsOneWidget);
   });
 
   for (final (label, prefs) in [

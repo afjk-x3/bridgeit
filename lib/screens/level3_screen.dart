@@ -2,10 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
-import '../content/lexicon.dart';
 import '../content/models.dart';
-import '../game/spell_checker.dart';
-import '../game/travelogue_analyzer.dart';
 import '../progress/progress_store.dart';
 import '../progress/results_store.dart';
 import 'start_screen.dart';
@@ -15,7 +12,7 @@ import '../widgets/level_clock.dart';
 import '../widgets/montage_player.dart';
 import '../widgets/place_map.dart';
 import '../widgets/speech_bubble.dart';
-import '../widgets/travelogue_editor.dart';
+import '../widgets/unlock_code_form.dart';
 
 enum _Step {
   tollGate,
@@ -24,12 +21,12 @@ enum _Step {
   montage,
   goodbye,
   instructions,
-  travelogue,
+  code,
   ending,
 }
 
-/// Level 3: pass the toll gate, choose a place, watch its montage, then write
-/// a travelogue entry.
+/// Level 3: pass the toll gate, choose a place, watch its montage, write a
+/// travelogue entry on paper, then enter the teacher's code.
 class Level3Screen extends StatefulWidget {
   const Level3Screen({super.key});
 
@@ -39,21 +36,17 @@ class Level3Screen extends StatefulWidget {
 
 class _Level3ScreenState extends State<Level3Screen> {
   late final Level3Content _content;
-  late final TravelogueAnalyzer _analyzer;
-  late final SpellChecker _baseSpelling;
   final _clock = LevelClock();
   _Step _step = _Step.tollGate;
   Place? _place;
-  // Kept here so going back to the instructions doesn't lose the entry.
+  bool _saving = false;
+  // An entry typed in an older version: never shown, but not thrown away.
   String _draft = '';
 
   @override
   void initState() {
     super.initState();
     _content = context.read<GameContent>().level3;
-    final writing = context.read<WritingTools>();
-    _analyzer = TravelogueAnalyzer(writing.clauses, _content.travelogue);
-    _baseSpelling = writing.spelling;
     // A student who has watched a place's montage must write about that
     // place before choosing another, so they pick up at the instructions.
     final resume = context.read<ResultsStore>().level3Resume;
@@ -69,8 +62,8 @@ class _Level3ScreenState extends State<Level3Screen> {
     }
   }
 
-  void _hold({String? draft}) => context.read<ResultsStore>().saveLevel3Resume(
-    Level3Resume(placeId: _place!.id, draft: draft ?? _draft),
+  void _hold() => context.read<ResultsStore>().saveLevel3Resume(
+    Level3Resume(placeId: _place!.id, draft: _draft),
   );
 
   @override
@@ -81,38 +74,41 @@ class _Level3ScreenState extends State<Level3Screen> {
 
   void _go(_Step step) => setState(() => _step = step);
 
-  /// Words a student may copy from the captions, such as "sandboard".
-  SpellChecker get _spelling => _baseSpelling.withAllowed({
-    for (final picture in _place?.pictures ?? const <PlacePicture>[])
-      ...picture.caption.toLowerCase().split(RegExp('[^a-z]+')),
-  });
+  /// Whether [code] is the teacher's code. The right one saves the level.
+  bool _submit(String code) {
+    // A second tap while saving must not save again or show the error.
+    if (_saving) return true;
+    if (code.trim().toUpperCase() !=
+        _content.completionCode.trim().toUpperCase()) {
+      return false;
+    }
+    _complete();
+    return true;
+  }
 
-  Future<void> _submit(String entry) async {
+  Future<void> _complete() async {
+    _saving = true;
     final progress = context.read<ProgressStore>();
     final results = context.read<ResultsStore>();
-    final result = _analyzer.analyze(entry);
-    await results.saveResult(3, {
-      'place': _place?.name,
-      'entry': entry.trim(),
-      'sentences': result.sentenceCount,
-      'conjunctions': [
-        for (final span in result.counted)
-          entry.substring(span.start, span.end),
-      ],
-      'spellingWarnings': _spelling.check(entry).length,
-      'activeMs': _clock.elapsedMs,
-    });
-    if (_place != null) await results.markLevel3Done(_place!.id);
-    await progress.markCompleted(3);
-    await results.clearLevel3Resume();
-    if (mounted) _go(_Step.ending);
+    try {
+      await results.saveResult(3, {
+        'place': _place!.name,
+        'activeMs': _clock.elapsedMs,
+      });
+      await results.markLevel3Done(_place!.id);
+      await progress.markCompleted(3);
+      await results.clearLevel3Resume();
+      if (mounted) _go(_Step.ending);
+    } finally {
+      _saving = false;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    // Back on the travelogue returns to its instructions, not the menu.
+    // Back on the code screen returns to the instructions, not the menu.
     return PopScope(
-      canPop: _step != _Step.travelogue,
+      canPop: _step != _Step.code,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _go(_Step.instructions);
       },
@@ -181,27 +177,14 @@ class _Level3ScreenState extends State<Level3Screen> {
       onPressed: () => _go(_Step.instructions),
     ),
     _Step.instructions => _buildInstructions(),
-    _Step.travelogue => Padding(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // With the keyboard open, the journal box gets the room.
-          if (MediaQuery.viewInsetsOf(context).bottom == 0) ...[
-            _JournalPrompt(place: _place?.name),
-            const SizedBox(height: 10),
-          ],
-          Expanded(
-            child: TravelogueEditor(
-              analyzer: _analyzer,
-              rules: _content.travelogue,
-              spelling: _spelling,
-              onSubmit: _submit,
-              initialText: _draft,
-              onChanged: (text) => _hold(draft: _draft = text),
-            ),
-          ),
-        ],
+    _Step.code => Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: CodeForm(
+          prompt: 'Enter the code from your teacher to finish the level',
+          button: 'Submit',
+          onSubmit: _submit,
+        ),
       ),
     ),
     _Step.ending => _buildEnding(),
@@ -326,7 +309,8 @@ class _Level3ScreenState extends State<Level3Screen> {
                             children: [
                               TextSpan(
                                 text:
-                                    'Write a travelogue entry describing your '
+                                    'On the answer sheet from your teacher, '
+                                    'write a travelogue entry describing your '
                                     'travelling experience. Include ',
                               ),
                               TextSpan(text: 'where you went', style: _topic),
@@ -344,7 +328,12 @@ class _Level3ScreenState extends State<Level3Screen> {
                                 text: 'lessons or memories',
                                 style: _topic,
                               ),
-                              TextSpan(text: ' you took away.'),
+                              TextSpan(
+                                text:
+                                    ' you took away. Submit your answer sheet '
+                                    'to your teacher, then enter the code your '
+                                    'teacher gives you.',
+                              ),
                             ],
                           ),
                           style: TextStyle(
@@ -364,7 +353,7 @@ class _Level3ScreenState extends State<Level3Screen> {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           child: FilledButton(
-            onPressed: () => _go(_Step.travelogue),
+            onPressed: () => _go(_Step.code),
             child: const Text('Next'),
           ),
         ),
@@ -804,92 +793,4 @@ class _Need extends StatelessWidget {
       ],
     ),
   );
-}
-
-/// Above the journal: the guide with her journal and what to write about.
-class _JournalPrompt extends StatelessWidget {
-  const _JournalPrompt({required this.place});
-
-  final String? place;
-
-  static const _topics = [
-    'where you went',
-    'what you did',
-    'what you saw',
-    'how you felt',
-    "what you'll remember",
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    final place = this.place;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            // A framed portrait: face and journal, cropped at the waist.
-            Container(
-              width: 84,
-              height: 116,
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(
-                color: AppColors.sky,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: AppColors.ink, width: 3),
-              ),
-              child: OverflowBox(
-                alignment: Alignment.topCenter,
-                maxHeight: 200,
-                child: SvgPicture.asset(
-                  'assets/images/girl_journal.svg',
-                  height: 190,
-                  semanticsLabel: 'Your guide, holding her journal',
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: SpeechBubble(
-                place == null
-                    ? "I'll write about our trip in my journal. I hope you "
-                          'will too!'
-                    : "I'll write about our trip to $place in my journal. I "
-                          'hope you will too!',
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 6),
-        const Text(
-          'Write about:',
-          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800),
-        ),
-        const SizedBox(height: 4),
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [
-            for (final topic in _topics)
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                decoration: BoxDecoration(
-                  color: AppColors.card,
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: AppColors.lightTeal, width: 2),
-                ),
-                child: Text(
-                  topic,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ],
-    );
-  }
 }

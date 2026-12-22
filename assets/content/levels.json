@@ -221,6 +221,7 @@
     "minClauseWords": 2
   },
   "level3": {
+    "completionCode": "FINISH3",
     "musicAsset": "assets/audio/montage.ogg",
     "travelogue": {
       "minSentences": 5,

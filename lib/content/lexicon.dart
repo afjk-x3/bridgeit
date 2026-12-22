@@ -7,13 +7,8 @@ import 'models.dart';
 
 /// The checkers for student writing, built once at startup.
 class WritingTools {
-  const WritingTools({
-    required this.clauses,
-    required this.sentences,
-    required this.spelling,
-  });
+  const WritingTools({required this.sentences, required this.spelling});
 
-  final ClauseChecker clauses;
   final SentenceChecker sentences;
   final SpellChecker spelling;
 }
@@ -26,7 +21,6 @@ Future<WritingTools> loadWritingTools(
   final words = await loadLexicon(bundle, 'assets/lexicon/words.txt');
   final clauses = ClauseChecker(verbs, minWords: content.minClauseWords);
   return WritingTools(
-    clauses: clauses,
     sentences: SentenceChecker(clauses),
     spelling: SpellChecker(
       words,

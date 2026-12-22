@@ -103,6 +103,19 @@ void main() {
     );
   });
 
+  test('level 3 without a typed entry lists only the place and time', () {
+    final report = lines({
+      '3': {'place': 'Saud Beach, Pagudpud', 'activeMs': 5000},
+    });
+    final start = report.indexOf('Level 3: Travelogue');
+    expect(report.sublist(start, report.indexOf('Totals')), [
+      'Level 3: Travelogue',
+      'Place: Saud Beach, Pagudpud',
+      'Active time: 0 min 5 s',
+    ]);
+    expect(report, contains('Overall active time: 0 min 5 s'));
+  });
+
   test('totals add the levels done so far', () {
     expect(
       lines(_results),
