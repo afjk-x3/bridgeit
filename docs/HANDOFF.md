@@ -4,7 +4,30 @@ Context for picking up this work in a new session. Read the latest session below
 
 ## Latest session: 23 December 2026, the client's review (committed on `v2`, not pushed)
 
-Eight changes from the client's review, one commit each, plus two follow-ups from code review.
+### Start here next session
+
+**State:** all eight items of the client's review are done. `v2` is 15 commits ahead of `origin/v2` (this handoff included), not pushed or released. The newest public build is `v0.2.0-test.3` (21 December), so the client has seen none of this. Codes: `FINISH3` is final (owner, 23 December); `BRIDGE2` and `BRIDGE3` work but are still "To confirm" in the PRD.
+
+**Next steps, in order**
+1. Listen on a real phone, using the list below. It needs a person; the emulator proved playback and volume only. The levels are constants: `_musicVolume` and `_loweredVolume` in `lib/audio/background_music.dart`.
+2. When the owner says so, push `v2` and release test build 4. Raise the version in `pubspec.yaml` together with `appVersion` in `lib/report/answer_report.dart`.
+3. Improvements to offer the owner. None is approved yet, so ask which ones first:
+   - Fix the 3 px overflow of the Level 3 ending signs at 320 px wide with 1.3x text.
+   - Keep the "Level 2 unlocked!" message from covering the Next button on the story screen.
+   - Do not repeat clip 23 when the student comes back from the code screen.
+   - Stop the voice at the tap instead of at the end of the page transition.
+   - Add the sound button to the Credits screen, the only app screen without one.
+   - Update `docs/DEV-PRD.md` (still describes the typed travelogue) and add the client's music and voice to `docs/MEDIA-CREDITS.md`.
+
+**Waiting on the client:** photographer names and distribution permission for the photos, song and recordings; whether the nine beach photos show Fort Ilocandia; approval of the lyric timing, the hints and examples we wrote, and the redrawn logo.
+
+**Working tree:** `test/progress/sound_settings_test.dart` may show as modified. It is a line-ending difference only; leave it out of commits.
+
+**Test setup:** use the AVD `BridgeIt_QA_five`. `Medium_Phone_API_36.1` holds the owner's progress; do not install there. App tests get a silent `FakePlayer` from `pumpApp` (`test/support/`).
+
+### What was done
+
+Eight changes from the client's review, one main commit each, plus follow-ups.
 
 | Item | Commit | Result |
 |---|---|---|
@@ -12,8 +35,8 @@ Eight changes from the client's review, one commit each, plus two follow-ups fro
 | 2 | `7ca60c5` | Only Level 2's done panel has "Send my answers" |
 | 3 | `3349f35` | The car crosses in 2.5 s and `BridgeSound` plays a cheer. |
 | 4 | `e7dce49` | Quick Facts show `; however,` and `because`, with a note for joining words |
-| 5 | `32f8b0f` | Level 3 is written on paper; `level3.completionCode` (placeholder `FINISH3`) finishes it. The travelogue editor and analyzer are deleted |
-| 6 | `c640fe2` | `BackgroundMusic` loops at 30%; `MusicHold` pauses it for the song and the montage. Every screen has the sound button, Level 2 included |
+| 5 | `32f8b0f` | Level 3 is written on paper; `level3.completionCode` (`FINISH3`, kept by the owner) finishes it. The travelogue editor and analyzer are deleted |
+| 6 | `c640fe2` | `BackgroundMusic` loops at 30%; `MusicHold` pauses it for the song and the montage. Every screen except Credits has the sound button, Level 2 included |
 | 7 | `d35d0d1` | `Voice` and `VoiceClips` play the guide's lines; the music drops to 10% meanwhile |
 | 8 | `6f6ea4e` | The launcher icon is `logo.svg` without the wordmark. A later commit adds an adaptive icon with the same artwork for Android 8 and later; Android 7 keeps the square PNGs |
 | Review | `83a306d` | just_audio's cache is cleared at each start. It keeps an empty copy of a missing sound and never refreshes a replaced one |
@@ -35,18 +58,15 @@ Eight changes from the client's review, one commit each, plus two follow-ups fro
 - A phone call, and unplugging headphones, during music and voice.
 
 **Behavior to know**
-- Teachers get Level 3 answers on paper (owner, 23 December). The app only saves the place and time, which reach the PDF report if the student finishes Level 2 again.
+- Teachers get Level 3 answers on paper, and give the code only after correcting the paper (owner, 23 December). The app only saves the place and time, which reach the PDF report if the student finishes Level 2 again.
 - A draft typed in an older version stays saved but is not shown. The right code clears it.
 - The voice stops when the page transition ends, about half a second after leaving a level.
 - Opening the app takes audio focus, even when muted, so another app's music will probably stop.
 - Clip 23 plays again when the student goes back from the code screen.
 
-**Open questions**
-- The real Level 3 completion code. The code screen stays (owner, 23 December): teachers give the code only after correcting the paper.
-
 **Known, not changed:** the Level 3 ending signs overflow by 3 px at 320 px wide with 1.3x text. The "Level 2 unlocked!" message briefly covers the Next button. `docs/DEV-PRD.md` still describes the typed travelogue. `docs/MEDIA-CREDITS.md` has no rows for the client's music and voice clips.
 
-## 20 December 2026 — Level 3 cut to five destinations (uncommitted on `v2`)
+## 20 December 2026 — Level 3 cut to five destinations (committed as `875e57c`)
 
 Level 3 now has five places in north-to-south map order: Saud Beach (`saud`), Bangui Windmills (`bangui`), Laoag Sinking Bell Tower (`bell_tower`), Fort Ilocandia (`fort_ilocandia`) and San Agustin Church of Paoay (`paoay`). `la_paz`, `burgos`, `badoc` and `pangil` are removed, with their photo folders and icons. The photos are the client's, resized to 1080 px JPEG with no EXIF. Paoay has three photo files and cycles `1, 2, 3, 1, 2` in `levels.json`, so its montage still lasts 20 s. This supersedes the seven-destination parts of [the final client asset handoff](HANDOFF-FINAL-CLIENT-ASSETS.md).
 
@@ -55,7 +75,6 @@ Level 3 now has five places in north-to-south map order: Saud Beach (`saud`), Ba
 - **Open decisions:** the client must confirm that the nine Fort Ilocandia beach photos show Fort Ilocandia (no landmark is visible; phone GPS only). The bell tower is Laoag's, not Bacarra's (the sign in the photo and GPS agree). Portrait photos sit under the caption panel by about 6–11% at full zoom; `montage_player.dart` is unchanged.
 - **Checks:** analyzer clean, 351 tests pass, release APK built and checked offline on an isolated AVD (`BridgeIt_QA_five`) for all 25 slots. Emulator audio was off, so the montage music was not heard.
 - **Finished-place check (21 December):** the Level 3 map shows a green check on each place the student has submitted a travelogue for. New save key `level3_done_v1` (a list of place ids, written on submit). An install that finished Level 3 before this change has no list, so the place named in its first result (`results_v1`) is checked too. The key is not cleared on replay.
-- Nothing is committed. `docs/PRD.md` is untouched.
 
 ## 3 December 2026 — final client photo handoff
 
@@ -94,7 +113,6 @@ Pending client decisions include cue and wording approval, the educational draft
 
 **Open from this session:**
 - The Level 3 "crossed" bubble still says "Thank you, Bridge Builder!" rather than the student's name; the owner may want that too.
-- `assets/images/icon.svg` (launcher icon) still follows the old logo drawing.
 - The Wireframes v3 canvas doesn't show the driver's-view Level 2 story, the new instructions card, the hidden Map after a pass, or the removed railing.
 - The client hasn't approved the new logo.
 - The round "≡" button over the guide while typing on the emulator is Android's, not the app's.

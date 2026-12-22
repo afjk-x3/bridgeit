@@ -43,7 +43,7 @@ After playing all three levels, the student should be able to:
 - **Delivery:** an Android app file (APK) installed on the students' phones.
 - **Language:** English only.
 - **Internet:** not needed. The app works fully offline after it is installed. Students do not sign in.
-- **Sound:** a button on every screen turns all sound on and off.
+- **Sound:** a button on every screen except Credits turns all sound on and off.
 
 # 5. How the game flows
 
@@ -115,7 +115,7 @@ When the bridge is sturdy, the car drives across in about 2.5 seconds. A short c
 - **Montage.** The chosen place plays a short montage of **5 pictures**, each with a caption, shown one after another with a slow zoom and fade, over simple background music. The captions are listed in Appendix A. After one full montage the student stays with that place until its entry is finished.
 - **Instructions.** The character says goodbye and asks the student to write about the trip: where they went, what they did and saw, how they felt and what they learned. The screen lists what the entry needs.
 - **Travelogue entry, on paper.** The student writes **5 to 7 sentences** with **at least 4 coordinating conjunctions** that join two clauses on the answer sheet from the teacher. The app does not collect or check this entry. The teacher checks the paper on the spot.
-- **Teacher's code.** For a correct paper, the teacher gives a code. The student enters it to finish the level. A wrong code changes nothing. Each new place needs the code again. **Placeholder:** FINISH3
+- **Teacher's code.** For a correct paper, the teacher gives a code. The student enters it to finish the level. A wrong code changes nothing. Each new place needs the code again. The code is FINISH3.
 - **Ending.** The character congratulates the student and the journey ends.
 
 # 7. What the app will do
@@ -215,7 +215,7 @@ Right and wrong answers are also shown with icons, words and movement, not only 
 | 1 | What grade level are the students? | To confirm |
 | 2 | Will students play with the teacher guiding the class, on their own, or both? | To confirm |
 | 3 | The unlock codes for Levels 2 and 3. **Placeholder:** BRIDGE2 and BRIDGE3 unless you send others | To confirm |
-| 3a | The code that finishes Level 3. **Placeholder:** FINISH3 unless you send another | To confirm |
+| 3a | The code that finishes Level 3 | Decided: FINISH3 |
 | 4 | The 7 Level 2 sentence pairs, with explanations and hints (Section 8) | Received |
 | 5 | Captions for the montage pictures. Please replace or approve our placeholders in Appendix A | To confirm |
 | 6 | The song as an MP3 file, and the lyrics with the time each line starts | Received |
