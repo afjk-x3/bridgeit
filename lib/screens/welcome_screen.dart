@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
 import '../progress/results_store.dart';
+import '../widgets/sound_button.dart';
 import '../widgets/speech_bubble.dart';
 import 'start_screen.dart';
 
@@ -59,10 +60,19 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        SvgPicture.asset(
-                          'assets/images/logo.svg',
-                          height: 96,
-                          semanticsLabel: 'BridgeIt logo',
+                        Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            SvgPicture.asset(
+                              'assets/images/logo.svg',
+                              height: 96,
+                              semanticsLabel: 'BridgeIt logo',
+                            ),
+                            const Align(
+                              alignment: Alignment.centerRight,
+                              child: SoundButton(),
+                            ),
+                          ],
                         ),
                         const SizedBox(height: 12),
                         if (_asking) _buildForm() else _buildGreeting(),

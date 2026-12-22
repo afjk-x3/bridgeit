@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import '../progress/sound_settings.dart';
 import '../theme/app_theme.dart';
 
-/// Turns the song and montage music on or off.
+/// Turns all the app's sound on or off.
 class SoundButton extends StatelessWidget {
   const SoundButton({super.key});
 

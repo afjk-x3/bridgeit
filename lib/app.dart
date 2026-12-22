@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:just_audio/just_audio.dart';
 import 'package:provider/provider.dart';
 
+import 'audio/background_music.dart';
 import 'content/lexicon.dart';
 import 'content/models.dart';
 import 'progress/progress_store.dart';
@@ -24,6 +26,7 @@ class BridgeItApp extends StatelessWidget {
     required this.sound,
     required this.writing,
     this.sender = const AnswerSender(),
+    this.newPlayer = AudioPlayer.new,
   });
 
   final GameContent content;
@@ -32,6 +35,7 @@ class BridgeItApp extends StatelessWidget {
   final SoundSettings sound;
   final WritingTools writing;
   final AnswerSender sender;
+  final AudioPlayer Function() newPlayer;
 
   @override
   Widget build(BuildContext context) {
@@ -43,6 +47,11 @@ class BridgeItApp extends StatelessWidget {
         ChangeNotifierProvider<ProgressStore>.value(value: progress),
         ChangeNotifierProvider<ResultsStore>.value(value: results),
         ChangeNotifierProvider<SoundSettings>.value(value: sound),
+        Provider<BackgroundMusic>(
+          lazy: false,
+          create: (_) => BackgroundMusic(newPlayer(), sound),
+          dispose: (_, music) => music.dispose(),
+        ),
       ],
       child: MaterialApp(
         title: 'BridgeIt',

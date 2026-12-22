@@ -342,6 +342,42 @@ void main() {
     }
   });
 
+  testWidgets('the bar shows its whole text beside both buttons', (
+    tester,
+  ) async {
+    final font = rootBundle.load('assets/fonts/Nunito-Variable.ttf');
+    await (FontLoader('Nunito')..addFont(font)).load();
+    await _openBridge(tester);
+    await _tryPiece(tester, _first(tester).conjunction);
+    await _tap(tester, 'Strengthen the Bridge');
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+    for (final (width, scale) in [(320.0, 1.0), (320.0, 1.3), (360.0, 1.0)]) {
+      tester.view.physicalSize = Size(width, 640);
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final sound = tester.getRect(find.byTooltip('Sound on'));
+      for (final text in ['LEVEL 2 · BRIDGE 1 OF 7', 'Strengthen the bridge']) {
+        final line = _inBar(text);
+        expect(tester.getRect(line).right, lessThanOrEqualTo(sound.left));
+        expect(tester.getRect(line).top, greaterThanOrEqualTo(0));
+        expect(tester.getRect(line).bottom, lessThanOrEqualTo(72));
+        // No word is broken: every line starts at a word.
+        final paragraph = tester.renderObject<RenderParagraph>(line);
+        for (final word in RegExp(r'\S+').allMatches(text)) {
+          expect(
+            paragraph.getBoxesForSelection(
+              TextSelection(baseOffset: word.start, extentOffset: word.end),
+            ),
+            hasLength(1),
+            reason: '${word[0]} at $width x$scale',
+          );
+        }
+      }
+    }
+  });
+
   testWidgets('the right piece explains why, then asks for a sentence', (
     tester,
   ) async {
@@ -764,8 +800,7 @@ void main() {
         );
       }
 
-      expect(find.byTooltip('Sound on'), findsNothing);
-      expect(find.byTooltip('Sound off'), findsNothing);
+      expect(find.byTooltip('Sound on').hitTestable(), findsOneWidget);
       for (final clause in [bridge.left, bridge.right]) {
         final label = find.text(clause);
         final paragraph = tester.renderObject<RenderParagraph>(label);

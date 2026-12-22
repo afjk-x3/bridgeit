@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
+import '../audio/background_music.dart';
 import '../content/models.dart';
 import '../progress/progress_store.dart';
 import '../progress/results_store.dart';
@@ -158,12 +159,14 @@ class _Level3ScreenState extends State<Level3Screen> {
       onPressed: () => _go(_Step.map),
     ),
     _Step.map => _buildMap(),
-    _Step.montage => MontagePlayer(
-      place: _place!,
-      musicAsset: _content.musicAsset,
-      onDone: () => _go(_Step.goodbye),
-      onMap: () => _go(_Step.map),
-      onPassed: _hold,
+    _Step.montage => MusicHold(
+      child: MontagePlayer(
+        place: _place!,
+        musicAsset: _content.musicAsset,
+        onDone: () => _go(_Step.goodbye),
+        onMap: () => _go(_Step.map),
+        onPassed: _hold,
+      ),
     ),
     _Step.goodbye => _Story(
       picture: 'assets/images/girl_journal.svg',

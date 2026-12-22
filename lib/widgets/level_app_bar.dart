@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
@@ -14,6 +16,19 @@ AppBar levelAppBar(
   bool journey = true,
   bool dark = false,
 }) {
+  final titles = Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        kicker ?? 'LEVEL $level',
+        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+      ),
+      Text(
+        title,
+        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+      ),
+    ],
+  );
   return AppBar(
     automaticallyImplyLeading: false,
     backgroundColor: dark ? AppColors.primary : null,
@@ -24,25 +39,47 @@ AppBar levelAppBar(
       child: Center(child: SquareBackButton()),
     ),
     titleSpacing: 12,
-    title: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          kicker ?? 'LEVEL $level',
-          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
-        ),
-        Text(
-          title,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
-        ),
-      ],
-    ),
+    title: level == 2 ? _WrappedTitles(titles) : titles,
     actions: [
-      if (level != 2) const SoundButton(),
-      if (level != 2 && journey) const SizedBox(width: 8),
+      const SoundButton(),
+      if (journey) const SizedBox(width: 8),
       if (journey) const JourneyButton(),
       const SizedBox(width: 16),
     ],
+  );
+}
+
+/// Level 2's bar text, which must keep its bridge number readable on a narrow
+/// phone: it wraps, then shrinks if the bar is too low for the lines.
+class _WrappedTitles extends StatelessWidget {
+  const _WrappedTitles(this.titles);
+
+  final Widget titles;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) => ConstrainedBox(
+      // AppBar does not limit its title to the 72 px bar.
+      constraints: const BoxConstraints(maxHeight: 64),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            // Never narrower than "Strengthen", which would break mid-word.
+            maxWidth: max(
+              box.maxWidth,
+              MediaQuery.textScalerOf(context).scale(100),
+            ),
+          ),
+          child: DefaultTextStyle.merge(
+            softWrap: true,
+            overflow: TextOverflow.clip,
+            child: titles,
+          ),
+        ),
+      ),
+    ),
   );
 }
 

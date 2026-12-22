@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../theme/app_theme.dart';
 import '../widgets/bridge_scene.dart';
 import '../widgets/level_app_bar.dart';
+import '../widgets/sound_button.dart';
 
 class StartScreen extends StatelessWidget {
   const StartScreen({super.key});
@@ -35,46 +36,59 @@ class StartScreen extends StatelessWidget {
           ),
           const Positioned(left: 0, right: 0, bottom: 0, child: BridgeStrip()),
           SafeArea(
-            child: Center(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.only(bottom: 160),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SvgPicture.asset(
-                      'assets/images/logo.svg',
-                      width: 260,
-                      semanticsLabel: 'BridgeIt logo',
-                    ),
-                    const SizedBox(height: 32),
-                    Tooltip(
-                      message: 'Play',
-                      child: FilledButton.icon(
-                        style: FilledButton.styleFrom(
-                          minimumSize: const Size(140, 64),
-                          textStyle: const TextStyle(
-                            fontFamily: 'Nunito',
-                            fontSize: 20,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        icon: const Icon(Icons.play_arrow, size: 28),
-                        label: const Text('Play'),
-                        onPressed: () =>
-                            Navigator.pushNamed(context, '/welcome'),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    OutlinedButton(
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size(140, 48),
-                      ),
-                      onPressed: () => _showCredits(context),
-                      child: const Text('Credits'),
-                    ),
-                  ],
+            child: Column(
+              children: [
+                const Align(
+                  alignment: Alignment.centerRight,
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(16, 16, 16, 0),
+                    child: SoundButton(),
+                  ),
                 ),
-              ),
+                Expanded(
+                  child: Center(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.only(bottom: 160),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          SvgPicture.asset(
+                            'assets/images/logo.svg',
+                            width: 260,
+                            semanticsLabel: 'BridgeIt logo',
+                          ),
+                          const SizedBox(height: 32),
+                          Tooltip(
+                            message: 'Play',
+                            child: FilledButton.icon(
+                              style: FilledButton.styleFrom(
+                                minimumSize: const Size(140, 64),
+                                textStyle: const TextStyle(
+                                  fontFamily: 'Nunito',
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              icon: const Icon(Icons.play_arrow, size: 28),
+                              label: const Text('Play'),
+                              onPressed: () =>
+                                  Navigator.pushNamed(context, '/welcome'),
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          OutlinedButton(
+                            style: OutlinedButton.styleFrom(
+                              minimumSize: const Size(140, 48),
+                            ),
+                            onPressed: () => _showCredits(context),
+                            child: const Text('Credits'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ],

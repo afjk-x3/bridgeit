@@ -6,6 +6,7 @@ import '../content/level_summaries.dart';
 import '../progress/progress_store.dart';
 import '../theme/app_theme.dart';
 import '../widgets/level_app_bar.dart';
+import '../widgets/sound_button.dart';
 import '../widgets/unlock_code_form.dart';
 
 class LevelMenuScreen extends StatelessWidget {
@@ -31,6 +32,10 @@ class LevelMenuScreen extends StatelessWidget {
                   'assets/images/logo.svg',
                   height: 80,
                   semanticsLabel: 'BridgeIt logo',
+                ),
+                const Align(
+                  alignment: Alignment.centerRight,
+                  child: SoundButton(),
                 ),
               ],
             ),

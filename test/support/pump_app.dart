@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:just_audio/just_audio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:bridgeit/app.dart';
@@ -11,6 +12,8 @@ import 'package:bridgeit/progress/progress_store.dart';
 import 'package:bridgeit/progress/results_store.dart';
 import 'package:bridgeit/progress/sound_settings.dart';
 import 'package:bridgeit/report/answer_sender.dart';
+
+import 'fake_player.dart';
 
 /// Records what would go to the share sheet, without touching the platform.
 class FakeSender extends AnswerSender {
@@ -36,6 +39,7 @@ Future<void> pumpApp(
   bool newStudent = false,
   bool silentSong = false,
   AnswerSender sender = const AnswerSender(),
+  AudioPlayer Function() newPlayer = FakePlayer.new,
 }) async {
   tester.view.physicalSize = const Size(411, 891);
   tester.view.devicePixelRatio = 1;
@@ -74,6 +78,7 @@ Future<void> pumpApp(
       sound: sound,
       writing: writing,
       sender: sender,
+      newPlayer: newPlayer,
     ),
   );
 }
