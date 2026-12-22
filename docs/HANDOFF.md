@@ -15,7 +15,7 @@ Eight changes from the client's review, one commit each, plus two follow-ups fro
 | 5 | `32f8b0f` | Level 3 is written on paper; `level3.completionCode` (placeholder `FINISH3`) finishes it. The travelogue editor and analyzer are deleted |
 | 6 | `c640fe2` | `BackgroundMusic` loops at 30%; `MusicHold` pauses it for the song and the montage. Every screen has the sound button, Level 2 included |
 | 7 | `d35d0d1` | `Voice` and `VoiceClips` play the guide's lines; the music drops to 10% meanwhile |
-| 8 | `6f6ea4e` | The launcher icon is `logo.svg` without the wordmark |
+| 8 | `6f6ea4e` | The launcher icon is `logo.svg` without the wordmark. A later commit adds an adaptive icon with the same artwork for Android 8 and later; Android 7 keeps the square PNGs |
 | Review | `83a306d` | just_audio's cache is cleared at each start. It keeps an empty copy of a missing sound and never refreshes a replaced one |
 | Review | `79ffb33` | A stronger double-submit test for the teacher's code |
 
@@ -42,8 +42,7 @@ Eight changes from the client's review, one commit each, plus two follow-ups fro
 - Clip 23 plays again when the student goes back from the code screen.
 
 **Open questions**
-- The real Level 3 completion code.
-- The launcher icon: Android 8 and later shrink it onto a white disc, and the bridge's thin bars blur at 48 and 72 px. An adaptive icon would fill the disc. Nothing was simplified or added.
+- The real Level 3 completion code. The code screen stays (owner, 23 December): teachers give the code only after correcting the paper.
 
 **Known, not changed:** the Level 3 ending signs overflow by 3 px at 320 px wide with 1.3x text. The "Level 2 unlocked!" message briefly covers the Next button. `docs/DEV-PRD.md` still describes the typed travelogue. `docs/MEDIA-CREDITS.md` has no rows for the client's music and voice clips.
 
