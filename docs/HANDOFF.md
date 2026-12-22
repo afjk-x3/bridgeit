@@ -35,7 +35,7 @@ Eight changes from the client's review, one commit each, plus two follow-ups fro
 - A phone call, and unplugging headphones, during music and voice.
 
 **Behavior to know**
-- Level 3 results reach the teacher only if the student finishes Level 2 again, because Level 3 has no send button.
+- Teachers get Level 3 answers on paper (owner, 23 December). The app only saves the place and time, which reach the PDF report if the student finishes Level 2 again.
 - A draft typed in an older version stays saved but is not shown. The right code clears it.
 - The voice stops when the page transition ends, about half a second after leaving a level.
 - Opening the app takes audio focus, even when muted, so another app's music will probably stop.
@@ -44,7 +44,6 @@ Eight changes from the client's review, one commit each, plus two follow-ups fro
 **Open questions**
 - The real Level 3 completion code.
 - The launcher icon: Android 8 and later shrink it onto a white disc, and the bridge's thin bars blur at 48 and 72 px. An adaptive icon would fill the disc. Nothing was simplified or added.
-- How should teachers get Level 3 results, now that the send button is gone?
 
 **Known, not changed:** the Level 3 ending signs overflow by 3 px at 320 px wide with 1.3x text. The "Level 2 unlocked!" message briefly covers the Next button. `docs/DEV-PRD.md` still describes the typed travelogue. `docs/MEDIA-CREDITS.md` has no rows for the client's music and voice clips.
 
