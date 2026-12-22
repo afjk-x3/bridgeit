@@ -2,6 +2,52 @@
 
 Context for picking up this work in a new session. Read the latest session below first, then the older notes, [PRD.md](PRD.md) (client view) and [DEV-PRD.md](DEV-PRD.md) (build plan).
 
+## Latest session: 23 December 2026, the client's review (committed on `v2`, not pushed)
+
+Eight changes from the client's review, one commit each, plus two follow-ups from code review.
+
+| Item | Commit | Result |
+|---|---|---|
+| 1 | `bb8b49d` | The ended song's button and message say Replay |
+| 2 | `7ca60c5` | Only Level 2's done panel has "Send my answers" |
+| 3 | `3349f35` | The car crosses in 2.5 s and `BridgeSound` plays a cheer. **The sound file is not in the repo yet** |
+| 4 | `e7dce49` | Quick Facts show `; however,` and `because`, with a note for joining words |
+| 5 | `32f8b0f` | Level 3 is written on paper; `level3.completionCode` (placeholder `FINISH3`) finishes it. The travelogue editor and analyzer are deleted |
+| 6 | `c640fe2` | `BackgroundMusic` loops at 30%; `MusicHold` pauses it for the song and the montage. Every screen has the sound button, Level 2 included |
+| 7 | `d35d0d1` | `Voice` and `VoiceClips` play the guide's lines; the music drops to 10% meanwhile |
+| 8 | `6f6ea4e` | The launcher icon is `logo.svg` without the wordmark |
+| Review | `83a306d` | just_audio's cache is cleared at each start. It keeps an empty copy of a missing sound and never refreshes a replaced one |
+| Review | `79ffb33` | A stronger double-submit test for the teacher's code |
+
+**The client's audio files (all present, committed)**
+- `assets/audio/background.mp3`: the instrumental of the FANBOYS song.
+- `assets/audio/voice/01.mp3` to `26.mp3`: the guide's lines, numbered as in [VOICE-SCRIPT.md](VOICE-SCRIPT.md).
+
+**Missing:** `assets/audio/bridge_crossed.mp3`. The owner picked "Level Up 03" by rhodesmas (https://freesound.org/s/320657/, CC BY 4.0), and both credits files already name it. The owner has not yet approved a download. Until the file is added, the crossing is silent.
+
+**Checks:** analyzer clean, 402 tests pass, release APK builds. On the emulator `BridgeIt_QA_five`, all three levels were completed with the audio and with every audio file missing. Updating from the missing-audio build brought the sound back without clearing data.
+
+**Still needs a listening check on a real phone** (the emulator only showed which players ran and at what volume)
+- Each clip says the words of its bubble in VOICE-SCRIPT.md, and plays on the right screen. The gaps between clips sound natural.
+- The balance of the voice (100%), music (30%, and 10% under the voice), theme song and montage music.
+- The seam where the background music loops, and how soon it starts after launch.
+- The bridge sound, once added: it plays on arrival and is not cut off by the next bridge.
+- A phone call, and unplugging headphones, during music and voice.
+
+**Behavior to know**
+- Level 3 results reach the teacher only if the student finishes Level 2 again, because Level 3 has no send button.
+- A draft typed in an older version stays saved but is not shown. The right code clears it.
+- The voice stops when the page transition ends, about half a second after leaving a level.
+- Opening the app takes audio focus, even when muted, so another app's music will probably stop.
+- Clip 23 plays again when the student goes back from the code screen.
+
+**Open questions**
+- The real Level 3 completion code.
+- The launcher icon: Android 8 and later shrink it onto a white disc, and the bridge's thin bars blur at 48 and 72 px. An adaptive icon would fill the disc. Nothing was simplified or added.
+- How should teachers get Level 3 results, now that the send button is gone?
+
+**Known, not changed:** the Level 3 ending signs overflow by 3 px at 320 px wide with 1.3x text. The "Level 2 unlocked!" message briefly covers the Next button. `docs/DEV-PRD.md` still describes the typed travelogue. `docs/MEDIA-CREDITS.md` has no rows for the client's music and voice clips.
+
 ## 20 December 2026 — Level 3 cut to five destinations (uncommitted on `v2`)
 
 Level 3 now has five places in north-to-south map order: Saud Beach (`saud`), Bangui Windmills (`bangui`), Laoag Sinking Bell Tower (`bell_tower`), Fort Ilocandia (`fort_ilocandia`) and San Agustin Church of Paoay (`paoay`). `la_paz`, `burgos`, `badoc` and `pangil` are removed, with their photo folders and icons. The photos are the client's, resized to 1080 px JPEG with no EXIF. Paoay has three photo files and cycles `1, 2, 3, 1, 2` in `levels.json`, so its montage still lasts 20 s. This supersedes the seven-destination parts of [the final client asset handoff](HANDOFF-FINAL-CLIENT-ASSETS.md).

@@ -1,19 +1,19 @@
 ---
 title: BridgeIt
-subtitle: Project Overview (Product Requirements Document) · Version 2.1 · 1 November 2026
+subtitle: Project Overview (Product Requirements Document) · Version 2.2 · 23 December 2026
 ---
 
 A phone game that teaches students how to connect sentences with coordinating conjunctions.
 
-> **How to read this document.** This version replaces Version 2.0 and Draft v0.3. It follows your Canva screens ("BridgeIt Pre-design", 39 pages) and your answers in the design review. Items marked **To confirm** still need your decision; they are all collected in Section 11. Items marked **Our proposal** are suggestions you can accept or change. Items marked **Placeholder** are used for building and testing until your final version arrives.
+> **How to read this document.** This version replaces Version 2.1, Version 2.0 and Draft v0.3. It follows your Canva screens ("BridgeIt Pre-design", 39 pages) and your answers in the design review. Items marked **To confirm** still need your decision; they are all collected in Section 11. Items marked **Our proposal** are suggestions you can accept or change. Items marked **Placeholder** are used for building and testing until your final version arrives.
 
 # 1. What is BridgeIt?
 
 BridgeIt is a game for Android phones. It teaches students the seven coordinating conjunctions, remembered as FANBOYS: *for, and, nor, but, or, yet, so*.
 
-A girl character is going on a road trip and needs the student's help to reach her destination. Along the way, the student learns the conjunctions through a song, repairs broken bridges by joining two clauses with the right conjunction, strengthens the bridges with sentences of their own, and finally writes a travelogue about a place in Ilocos Norte.
+A girl character is going on a road trip and needs the student's help to reach her destination. Along the way, the student learns the conjunctions through a song, repairs broken bridges by joining two clauses with the right conjunction, strengthens the bridges with sentences of their own, and finally writes a travelogue on paper about a place in Ilocos Norte.
 
-The game is used in class as part of a study led by teacher-researchers. The teacher gives a code that opens each next level, and the students send their answers to the teacher for the study.
+The game is used in class as part of a study led by teacher-researchers. The teacher gives a code that opens each next level and a last code that finishes Level 3, and the students send their answers to the teacher for the study.
 
 # 2. What students will learn
 
@@ -43,7 +43,7 @@ After playing all three levels, the student should be able to:
 - **Delivery:** an Android app file (APK) installed on the students' phones.
 - **Language:** English only.
 - **Internet:** not needed. The app works fully offline after it is installed. Students do not sign in.
-- **Sound:** a button turns the sound on and off. **Our proposal**
+- **Sound:** a button on every screen turns all sound on and off.
 
 # 5. How the game flows
 
@@ -95,28 +95,27 @@ The level has **7 bridges, one for each FANBOYS conjunction**, on one continuous
 
 **Step 3: Quick Facts and a second sentence**
 
-- The student taps the conjunction to open the Quick Facts card, which lists words with a similar meaning and how to punctuate them (Section 8).
+- After the first sentence passes, the Quick Facts card lists words with a similar meaning (Section 8). Each word is shown with its punctuation: "; however," for words that link two sentences, and a plain "because" for joining words, with the note "No comma before it in the middle of a sentence. If it starts the sentence, put a comma after its clause."
 - The student chooses one of those words and writes a second sentence with it. If it passes the checks, it becomes a second foundation.
 - *nor* and *or* have no similar words, so those two bridges have Step 2 only.
 
 In total the student writes **12 sentences** in this level: two for each of *for, and, but, yet, so*, and one each for *nor* and *or*.
 
-When the bridge is sturdy, the car drives across to the next bridge. Progress is saved after each bridge, so a student can stop and continue later. After the seventh bridge the road reaches the toll gate, and the teacher gives the Level 3 code.
+When the bridge is sturdy, the car drives across in about 2.5 seconds. A short cheerful sound plays when it reaches the far side, and the next bridge appears. Progress is saved after each bridge, so a student can stop and continue later. After the seventh bridge the road reaches the toll gate, the student can tap **Send my answers**, and the teacher gives the Level 3 code.
 
 ## Level 3: Travelogue
 
 - **Toll gate.** The character arrives at the toll gate and passes through. This is a story scene; the Level 3 code is entered in the level menu.
-- **Map.** A map of Ilocos Norte shows seven places. The student chooses **one**:
-  1. Laoag La Paz Sand Dunes
-  2. Burgos Lighthouse (Cape Bojeador)
-  3. Bangui Windmills
-  4. San Agustin Church of Paoay
-  5. Saud Beach, Pagudpud
-  6. La Virgen Milagrosa de Badoc Church
-  7. Pangil Coral Rock Formations, Currimao
-- **Montage.** The chosen place plays a short montage of **5 pictures**, each with a caption, shown one after another with a slow zoom and fade, over simple background music. The captions are listed in Appendix A.
-- **Instructions.** The character says goodbye and asks the student to write about the trip: where they went, what they did and saw, how they felt and what they learned.
-- **Travelogue entry.** The student writes **5 to 7 sentences** with **at least 4 coordinating conjunctions** that join two clauses, without other help from the app. A counter shows progress, and **Submit** opens when both targets are met.
+- **Map.** A map of Ilocos Norte shows five places. The student chooses **one**; finished places show a tick:
+  1. Saud Beach, Pagudpud
+  2. Bangui Windmills
+  3. Laoag Sinking Bell Tower
+  4. Fort Ilocandia
+  5. San Agustin Church of Paoay
+- **Montage.** The chosen place plays a short montage of **5 pictures**, each with a caption, shown one after another with a slow zoom and fade, over simple background music. The captions are listed in Appendix A. After one full montage the student stays with that place until its entry is finished.
+- **Instructions.** The character says goodbye and asks the student to write about the trip: where they went, what they did and saw, how they felt and what they learned. The screen lists what the entry needs.
+- **Travelogue entry, on paper.** The student writes **5 to 7 sentences** with **at least 4 coordinating conjunctions** that join two clauses on the answer sheet from the teacher. The app does not collect or check this entry. The teacher checks the paper on the spot.
+- **Teacher's code.** For a correct paper, the teacher gives a code. The student enters it to finish the level. A wrong code changes nothing. Each new place needs the code again. **Placeholder:** FINISH3
 - **Ending.** The character congratulates the student and the journey ends.
 
 # 7. What the app will do
@@ -134,7 +133,7 @@ Every sentence a student writes in Level 2 is checked before it can become part 
 
 If a check fails, the app shows one short message saying what to fix. When the app is not sure whether a part is a full clause, it shows a hint but lets the student continue, and the teacher has the final say.
 
-In the travelogue, a conjunction only counts towards the minimum of 4 when it has a comma before it and joins two full clauses. Counted conjunctions are highlighted as the student types.
+The travelogue is written on paper, so the app does not check it. The teacher does, using the requirements shown on the instructions screen.
 
 **Spelling warning.** Misspelled words are underlined so the student can fix them. They do not block the student.
 
@@ -142,16 +141,16 @@ In the travelogue, a conjunction only counts towards the minimum of 4 when it ha
 
 ## Answer report for the teacher and researchers
 
-After each level, and at the end of the game, the student taps **Send my answers**. The app creates a **PDF report** and opens the phone's share menu, so the student can send it to the teacher by Messenger, email, Google Drive, Bluetooth or Nearby Share. The app itself stays offline.
+When Level 2 is finished, the student taps **Send my answers**. Levels 1 and 3 do not show this button. The app creates a **PDF report** and opens the phone's share menu, so the student can send it to the teacher by Messenger, email, Google Drive, Bluetooth or Nearby Share. The app itself stays offline.
 
-The report includes everything the student has done so far:
+The report includes everything the student has done so far. Level 3 results are included only if the student finishes Level 2 again after Level 3:
 
 | Part | Contents |
 |----|----------------|
 | Student | Name, section, date and the app version |
 | Level 1 | MatchIt result: number of Submit attempts, and which pairs were wrong on each attempt. Number of song plays. Time spent |
 | Level 2 | For each of the 7 bridges: wrong tries, how many times the bridge collapsed, time spent, and each written sentence with the number of attempts it took and any spelling warnings |
-| Level 3 | The place chosen, the full travelogue entry, the number of sentences and counted conjunctions, spelling warnings and time spent |
+| Level 3 | The place chosen and time spent. Entries typed in an older version of the app are still included |
 | Totals | Time spent on each level and in total |
 
 Time spent counts only while the level is open on screen; it pauses when the student leaves the app.
@@ -162,9 +161,10 @@ Time spent counts only while the level is open on screen; it pauses when the stu
 - Remember the student's progress, answers and results, even after the app is closed.
 - Level 1: song with play counter and sing-along card, then MatchIt with drag or tap.
 - Level 2: 7 bridges with drag-and-drop, fading wrong pieces, collapse after 3 wrong tries, and sentence writing with checks and spelling warnings.
-- Level 3: toll gate, map, montage with captions and music, and the travelogue with live counters.
+- Level 3: toll gate, map, montage with captions and music, writing instructions, and the teacher's code that finishes the level.
+- Background music on every screen, and the character's recorded voice for her speech bubbles.
 - Map icon showing the journey so far.
-- Send my answers: PDF report shared through the phone's share menu.
+- Send my answers (Level 2): PDF report shared through the phone's share menu.
 - Sound on and off.
 - Let the team change sentences, hints, similar words, captions, limits and codes without changing the app's code.
 
@@ -185,7 +185,7 @@ Time spent counts only while the level is open on screen; it pauses when the stu
 # 9. Look and feel
 
 - **Screens:** built following your Canva design: the character, the car, the driver's-seat view with speech boxes, the bridge scenes, the map and the place scenes.
-- **Art:** you gave the development team full permission on the art, so we make it. The character, car, scenes, bridge parts and map are drawn by us in the style of your screens. The 35 montage pictures are free-licensed photos of the real places, with their sources recorded.
+- **Art:** you gave the development team full permission on the art, so we make it. The character, car, scenes, bridge parts and map are drawn by us in the style of your screens. The montage pictures are your photos of the real places.
 - **Logo:** your BridgeIt logo on the start, welcome and finish screens, and as the app icon. We redrew it as a sharp vector file in your colors, because a clear original was not available. We also make the icon-only version.
 - **Colors:** taken from your logo. The values below are measured from the logo image.
 
@@ -202,9 +202,11 @@ Right and wrong answers are also shown with icons, words and movement, not only 
 
 # 10. Sound
 
-- **Conjunction Theme Song:** your recording, with the time each lyric line starts for the sing-along card. **Expected 7 November** (you will send these).
+- **Conjunction Theme Song:** your recording, with the time each lyric line starts for the sing-along card. Received.
+- **Background music:** your instrumental version of the song, played quietly on every screen. It pauses during the Level 1 song and the Level 3 montage, and gets softer while the character speaks.
+- **Character voice:** your 26 recordings, played with the speech bubbles. The numbered script is in VOICE-SCRIPT.md.
 - **Montage music:** simple, calm background music. **Placeholder:** a free track with a license that allows use in apps. If you send your own music, we will use it instead.
-- **Sound effects** (for example, a bridge cracking or a car driving): **To confirm**
+- **Sound effect:** a short cheerful sound when the car crosses a bridge ("Level Up 03" by rhodesmas, CC BY 4.0).
 
 # 11. Questions and items we need from you
 
@@ -213,15 +215,23 @@ Right and wrong answers are also shown with icons, words and movement, not only 
 | 1 | What grade level are the students? | To confirm |
 | 2 | Will students play with the teacher guiding the class, on their own, or both? | To confirm |
 | 3 | The unlock codes for Levels 2 and 3. **Placeholder:** BRIDGE2 and BRIDGE3 unless you send others | To confirm |
-| 4 | The 7 Level 2 sentence pairs, with explanations and hints (Section 8) | Expected 7 November |
-| 5 | Captions for the 35 montage pictures. Please replace or approve our placeholders in Appendix A | To confirm |
-| 6 | The song as an MP3 file, and the lyrics with the time each line starts | Expected 7 November |
+| 3a | The code that finishes Level 3. **Placeholder:** FINISH3 unless you send another | To confirm |
+| 4 | The 7 Level 2 sentence pairs, with explanations and hints (Section 8) | Received |
+| 5 | Captions for the montage pictures. Please replace or approve our placeholders in Appendix A | To confirm |
+| 6 | The song as an MP3 file, and the lyrics with the time each line starts | Received |
 | 7 | Background music for the montage, or use our free placeholder track | To confirm |
-| 8 | Should the game have sound effects besides the song and music? | To confirm |
+| 8 | Should the game have sound effects besides the song and music? | Decided: one, when the car crosses a bridge |
 | 9 | Do you approve the redrawn logo and the art we make? | To confirm |
 | 10 | Do you approve the sentence check changes, and can a teacher review the test sentences? (BridgeIt-Checker-Changes.md) | To confirm |
 
 # 12. Changes
+
+**From Version 2.1:**
+
+- Level 2: slower crossing with a cheerful sound, and Quick Facts words shown with their punctuation.
+- Level 3: the travelogue is written on paper, and the teacher's code finishes the level. The map has five places.
+- Send my answers appears only after Level 2.
+- New: background music on every screen and the character's recorded voice.
 
 **From Version 2.0:**
 
@@ -248,60 +258,42 @@ Right and wrong answers are also shown with icons, words and movement, not only 
 
 These captions are placeholders written by the development team so the montage can be built and tested. Please check the facts, then replace or approve each one.
 
-**1. Laoag La Paz Sand Dunes**
+**1. Saud Beach, Pagudpud**
 
-1. The La Paz Sand Dunes stretch along the coast of Laoag City.
-2. Visitors ride 4x4 jeeps up and down the dunes.
-3. Sliding down the slopes on a sandboard is a favorite activity.
-4. The wind shapes the sand into waves and ridges.
-5. At sunset, the dunes turn gold and orange.
+1. Soft golden sand curves along Saud Beach under a cloudy blue sky.
+2. Blue boats rest on the sand under tall palm trees.
+3. Tall palm trees reach up toward the clouds above the sand.
+4. A small boat waits at the water's edge as clouds drift by.
+5. Waves wash over dark rocks near the beach.
 
-**2. Burgos Lighthouse (Cape Bojeador)**
+**2. Bangui Windmills**
 
-1. Cape Bojeador Lighthouse stands on a hill in Burgos.
-2. It was first lit in 1892, during the Spanish period.
-3. A brick path leads up to the lighthouse tower.
-4. From the hill, visitors can see the wide blue sea.
-5. The lighthouse still guides ships at night.
+1. A long row of windmills stands far down the shore, past the waves.
+2. White windmills line the green ridge above the sea.
+3. Up close, a windmill tower and its long blades reach into the blue sky.
+4. A rainbow glows beside the windmills and the sandy shore.
+5. At sunset, the windmills stand dark against an orange sky.
 
-**3. Bangui Windmills**
+**3. Laoag Sinking Bell Tower**
 
-1. The Bangui Windmills line the shore of Bangui Bay.
-2. Twenty giant wind turbines stand in a row.
-3. The turbines turn the strong sea wind into electricity.
-4. Waves crash on the rocky beach below the windmills.
-5. The windmills look beautiful against the deep blue sky.
+1. A sign near the tower welcomes visitors to the Laoag City church and belltower.
+2. A street lamp stands beside the tall brick tower.
+3. Plants grow on the upper levels, near the arched openings.
+4. Red bricks show through the worn walls of the tower.
+5. Looking up, the tower's levels climb toward the sky.
 
-**4. San Agustin Church of Paoay**
+**4. Fort Ilocandia**
 
-1. San Agustin Church in Paoay is a UNESCO World Heritage Site.
-2. It was finished in 1710 and built of coral stone and bricks.
-3. Its huge side buttresses help it stand strong during earthquakes.
-4. A separate bell tower stands beside the church.
-5. Visitors walk around the grounds to admire its old walls.
+1. A log rests on the dark sand as the sun shines through the clouds.
+2. The setting sun makes a gold path on the waves.
+3. A red sun sinks into the sea as waves roll in.
+4. Thatched huts stand on the sand under an orange sky.
+5. Lights shine over the beach tables as evening falls.
 
-**5. Saud Beach, Pagudpud**
+**5. San Agustin Church of Paoay**
 
-1. Saud Beach in Pagudpud has fine white sand.
-2. Coconut trees line the shore.
-3. The clear blue water is calm and good for swimming.
-4. Families swim and play near the shore.
-5. In the afternoon, the beach is quiet and peaceful.
-
-**6. La Virgen Milagrosa de Badoc Church**
-
-1. The church in Badoc is home to La Virgen Milagrosa.
-2. A legend says fishermen found the image of the Virgin floating at sea.
-3. The church has thick walls and an old stone facade.
-4. Many people visit to pray and light candles.
-5. The church stands at the heart of the town of Badoc.
-
-**7. Pangil Coral Rock Formations, Currimao**
-
-1. Colorful fishing boats line the beach of Currimao.
-2. Fishers work together to pull in their nets.
-3. A fisher pushes off from the shallow water.
-4. Bright boats rest on the sand between trips.
-5. At sunset, the rocks in the water glow in warm colors.
-
-We found only one free photo of the Currimao rocks, so this set mostly shows the beach at Currimao. Please send photos of the formations if you have them.
+1. The bell tower stands beside the church on a wide green lawn.
+2. Thick stone walls and pointed tops rise above the church front.
+3. On a cloudy day, the stone tower and church front look gray.
+4. Palm trees and a trimmed lawn grow around the church grounds.
+5. Green bushes sit in front, with a bright blue sky above the church.
