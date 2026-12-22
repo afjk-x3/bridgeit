@@ -189,8 +189,11 @@ void main() {
     final submit = tester
         .widget<FilledButton>(find.widgetWithText(FilledButton, 'Submit'))
         .onPressed!;
+    final form = tester.widget<CodeForm>(find.byType(CodeForm));
     submit();
-    submit();
+    // The field is now empty, so a second tap mid-save submits a blank. The
+    // mock save ends before a frame could show the error, so ask the form.
+    expect(form.onSubmit(''), isTrue);
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Congratulations'), findsOneWidget);
