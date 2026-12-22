@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:just_audio/just_audio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
@@ -15,6 +16,13 @@ import 'theme/app_theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  try {
+    // just_audio never refreshes its copy of a sound, and keeps an empty one
+    // for a missing file, so a sound added or replaced later would not play.
+    await AudioPlayer.clearAssetCache();
+  } catch (_) {
+    // Nothing is cached before the first launch.
+  }
   try {
     final prefs = await SharedPreferences.getInstance();
     final content = await loadGameContent(rootBundle);
