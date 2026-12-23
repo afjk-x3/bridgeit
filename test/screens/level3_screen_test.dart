@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -442,4 +443,22 @@ void main() {
       expect(find.byKey(const ValueKey('done-bangui')), findsNothing);
     });
   }
+
+  testWidgets('the ending signs fit a small phone with large text', (
+    tester,
+  ) async {
+    await (FontLoader(
+      'Nunito',
+    )..addFont(rootBundle.load('assets/fonts/Nunito-Variable.ttf'))).load();
+    await _reachCode(tester);
+    tester.view.physicalSize = const Size(320, 640);
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'FINISH3');
+    await _tap(tester, 'Submit');
+    expect(find.textContaining('Congratulations'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

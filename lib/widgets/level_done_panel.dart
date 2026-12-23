@@ -60,8 +60,11 @@ class _LevelDonePanelState extends State<LevelDonePanel> {
         ],
         if (play != null)
           FilledButton(
-            onPressed: () =>
-                Navigator.pushReplacementNamed(context, '/level/$play'),
+            onPressed: () {
+              // The "unlocked" message would cover the level's Next button.
+              ScaffoldMessenger.of(context).clearSnackBars();
+              Navigator.pushReplacementNamed(context, '/level/$play');
+            },
             child: Text('Play level $play'),
           )
         else

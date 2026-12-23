@@ -20,6 +20,10 @@ void main() {
 
     expect(find.textContaining('Kevin MacLeod'), findsOneWidget);
     expect(find.textContaining('WordNet'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Sound on'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Sound off'), findsOneWidget);
   });
 
   test('every montage asset exists', () async {

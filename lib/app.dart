@@ -68,6 +68,7 @@ class BridgeItApp extends StatelessWidget {
         title: 'BridgeIt',
         debugShowCheckedModeBanner: false,
         theme: buildAppTheme(),
+        navigatorObservers: [VoiceStopper()],
         routes: {
           '/': (_) => const StartScreen(),
           '/welcome': (_) => const WelcomeScreen(),

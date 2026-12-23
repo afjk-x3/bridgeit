@@ -50,6 +50,8 @@ class _Level1ScreenState extends State<Level1Screen> {
         : _content.playsRequired;
     // Plays from an earlier visit still count.
     _plays = context.read<ResultsStore>().level1Plays;
+    // All the plays were heard earlier: go on with the activity.
+    if (_required > 0 && _plays >= _required) _step = _Step.matchIntro;
   }
 
   @override
@@ -115,6 +117,7 @@ class _Level1ScreenState extends State<Level1Screen> {
     _Step.intro => VoiceClips(
       const [6],
       child: _SongIntro(
+        plays: _plays,
         required: _content.playsRequired,
         onPlay: () => _go(_Step.song),
       ),
@@ -335,8 +338,13 @@ class _PlaysRoad extends StatelessWidget {
 
 /// Before the song: the guide in her car and the three-plays rule.
 class _SongIntro extends StatelessWidget {
-  const _SongIntro({required this.required, required this.onPlay});
+  const _SongIntro({
+    required this.plays,
+    required this.required,
+    required this.onPlay,
+  });
 
+  final int plays;
   final int required;
   final VoidCallback onPlay;
 
@@ -420,7 +428,7 @@ class _SongIntro extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 12),
-                      _PlaysRoad(plays: 0, required: required),
+                      _PlaysRoad(plays: plays, required: required),
                       const SizedBox(height: 8),
                       Text(
                         'The car moves one stop each time the song ends. Next '

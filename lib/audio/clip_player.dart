@@ -29,14 +29,15 @@ class ClipPlayer {
   /// Plays [assets] in order, cutting off anything still playing. Returns the
   /// turn to give to [stop].
   int start(List<String> assets) {
-    stop(_turn);
+    stop();
     _playAll(assets, _turn);
     return _turn;
   }
 
-  /// Ends [turn], unless something newer is already playing.
-  void stop(int turn) {
-    if (turn != _turn) return;
+  /// Ends [turn], unless something newer is already playing. Without a turn,
+  /// ends whatever is playing.
+  void stop([int? turn]) {
+    if (turn != null && turn != _turn) return;
     _turn++;
     _endClip();
     onPlaying(false);
@@ -102,7 +103,7 @@ class ClipPlayer {
   }
 
   void dispose() {
-    stop(_turn);
+    stop();
     _sound.removeListener(_applyVolume);
     _listener.dispose();
   }

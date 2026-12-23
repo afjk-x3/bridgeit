@@ -165,16 +165,33 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('1/3'), findsOneWidget);
 
+    // With all three plays heard, the level opens at the MatchIt question.
     await _playOnce(tester);
     await _playOnce(tester);
     await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Conjunction Theme Song'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Play the song'));
-    await tester.pumpAndSettle();
+    expect(find.text('Play the song'), findsNothing);
+    expect(find.text('Yes!'), findsOneWidget);
+
+    // Listening again shows the player with the car at the last stop.
+    await _tapText(tester, _listen);
+    expect(find.byType(SongPlayer), findsOneWidget);
+    expect(find.text('3/3'), findsOneWidget);
     await _tapText(tester, 'Next');
     expect(find.text('Yes!'), findsOneWidget);
+  });
+
+  testWidgets('the intro car waits at the stop already reached', (
+    tester,
+  ) async {
+    await pumpApp(tester, silentSong: true, prefs: {'level1_plays_v1': 2});
+    await openMenu(tester);
+    await tester.tap(find.text('Conjunction Theme Song'));
+    await tester.pumpAndSettle();
+    final car = tester.widget<AnimatedAlign>(find.byType(AnimatedAlign));
+    expect((car.alignment as Alignment).x, closeTo(2 / 3 * 2 - 1, 0.001));
   });
 
   testWidgets('MatchIt can go back to the song without replaying 3 times', (
@@ -314,6 +331,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Oh no! The bridge is broken'), findsOneWidget);
+    expect(find.text('Level 2 unlocked!'), findsNothing);
   });
 
   testWidgets('finishing records the result and offers no send button', (

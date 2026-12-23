@@ -130,6 +130,7 @@ class CreditsScreen extends StatelessWidget {
           'Credits',
           style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
         ),
+        actions: const [SoundButton(), SizedBox(width: 16)],
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(

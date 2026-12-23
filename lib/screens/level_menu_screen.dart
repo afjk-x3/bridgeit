@@ -81,8 +81,11 @@ class _LevelCard extends StatelessWidget {
   final bool locked;
   final bool completed;
 
-  void _open(BuildContext context) =>
-      Navigator.pushNamed(context, '/level/$level');
+  void _open(BuildContext context) {
+    // The "unlocked" message would cover the level's Next button.
+    ScaffoldMessenger.of(context).clearSnackBars();
+    Navigator.pushNamed(context, '/level/$level');
+  }
 
   @override
   Widget build(BuildContext context) {

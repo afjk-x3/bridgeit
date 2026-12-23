@@ -467,44 +467,51 @@ class _LevelSigns extends StatelessWidget {
     return Semantics(
       label: 'Level 1, Level 2 and Level 3 complete',
       excludeSemantics: true,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          for (final level in [1, 2, 3])
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 3),
-              child: Column(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.lightTeal,
-                      borderRadius: BorderRadius.circular(4),
-                      border: Border.all(color: AppColors.ink, width: 2),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          'LEVEL $level',
-                          style: const TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w800,
+      // Large text on a narrow phone is a few pixels too wide.
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          children: [
+            for (final level in [1, 2, 3])
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 3),
+                child: Column(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.lightTeal,
+                        borderRadius: BorderRadius.circular(4),
+                        border: Border.all(color: AppColors.ink, width: 2),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            'LEVEL $level',
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w800,
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 4),
-                        const Icon(Icons.check, size: 14, color: AppColors.ink),
-                      ],
+                          const SizedBox(width: 4),
+                          const Icon(
+                            Icons.check,
+                            size: 14,
+                            color: AppColors.ink,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  Container(width: 3, height: 10, color: AppColors.ink),
-                ],
+                    Container(width: 3, height: 10, color: AppColors.ink),
+                  ],
+                ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }

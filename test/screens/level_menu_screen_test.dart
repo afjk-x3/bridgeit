@@ -120,4 +120,20 @@ void main() {
 
     expect(find.byTooltip('Play'), findsOneWidget);
   });
+
+  testWidgets('the unlocked message does not follow into the level', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await openMenu(tester);
+    await tester.enterText(find.byType(TextField), 'BRIDGE2');
+    await tester.tap(find.text('Unlock'));
+    await tester.pumpAndSettle();
+    expect(find.text('Level 2 unlocked!'), findsOneWidget);
+
+    await tester.tap(find.text('Play Level 2'));
+    await tester.pumpAndSettle();
+    expect(find.text('Level 2 unlocked!'), findsNothing);
+    expect(find.text('Next').hitTestable(), findsOneWidget);
+  });
 }

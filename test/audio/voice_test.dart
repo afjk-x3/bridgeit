@@ -141,7 +141,7 @@ void main() {
   });
 
   testWidgets('level 1: 06 before the song, 07 before MatchIt', (tester) async {
-    await pump(tester, prefs: {'level1_plays_v1': 3});
+    await pump(tester, prefs: {'level1_plays_v1': 2});
     await openLevel(tester, 'Conjunction Theme Song');
     expect(spoken(), [6]);
 
@@ -492,5 +492,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(speaking(), isEmpty);
     expect(voices.single.starts, 1);
+  });
+
+  testWidgets('leaving a screen stops her at the tap, not after the '
+      'transition', (tester) async {
+    await pump(tester);
+    await openGreeting(tester);
+    expect(speaking(), hasLength(1));
+    await tester.tap(find.text('Next'));
+    await tester.pump();
+    expect(speaking(), isEmpty);
+    expect(music.volume, closeTo(0.3, 0.001));
+    await tester.pumpAndSettle();
+
+    voices.clear();
+    await _tap(tester, 'Travelogue');
+    expect(spoken(), [19]);
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pump();
+    expect(speaking(), isEmpty);
+    expect(music.volume, closeTo(0.3, 0.001));
   });
 }

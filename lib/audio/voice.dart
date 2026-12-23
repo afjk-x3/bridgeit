@@ -27,6 +27,22 @@ class Voice extends ClipPlayer {
   void onPlaying(bool playing) => _music.lowered = playing;
 }
 
+/// Stops the voice as soon as the student leaves a page. [VoiceClips] alone
+/// would speak until the page transition ends. A sheet or dialog is not a page.
+class VoiceStopper extends NavigatorObserver {
+  void _leave(Route<dynamic>? route) {
+    if (route is PageRoute) navigator!.context.read<Voice>().stop();
+  }
+
+  @override
+  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) =>
+      _leave(route);
+
+  @override
+  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) =>
+      _leave(oldRoute);
+}
+
 /// Speaks [clips] once when [child] appears or the clips change, and stops
 /// when it goes. An empty list is a step without a voice.
 class VoiceClips extends StatefulWidget {
