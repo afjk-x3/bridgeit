@@ -214,14 +214,14 @@ Right and wrong answers are also shown with icons, words and movement, not only 
 |-|------------|---|
 | 1 | What grade level are the students? | To confirm |
 | 2 | Will students play with the teacher guiding the class, on their own, or both? | To confirm |
-| 3 | The unlock codes for Levels 2 and 3. **Placeholder:** BRIDGE2 and BRIDGE3 unless you send others | To confirm |
+| 3 | The unlock codes for Levels 2 and 3. BRIDGE2 and BRIDGE3 | Confirmed 23 December 2026 |
 | 3a | The code that finishes Level 3 | Decided: FINISH3 |
 | 4 | The 7 Level 2 sentence pairs, with explanations and hints (Section 8) | Received |
 | 5 | Captions for the montage pictures. Please replace or approve our placeholders in Appendix A | To confirm |
 | 6 | The song as an MP3 file, and the lyrics with the time each line starts | Received |
 | 7 | Background music for the montage, or use our free placeholder track | To confirm |
 | 8 | Should the game have sound effects besides the song and music? | Decided: one, when the car crosses a bridge |
-| 9 | Do you approve the redrawn logo and the art we make? | To confirm |
+| 9 | Do you approve the redrawn logo and the art we make? | Logo approved 23 December 2026. Other art: To confirm |
 | 10 | Do you approve the sentence check changes, and can a teacher review the test sentences? (BridgeIt-Checker-Changes.md) | To confirm |
 
 # 12. Changes

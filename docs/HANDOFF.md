@@ -6,24 +6,31 @@ Context for picking up this work in a new session. Read the latest session below
 
 ### Start here next session
 
-**State:** all eight items of the client's review are done. `v2` is 15 commits ahead of `origin/v2` (this handoff included), not pushed or released. The newest public build is `v0.2.0-test.3` (21 December), so the client has seen none of this. Codes: `FINISH3` is final (owner, 23 December); `BRIDGE2` and `BRIDGE3` work but are still "To confirm" in the PRD.
+**State:** all eight items of the client's review are done. `v2` is 17 commits ahead of `origin/v2`, not pushed or released. The improvements below are committed. The newest public build is `v0.2.0-test.3` (21 December), so the client has seen none of this. Codes: `BRIDGE2`, `BRIDGE3` and `FINISH3` are all final (owner, 23 December).
+
+**Background music: keep `background.mp3`.** The client needs the instrumental of the FANBOYS song (owner, 23 December), so do not replace it with another tune. The owner had heard lyrics in it. The measurements of 23 December found no singing, so the track has not been changed:
+- Demucs (`htdemucs`) on the whole file: no half-second has a vocal part louder than 20 dB below the music.
+- `theme_song.mp3` is tagged as made with Suno. Over 0:30 to 1:10, `background.mp3` matches that song's music without the voice (correlation 0.99), with the original voice reduced by 32 dB or more. The sung melody is not played by another instrument there.
+- The Level 3 montage music (`montage.ogg`, Kevin MacLeod's "Carefree") has no singing in the 20 seconds checked.
+- In the code, `MusicHold` pauses the background music while the Level 1 song is on screen. This was not listened to on a phone.
+
+The likely cause, not confirmed, is that the track is the theme song's own backing, so people who know the song hear the words in their heads. More vocal removal would not help with that. If the owner still hears real words, ask for the time in the track, and whether it is in the file or only in the app.
+- Tools, outside the repo: `C:\Users\garaz\bridgeit-audio-tools` (1.6 GB: Python 3.11, Demucs 4.0.1, PyTorch CPU, `ffmpeg.exe`, the model in `models`). Set `TORCH_HOME` to its `models` folder, then from the tools folder run `venv/Scripts/python.exe -m demucs -n htdemucs --two-stems vocals -o out <file>`. `levels.py` prints the measurements. The full track is already separated in `out/htdemucs/background-original`.
 
 **Next steps, in order**
 1. Listen on a real phone, using the list below. It needs a person; the emulator proved playback and volume only. The levels are constants: `_musicVolume` and `_loweredVolume` in `lib/audio/background_music.dart`.
 2. When the owner says so, push `v2` and release test build 4. Raise the version in `pubspec.yaml` together with `appVersion` in `lib/report/answer_report.dart`.
-3. Improvements to offer the owner. None is approved yet, so ask which ones first:
-   - Fix the 3 px overflow of the Level 3 ending signs at 320 px wide with 1.3x text.
-   - Keep the "Level 2 unlocked!" message from covering the Next button on the story screen.
-   - Do not repeat clip 23 when the student comes back from the code screen.
-   - Stop the voice at the tap instead of at the end of the page transition.
-   - Add the sound button to the Credits screen, the only app screen without one.
-   - Update `docs/DEV-PRD.md` (still describes the typed travelogue) and add the client's music and voice to `docs/MEDIA-CREDITS.md`.
+3. When the owner sends the two uploaders' full names, put them in `assets/content/credits.txt` and `docs/MEDIA-CREDITS.md`.
 
-**Waiting on the client:** photographer names and distribution permission for the photos, song and recordings; whether the nine beach photos show Fort Ilocandia; approval of the lyric timing, the hints and examples we wrote, and the redrawn logo.
+**Improvements done after the review (23 December):** Level 1 opens at the MatchIt question once the song has been heard three times, and the intro car waits at the stop reached (owner request); the Level 3 ending signs fit at 320 px with 1.3x text; the "unlocked" message closes when a level opens; Credits has the sound button; the voice stops at the tap (`VoiceStopper` in `lib/audio/voice.dart`); `docs/DEV-PRD.md` and `docs/MEDIA-CREDITS.md` are up to date. The owner did not pick the clip 23 repeat, so it stays.
+
+**Confirmed by the owner (23 December):** the nine beach photos show Fort Ilocandia. The lyric timing, our hints and examples, and the redrawn logo are approved. Each photo was taken by the person who uploaded it to the shared Drive folder, on their own device.
+
+**Still open:** the full names to print for the two uploaders (Drive shows only account names; one account uploaded Paoay photo 3, the other uploaded the remaining 22), so both credits files still say the photographer is to be confirmed; distribution permission for the photos, song and recordings.
 
 **Working tree:** `test/progress/sound_settings_test.dart` may show as modified. It is a line-ending difference only; leave it out of commits.
 
-**Test setup:** use the AVD `BridgeIt_QA_five`. `Medium_Phone_API_36.1` holds the owner's progress; do not install there. App tests get a silent `FakePlayer` from `pumpApp` (`test/support/`).
+**Test setup:** use the AVD `BridgeIt_QA_five`. `Medium_Phone_API_36.1` holds the owner's progress; do not install there. 406 tests pass and the analyzer is clean. App tests get a silent `FakePlayer` from `pumpApp` (`test/support/`).
 
 ### What was done
 
@@ -36,7 +43,7 @@ Eight changes from the client's review, one main commit each, plus follow-ups.
 | 3 | `3349f35` | The car crosses in 2.5 s and `BridgeSound` plays a cheer. |
 | 4 | `e7dce49` | Quick Facts show `; however,` and `because`, with a note for joining words |
 | 5 | `32f8b0f` | Level 3 is written on paper; `level3.completionCode` (`FINISH3`, kept by the owner) finishes it. The travelogue editor and analyzer are deleted |
-| 6 | `c640fe2` | `BackgroundMusic` loops at 30%; `MusicHold` pauses it for the song and the montage. Every screen except Credits has the sound button, Level 2 included |
+| 6 | `c640fe2` | `BackgroundMusic` loops at 30%; `MusicHold` pauses it for the song and the montage. Every screen has the sound button (Credits since the later improvements), Level 2 included |
 | 7 | `d35d0d1` | `Voice` and `VoiceClips` play the guide's lines; the music drops to 10% meanwhile |
 | 8 | `6f6ea4e` | The launcher icon is `logo.svg` without the wordmark. A later commit adds an adaptive icon with the same artwork for Android 8 and later; Android 7 keeps the square PNGs |
 | Review | `83a306d` | just_audio's cache is cleared at each start. It keeps an empty copy of a missing sound and never refreshes a replaced one |
@@ -60,11 +67,9 @@ Eight changes from the client's review, one main commit each, plus follow-ups.
 **Behavior to know**
 - Teachers get Level 3 answers on paper, and give the code only after correcting the paper (owner, 23 December). The app only saves the place and time, which reach the PDF report if the student finishes Level 2 again.
 - A draft typed in an older version stays saved but is not shown. The right code clears it.
-- The voice stops when the page transition ends, about half a second after leaving a level.
+- The voice stops at the tap that leaves a page.
 - Opening the app takes audio focus, even when muted, so another app's music will probably stop.
 - Clip 23 plays again when the student goes back from the code screen.
-
-**Known, not changed:** the Level 3 ending signs overflow by 3 px at 320 px wide with 1.3x text. The "Level 2 unlocked!" message briefly covers the Next button. `docs/DEV-PRD.md` still describes the typed travelogue. `docs/MEDIA-CREDITS.md` has no rows for the client's music and voice clips.
 
 ## 20 December 2026 — Level 3 cut to five destinations (committed as `875e57c`)
 

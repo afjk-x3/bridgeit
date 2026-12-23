@@ -44,7 +44,7 @@ Named routes in `app.dart`, as today:
 | `/levels` | `LevelMenuScreen` |
 | `/level/1` | `Level1Screen`: song → MatchIt intro → MatchIt → done |
 | `/level/2` | `Level2Screen`: story → bridges 1..7 → toll gate → done |
-| `/level/3` | `Level3Screen`: toll gate → map → montage → instructions → travelogue → ending |
+| `/level/3` | `Level3Screen`: toll gate → map → montage → instructions (written on paper) → teacher's code → ending |
 
 Steps inside a level are a local state machine (an enum per screen), not routes, so Android back leaves the level instead of stepping back through it. The map icon opens a `JourneySheet` bottom sheet on every level screen.
 
@@ -94,7 +94,8 @@ Steps inside a level are a local state machine (an enum per screen), not routes,
   "writing": { "minClauseWords": 2 },
 
   "level3": {
-    "musicAsset": "assets/audio/montage_placeholder.mp3",
+    "completionCode": "FINISH3",        // given by the teacher after correcting the paper
+    "musicAsset": "assets/audio/montage.ogg",
     "travelogue": { "minSentences": 5, "maxSentences": 7, "minConjunctions": 4 },
     "places": [                         // exactly 5
       {
@@ -178,13 +179,9 @@ For one side:
 
 A side opening with a dependent marker and holding no comma fails (*although, though, because, if, unless, when, whenever, whether, while, whatever, even though, even if*); *after, before, since, until, as* give **unsure**, since they can be prepositions. A word right after a determiner isn't taken as a verb ("the rain"). `minClauseWords` is 2, since "She smiled" is a clause and phrases already fail on having no verb. Known limit: a noun in the verb list after an adjective reads as a verb, so "To the big park" passes. The check stays lenient on purpose: a good sentence must not be blocked.
 
-### 5.5 `TravelogueAnalyzer`
+### 5.5 Travelogue (no game logic)
 
-- Split sentences at `[.!?]` followed by whitespace or end.
-- Candidates: each FANBOYS word with a comma right before it.
-- A candidate counts when the clause check passes (not unsure-fail) on the text from the previous boundary (sentence start, or the previous counted candidate) to the comma, and from the word to the next candidate or the sentence end.
-- Returns sentence count, counted conjunction spans (for green highlight), uncounted spans (grey), and `canSubmit`.
-- The screen re-runs it on a 300 ms debounce.
+The student writes the entry on paper and the teacher corrects it. The app doesn't check the text. The `travelogue` limits in `levels.json` only fill in the instructions. The teacher then gives the `level3.completionCode`, and `Level3Screen` compares it without regard to case or outer spaces. The typed editor and `TravelogueAnalyzer` were deleted on 23 December 2026.
 
 ### 5.6 `SpellChecker`
 
@@ -223,7 +220,7 @@ Wrap reads in try/catch and treat bad JSON as empty, so a corrupt value can't br
 | Header | name, section, date/time, app version (a build-time constant) |
 | Level 1 | song plays, MatchIt attempts with the wrong pairs per attempt, active time |
 | Level 2 | per bridge: conjunction, wrong tries, collapses, active time, each written sentence (final text, attempts, spelling warnings, unsure flag) |
-| Level 3 | place, travelogue text, sentence count, counted conjunctions, spelling warnings, active time |
+| Level 3 | place, active time. The answers are on paper |
 | Totals | active time per level and overall |
 
 ## 8. Screens
@@ -235,7 +232,7 @@ Wrap reads in try/catch and treat bad JSON as empty, so a corrupt value can't br
 | Level menu | Canva pages 3/9/18: three cards, tick when completed, code box |
 | Level 1 | Driver's-seat background; song card with play counter; sing-along card synced to `startMs`; MatchIt intro (Yes / listen again); MatchIt board with drag targets and tap-select; Submit |
 | Level 2 | Story card → per bridge: `BridgeScene` with the two clauses, `PieceTray` (wrong pieces fade), Cross the bridge, hint/explanation card, collapse animation on the 3rd wrong try; then a writing panel (single text field, check result message, spelling underline); Quick Facts popover from tapping the conjunction; foundations stack under the deck; car crosses; resume support |
-| Level 3 | Toll gate scene; map with 5 pins (tap → car moves to the pin); montage: 5 images, ~4 s each, Ken Burns zoom + crossfade, caption bar, music via `just_audio`, Skip after the first pass; instructions notebook; travelogue editor with highlight spans, counter, Submit; ending |
+| Level 3 | Toll gate scene; map with 5 pins (tap → car moves to the pin); montage: 5 images, ~4 s each, Ken Burns zoom + crossfade, caption bar, music via `just_audio`, Skip after the first pass; instructions notebook; code form for the teacher's code; ending |
 | Journey sheet | Levels done + car position along a simple path |
 
 Text from the screens gets the typo fixes in client PRD Section 9.
@@ -259,9 +256,12 @@ Pin exact versions that support Dart 3.13 and add them in one commit with a note
 | Lyric pictures | `assets/images/lyrics/<word>.svg` | Done: one per FANBOYS line, set in `level1.lyrics` |
 | App icon | `android/app/src/main/res/mipmap-*` | We make a simplified icon-only logo; hangers get too dense at small sizes |
 | Scenes, car, bridge parts | `assets/images/scenes/…` | We make them, SVG, in the same outline style |
-| Montage pictures (23 files, 25 slots) | `assets/images/places/<id>/1..5.jpg` (Paoay `1..3.jpg`) | Done: client photos for Saud, Bangui, Laoag Sinking Bell Tower, Fort Ilocandia and Paoay. Photographers and distribution permission are pending client confirmation; see `docs/MEDIA-CREDITS.md` and the in-app Credits |
+| Montage pictures (23 files, 25 slots) | `assets/images/places/<id>/1..5.jpg` (Paoay `1..3.jpg`) | Done: client photos for Saud, Bangui, Laoag Sinking Bell Tower, Fort Ilocandia and Paoay. The uploaders took them; their full names and the distribution permission are pending; see `docs/MEDIA-CREDITS.md` and the in-app Credits |
 | Map | `assets/images/map.svg` | We make it. `level3` pins are placeholders until then |
 | Theme song | `assets/audio/theme_song.mp3` | Client, expected 7 November, with line timings |
+| Background music | `assets/audio/background.mp3` | Done: supplied by the client |
+| Guide's voice | `assets/audio/voice/01.mp3` to `26.mp3` | Done: supplied by the client; words in `docs/VOICE-SCRIPT.md` |
+| Bridge sound | `assets/audio/bridge_crossed.mp3` | Done: "Level Up 03" by rhodesmas, CC BY 4.0 |
 | Montage music | `assets/audio/montage.ogg` | Done: "Carefree" by Kevin MacLeod, CC BY 3.0; replace if the client sends one |
 | Lexicons | `assets/lexicon/verbs.txt`, `words.txt` | `verbs.txt` done: WordNet 3.1 verbs filtered by sense counts, forms from NGSL 1.2 (CC BY-SA 4.0), sources in the file header and README. `words.txt` done: 2of12inf from 12dicts 6.0.2 (public domain), about 82k words |
 
@@ -278,14 +278,13 @@ The client owes only the 7 sentence pairs, the song and its timings; the art is 
 - **Unit:**
   - `MatchItRound`, `BridgeRound` stats, `ActiveTimer` with a fake clock, `ResultsStore` (freeze on first completion, corrupt JSON)
   - `SentenceChecker`: a table of at least 60 sentences covering every `CheckFailure`, every rule type, sentence-initial joining words, imperatives, prepositions after *for*, phrases after *and*, and copies
-  - `TravelogueAnalyzer`: counts, spans, limits
   - `SpellChecker`
   - `ContentRepository`: every validation message
 - **Widget:**
   - each level's step flow with a test content fixture
   - drag and tap in MatchIt
   - fade and collapse in Level 2
-  - Submit enable/disable in the travelogue
+  - right, wrong and double-submitted teacher's code in Level 3
   - Send my answers builds a PDF (share mocked)
 - **Remove:** the `BlanksRound`/`SynonymRound` tests and the old Level 1/3 screen tests.
 - **CI:** unchanged (`flutter analyze`, `flutter test`).
@@ -301,7 +300,7 @@ The client owes only the 7 sentence pairs, the song and its timings; the art is 
 | 4 | `SentenceChecker`, clause check, lexicons, tests | 3–4 | Done |
 | 5 | `SpellChecker` + word list | 1–2 | Done |
 | 6 | Level 2: 7-bridge flow, collapse, writing steps, Quick Facts, foundations, resume | 4–5 | Done, needs art |
-| 7 | Level 3: toll gate, map, montage player, `TravelogueAnalyzer`, editor, ending | 4–5 | Done, needs art and music |
+| 7 | Level 3: toll gate, map, montage player, instructions, teacher's code, ending | 4–5 | Done |
 | 8 | `ActiveTimer`, `ResultsStore` results, PDF report, share | 3 | Done |
 | 9 | Art: character poses, scenes, car, bridge parts, map, 23 client photos in 25 slots, app icon | 4–6 | Done |
 | 10 | Swap in client song, timings, sentences | 1 | |
@@ -317,10 +316,8 @@ Without audio, `SongPlayer` plays silently for the length of the placeholder lyr
 | Item | Placeholder until then |
 |---|---|
 | Grade level, teacher-guided or self-paced | None needed for the build |
-| Unlock codes | `BRIDGE2` / `BRIDGE3` |
 | 7 Level 2 sentence pairs, explanations, hints (7 November) | Our sentences, starting with the Canva *for* example |
 | 35 captions | Client PRD Appendix A |
 | Song MP3 + line timings (7 November) | Silent `SongPlayer`, evenly spaced lyric lines |
 | Montage music | Free licensed track |
-| Sound effects | None |
-| Client approval of the redrawn logo and our art | Current `logo.svg` and `girl_wave.svg` |
+| Client approval of our art (the redrawn logo is approved) | Current art |
