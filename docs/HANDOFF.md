@@ -2,11 +2,11 @@
 
 Context for picking up this work in a new session. Read the latest session below first, then the older notes, [PRD.md](PRD.md) (client view) and [DEV-PRD.md](DEV-PRD.md) (build plan).
 
-## Latest session: 23 December 2026, the client's review (committed on `v2`, not pushed)
+## Latest session: 23 December 2026, the client's review (committed on `v2`, pushed and released as test build 4)
 
 ### Start here next session
 
-**State:** all eight items of the client's review are done. `v2` is 17 commits ahead of `origin/v2`, not pushed or released. The improvements below are committed. The newest public build is `v0.2.0-test.3` (21 December), so the client has seen none of this. Codes: `BRIDGE2`, `BRIDGE3` and `FINISH3` are all final (owner, 23 December).
+**State:** all eight items of the client's review are done. `v2` is pushed. The newest public build is [v0.2.1-test.4](https://github.com/afjk-x3/bridgeit/releases/tag/v0.2.1-test.4) (23 December, version `0.2.1+3`, commit `451868d`), which holds all of this work. Codes: `BRIDGE2`, `BRIDGE3` and `FINISH3` are all final (owner, 23 December).
 
 **Background music: keep `background.mp3`.** The client needs the instrumental of the FANBOYS song (owner, 23 December), so do not replace it with another tune. The owner had heard lyrics in it. The measurements of 23 December found no singing, so the track has not been changed:
 - Demucs (`htdemucs`) on the whole file: no half-second has a vocal part louder than 20 dB below the music.
@@ -19,7 +19,7 @@ The likely cause, not confirmed, is that the track is the theme song's own backi
 
 **Next steps, in order**
 1. Listen on a real phone, using the list below. It needs a person; the emulator proved playback and volume only. The levels are constants: `_musicVolume` and `_loweredVolume` in `lib/audio/background_music.dart`.
-2. When the owner says so, push `v2` and release test build 4. Raise the version in `pubspec.yaml` together with `appVersion` in `lib/report/answer_report.dart`.
+2. Send the client the link to test build 4. For the next build, raise the version in `pubspec.yaml` together with `appVersion` in `lib/report/answer_report.dart`.
 3. When the owner sends the two uploaders' full names, put them in `assets/content/credits.txt` and `docs/MEDIA-CREDITS.md`.
 
 **Improvements done after the review (23 December):** Level 1 opens at the MatchIt question once the song has been heard three times, and the intro car waits at the stop reached (owner request); the Level 3 ending signs fit at 320 px with 1.3x text; the "unlocked" message closes when a level opens; Credits has the sound button; the voice stops at the tap (`VoiceStopper` in `lib/audio/voice.dart`); `docs/DEV-PRD.md` and `docs/MEDIA-CREDITS.md` are up to date. The owner did not pick the clip 23 repeat, so it stays.
