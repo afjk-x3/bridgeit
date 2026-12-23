@@ -39,7 +39,7 @@ AppBar levelAppBar(
       child: Center(child: SquareBackButton()),
     ),
     titleSpacing: 12,
-    title: level == 2 ? _WrappedTitles(titles) : titles,
+    title: _WrappedTitles(titles),
     actions: [
       const SoundButton(),
       if (journey) const SizedBox(width: 8),
@@ -49,8 +49,8 @@ AppBar levelAppBar(
   );
 }
 
-/// Level 2's bar text, which must keep its bridge number readable on a narrow
-/// phone: it wraps, then shrinks if the bar is too low for the lines.
+/// The bar text, which must stay whole on a narrow phone: it wraps, then
+/// shrinks if the bar is too low for the lines.
 class _WrappedTitles extends StatelessWidget {
   const _WrappedTitles(this.titles);
 
@@ -66,10 +66,10 @@ class _WrappedTitles extends StatelessWidget {
         alignment: Alignment.centerLeft,
         child: ConstrainedBox(
           constraints: BoxConstraints(
-            // Never narrower than "Strengthen", which would break mid-word.
+            // Never narrower than "Conjunction", which would break mid-word.
             maxWidth: max(
               box.maxWidth,
-              MediaQuery.textScalerOf(context).scale(100),
+              MediaQuery.textScalerOf(context).scale(116),
             ),
           ),
           child: DefaultTextStyle.merge(
