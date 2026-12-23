@@ -6,7 +6,7 @@ Context for picking up this work in a new session. Read the latest session below
 
 ### Start here next session
 
-**State:** all eight items of the client's review are done. `v2` is pushed. The newest public build is [v0.2.1-test.4](https://github.com/afjk-x3/bridgeit/releases/tag/v0.2.1-test.4) (23 December, version `0.2.1+3`, commit `451868d`), which holds all of this work. Codes: `BRIDGE2`, `BRIDGE3` and `FINISH3` are all final (owner, 23 December).
+**State:** all eight items of the client's review are done. `v2` is pushed. The newest public build is [v0.2.1-test.4](https://github.com/afjk-x3/bridgeit/releases/tag/v0.2.1-test.4) (version `0.2.1+3`), which holds all of this work. Its APK was replaced on 24 December with a build of `a29ec1d` (long titles shown in full, Credits introduction corrected); the tag still points at `451868d`. Codes: `BRIDGE2`, `BRIDGE3` and `FINISH3` are all final (owner, 23 December).
 
 **Background music: keep `background.mp3`.** The client needs the instrumental of the FANBOYS song (owner, 23 December), so do not replace it with another tune. The owner had heard lyrics in it. The measurements of 23 December found no singing, so the track has not been changed:
 - Demucs (`htdemucs`) on the whole file: no half-second has a vocal part louder than 20 dB below the music.
@@ -30,7 +30,7 @@ The likely cause, not confirmed, is that the track is the theme song's own backi
 
 **Working tree:** `test/progress/sound_settings_test.dart` may show as modified. It is a line-ending difference only; leave it out of commits.
 
-**Test setup:** use the AVD `BridgeIt_QA_five`. `Medium_Phone_API_36.1` holds the owner's progress; do not install there. 406 tests pass and the analyzer is clean. App tests get a silent `FakePlayer` from `pumpApp` (`test/support/`).
+**Test setup:** use the AVD `BridgeIt_QA_five`. `Medium_Phone_API_36.1` holds the owner's progress; do not install there. 407 tests pass and the analyzer is clean. App tests get a silent `FakePlayer` from `pumpApp` (`test/support/`).
 
 ### What was done
 
