@@ -6,7 +6,7 @@ import 'package:pdf/widgets.dart' as pw;
 import '../progress/results_store.dart';
 
 /// Keep in step with `version` in pubspec.yaml.
-const appVersion = '0.2.0';
+const appVersion = '0.2.1';
 
 enum ReportStyle { title, heading, subheading, body }
 
