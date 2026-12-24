@@ -112,8 +112,8 @@ When the bridge is sturdy, the car drives across in about 2.5 seconds. A short c
   3. Laoag Sinking Bell Tower
   4. Fort Ilocandia
   5. San Agustin Church of Paoay
-- **Montage.** The chosen place plays a short montage of **5 pictures**, each with a caption, shown one after another with a slow zoom and fade, over simple background music. The captions are listed in Appendix A. After one full montage the student stays with that place until its entry is finished.
-- **Instructions.** The character says goodbye and asks the student to write about the trip: where they went, what they did and saw, how they felt and what they learned. The screen lists what the entry needs.
+- **Montage.** The chosen place plays a short montage of **5 pictures**, each with a caption, shown one after another with a slow zoom and fade, over simple background music. The captions are listed in Appendix A. After one full montage the student can go on, or return to the map and choose another place. The app remembers the last place watched in full.
+- **Instructions.** The character says goodbye and asks the student to write about the trip: where they went, what they did and saw, how they felt and what they learned. The screen names the chosen place and lists what the entry needs. The student can watch the montage again or choose another place. A student who leaves and comes back starts here.
 - **Travelogue entry, on paper.** The student writes **5 to 7 sentences** with **at least 4 coordinating conjunctions** that join two clauses on the answer sheet from the teacher. The app does not collect or check this entry. The teacher checks the paper on the spot.
 - **Teacher's code.** For a correct paper, the teacher gives a code. The student enters it to finish the level. A wrong code changes nothing. Each new place needs the code again. The code is FINISH3.
 - **Ending.** The character congratulates the student and the journey ends.

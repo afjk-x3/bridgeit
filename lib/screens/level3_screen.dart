@@ -41,6 +41,9 @@ class _Level3ScreenState extends State<Level3Screen> {
   final _clock = LevelClock();
   _Step _step = _Step.tollGate;
   Place? _place;
+  // The montage was opened with Watch again, so it leads back to the
+  // instructions.
+  bool _replaying = false;
   bool _saving = false;
   // An entry typed in an older version: never shown, but not thrown away.
   String _draft = '';
@@ -49,8 +52,8 @@ class _Level3ScreenState extends State<Level3Screen> {
   void initState() {
     super.initState();
     _content = context.read<GameContent>().level3;
-    // A student who has watched a place's montage must write about that
-    // place before choosing another, so they pick up at the instructions.
+    // A student who has watched a place's montage picks up at the
+    // instructions, where they can still choose another place.
     final resume = context.read<ResultsStore>().level3Resume;
     final held = _content.places.where((p) => p.id == resume?.placeId);
     if (held.isNotEmpty) {
@@ -108,9 +111,10 @@ class _Level3ScreenState extends State<Level3Screen> {
 
   @override
   Widget build(BuildContext context) {
-    // Back on the code screen returns to the instructions, not the menu.
+    // Back on the code screen or a replay returns to the instructions, not
+    // the menu.
     return PopScope(
-      canPop: _step != _Step.code,
+      canPop: _step != _Step.code && !(_step == _Step.montage && _replaying),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _go(_Step.instructions);
       },
@@ -170,7 +174,8 @@ class _Level3ScreenState extends State<Level3Screen> {
       child: MontagePlayer(
         place: _place!,
         musicAsset: _content.musicAsset,
-        onDone: () => _go(_Step.goodbye),
+        passed: _replaying,
+        onDone: () => _go(_replaying ? _Step.instructions : _Step.goodbye),
         onMap: () => _go(_Step.map),
         onPassed: _hold,
       ),
@@ -257,6 +262,7 @@ class _Level3ScreenState extends State<Level3Screen> {
               finished: _finishedPlaces(),
               onChosen: (place) => setState(() {
                 _place = place;
+                _replaying = false;
                 _step = _Step.montage;
               }),
             ),
@@ -297,6 +303,42 @@ class _Level3ScreenState extends State<Level3Screen> {
                       ),
                     ),
                   ],
+                ),
+                const SizedBox(height: 12),
+                Card(
+                  margin: EdgeInsets.zero,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const Text(
+                          'YOUR PLACE',
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          _place!.name,
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        OutlinedButton(
+                          onPressed: () => _go(_Step.map),
+                          child: const Text(
+                            'Choose another place',
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 12),
                 _EntryNeeds(rules),
@@ -365,9 +407,25 @@ class _Level3ScreenState extends State<Level3Screen> {
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-          child: FilledButton(
-            onPressed: () => _go(_Step.code),
-            child: const Text('Next'),
+          child: Row(
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => setState(() {
+                    _replaying = true;
+                    _step = _Step.montage;
+                  }),
+                  child: const Text('Watch again', textAlign: TextAlign.center),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: FilledButton(
+                  onPressed: () => _go(_Step.code),
+                  child: const Text('Next'),
+                ),
+              ),
+            ],
           ),
         ),
       ],

@@ -24,13 +24,15 @@ The likely cause, not confirmed, is that the track is the theme song's own backi
 
 **Improvements done after the review (23 December):** Level 1 opens at the MatchIt question once the song has been heard three times, and the intro car waits at the stop reached (owner request); the Level 3 ending signs fit at 320 px with 1.3x text; the "unlocked" message closes when a level opens; Credits has the sound button; the voice stops at the tap (`VoiceStopper` in `lib/audio/voice.dart`); `docs/DEV-PRD.md` and `docs/MEDIA-CREDITS.md` are up to date. The owner did not pick the clip 23 repeat, so it stays.
 
+**Level 3 place lock removed (24 December, client feedback, tried by the owner on the emulator, not in a released build yet):** a watched montage no longer ties the student to that place. Map stays beside Next, and the instructions name the place and offer Choose another place and Watch again. Level 3 still reopens at the instructions for the last place watched in full (`level3_resume_v1`, format unchanged). This supersedes the "place held" notes in the older sessions below.
+
 **Confirmed by the owner (23 December):** the nine beach photos show Fort Ilocandia. The lyric timing, our hints and examples, and the redrawn logo are approved. Each photo was taken by the person who uploaded it to the shared Drive folder, on their own device.
 
 **Still open:** the full names to print for the two uploaders (Drive shows only account names; one account uploaded Paoay photo 3, the other uploaded the remaining 22), so both credits files still say the photographer is to be confirmed; distribution permission for the photos, song and recordings.
 
 **Working tree:** `test/progress/sound_settings_test.dart` may show as modified. It is a line-ending difference only; leave it out of commits.
 
-**Test setup:** use the AVD `BridgeIt_QA_five`. `Medium_Phone_API_36.1` holds the owner's progress; do not install there. 407 tests pass and the analyzer is clean. App tests get a silent `FakePlayer` from `pumpApp` (`test/support/`).
+**Test setup:** use the AVD `BridgeIt_QA_five`. `Medium_Phone_API_36.1` holds the owner's progress; do not install there. 410 tests pass and the analyzer is clean. App tests get a silent `FakePlayer` from `pumpApp` (`test/support/`).
 
 ### What was done
 
@@ -201,7 +203,7 @@ Pending client decisions include cue and wording approval, the educational draft
 - **Phase 1 is done** and on `main` (3 levels, unlock codes, 91 tests, CI). See [PROJECT_NOTES.md](PROJECT_NOTES.md).
 - **The client sent new screens** (Canva, 39 pages) that change all three levels. We reviewed them with the client and collected their decisions (below).
 - **Branch `ccr-44e736fd-ezneqa`** was squashed into `main` as `4220a7d` and deleted.
-- **v2 work lives on branch `v2`**, pushed to `origin/v2`. `main` stays runnable until v2 lands. All three levels are playable on `v2` with placeholder art.
+- **v2 work lives on branch `v2`**, pushed to `origin/v2`. `main` was fast-forwarded to `v2` on 24 December 2026. All three levels are playable on `v2` with placeholder art.
 - **Done on `v2`:** task 1 (schema v2), the vector logo, the waving character, task 2 (theme, Start, Welcome + profile, menu, journey sheet), task 3 (Level 1: silent song player, play counter, sing-along card, MatchIt), task 4 (`SentenceChecker`, clause check, `assets/lexicon/verbs.txt`; used by a screen from task 6), task 5 (`SpellChecker`, `assets/lexicon/words.txt`), task 6 (Level 2: 7 bridges, Cross the bridge, collapse, writing steps, Quick Facts, foundations, resume), task 7 (Level 3: toll gate, map, montage, `TravelogueAnalyzer`, editor, ending), task 8 (`ActiveTimer`, `results_v1`, PDF report, Send my answers). task 9 (art). Next is task 10, when the client's files arrive.
 - **Deadline: 21 November 2026.** About 14 working days remain against 26–34 days of estimate, so cut polish first. Client files are due 7 November.
 - **Local checks:** `flutter analyze` is clean and 257 tests pass.

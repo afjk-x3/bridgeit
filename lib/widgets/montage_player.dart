@@ -10,9 +10,8 @@ const _pictureTime = Duration(seconds: 4);
 const _zoom = 0.12;
 
 /// Plays a place's pictures with a slow zoom, a fade and captions, looping
-/// over background music. [onMap] goes back to the map until one full pass
-/// has played; then [onPassed] is called, the Map button goes and [onDone]
-/// is offered, since the student must write about this place.
+/// over background music. [onMap] always goes back to the map. After one full
+/// pass [onPassed] is called and [onDone] is offered beside it.
 class MontagePlayer extends StatefulWidget {
   const MontagePlayer({
     super.key,
@@ -165,14 +164,14 @@ class _MontagePlayerState extends State<MontagePlayer>
                 const SizedBox(height: 12),
                 Row(
                   children: [
-                    if (!_passed)
-                      Expanded(
-                        child: OutlinedButton(
-                          onPressed: widget.onMap,
-                          child: const Text('Map'),
-                        ),
-                      )
-                    else
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: widget.onMap,
+                        child: const Text('Map'),
+                      ),
+                    ),
+                    if (_passed) ...[
+                      const SizedBox(width: 12),
                       Expanded(
                         child: FilledButton(
                           style: FilledButton.styleFrom(
@@ -183,6 +182,7 @@ class _MontagePlayerState extends State<MontagePlayer>
                           child: const Text('Next'),
                         ),
                       ),
+                    ],
                   ],
                 ),
               ],

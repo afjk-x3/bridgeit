@@ -30,8 +30,8 @@ class Level2Resume {
   final List<Map<String, dynamic>> stats;
 }
 
-/// The Level 3 place a student is held to once its montage has played
-/// through. [draft] is an entry typed in an older version, kept as saved.
+/// The last Level 3 place whose montage played through, so a returning
+/// student picks up there. They may still choose another. [draft] is an entry typed in an older version, kept as saved.
 class Level3Resume {
   const Level3Resume({required this.placeId, this.draft = ''});
 

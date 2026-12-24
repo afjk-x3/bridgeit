@@ -9,6 +9,7 @@ import 'package:bridgeit/progress/progress_store.dart';
 import 'package:bridgeit/progress/results_store.dart';
 import 'package:bridgeit/screens/level3_screen.dart';
 import 'package:bridgeit/screens/start_screen.dart';
+import 'package:bridgeit/widgets/montage_player.dart';
 import 'package:bridgeit/widgets/send_answers_button.dart';
 import 'package:bridgeit/widgets/unlock_code_form.dart';
 
@@ -83,6 +84,26 @@ Future<void> _montageToCode(WidgetTester tester) async {
   await tester.pumpAndSettle();
   await _tap(tester, 'Next');
   await _tap(tester, 'Next');
+}
+
+String? _savedPlace(WidgetTester tester) => tester
+    .element(find.byType(Level3Screen))
+    .read<ResultsStore>()
+    .level3Resume
+    ?.placeId;
+
+/// Opens Level 3 as a student who has watched Saud Beach but has no code yet.
+Future<void> _reopenAtSaud(WidgetTester tester) async {
+  await pumpApp(
+    tester,
+    prefs: {
+      'unlocked_levels': ['3'],
+      'level3_resume_v1': '{"placeId":"saud","draft":""}',
+    },
+  );
+  await openMenu(tester);
+  await tester.tap(find.text('Travelogue'));
+  await tester.pumpAndSettle();
 }
 
 void main() {
@@ -329,23 +350,64 @@ void main() {
     expect(find.text('YOUR ENTRY NEEDS'), findsOneWidget);
   });
 
-  testWidgets('after one pass the place is held: no Map, only Next', (
+  testWidgets('after one pass the place is saved, and Map stays beside Next', (
     tester,
   ) async {
     await _reachMontage(tester);
-    expect(find.text('Map'), findsOneWidget);
+    expect(find.text('Next'), findsNothing);
 
     await _pumpPass(tester);
-    expect(find.text('Map'), findsNothing);
     expect(find.text('Next'), findsOneWidget);
+    expect(_savedPlace(tester), 'saud');
+
+    await tester.tap(find.text('Map'));
+    await tester.pumpAndSettle();
+    expect(find.text("LET'S EXPLORE TOGETHER!"), findsOneWidget);
+  });
+
+  testWidgets('a returning student can choose another place and finish it', (
+    tester,
+  ) async {
+    await _reopenAtSaud(tester);
+    expect(find.text('Saud Beach, Pagudpud'), findsOneWidget);
+
+    await _tap(tester, 'Choose another place');
+    await _driveTo(tester, 'bangui');
+    // Not watched in full yet, so the earlier place is still the saved one.
+    expect(_savedPlace(tester), 'saud');
+    await _montageToCode(tester);
+    expect(_savedPlace(tester), 'bangui');
+
+    await tester.enterText(find.byType(TextField), 'FINISH3');
+    await _tap(tester, 'Submit');
     expect(
-      tester
-          .element(find.byType(Level3Screen))
-          .read<ResultsStore>()
-          .level3Resume
-          ?.placeId,
-      'saud',
+      tester.element(find.byType(Level3Screen)).read<ResultsStore>().level3Done,
+      {'bangui'},
     );
+  });
+
+  testWidgets('Watch again offers Next at once and returns to instructions', (
+    tester,
+  ) async {
+    await _reopenAtSaud(tester);
+    expect(
+      tester.getCenter(find.text('Watch again')).dx,
+      lessThan(tester.getCenter(find.text('Next')).dx),
+    );
+
+    await tester.tap(find.text('Watch again'));
+    await tester.pump();
+    expect(find.byType(MontagePlayer), findsOneWidget);
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('YOUR ENTRY NEEDS'), findsOneWidget);
+    expect(_savedPlace(tester), 'saud');
+
+    await tester.tap(find.text('Watch again'));
+    await tester.pump();
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    expect(find.text('YOUR ENTRY NEEDS'), findsOneWidget);
   });
 
   testWidgets('a held place with an old draft reopens at its instructions', (
@@ -459,6 +521,29 @@ void main() {
     await tester.enterText(find.byType(TextField), 'FINISH3');
     await _tap(tester, 'Submit');
     expect(find.textContaining('Congratulations'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the instructions and replay fit a small phone with large text', (
+    tester,
+  ) async {
+    await (FontLoader(
+      'Nunito',
+    )..addFont(rootBundle.load('assets/fonts/Nunito-Variable.ttf'))).load();
+    await _reopenAtSaud(tester);
+    tester.view.physicalSize = const Size(320, 640);
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpAndSettle();
+    expect(find.text('Watch again').hitTestable(), findsOneWidget);
+    expect(find.text('Next').hitTestable(), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    // SHOT
+
+    await tester.tap(find.text('Watch again'));
+    await tester.pump();
+    expect(find.text('Map').hitTestable(), findsOneWidget);
+    expect(find.text('Next').hitTestable(), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

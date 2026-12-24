@@ -232,7 +232,7 @@ Wrap reads in try/catch and treat bad JSON as empty, so a corrupt value can't br
 | Level menu | Canva pages 3/9/18: three cards, tick when completed, code box |
 | Level 1 | Driver's-seat background; song card with play counter; sing-along card synced to `startMs`; MatchIt intro (Yes / listen again); MatchIt board with drag targets and tap-select; Submit |
 | Level 2 | Story card → per bridge: `BridgeScene` with the two clauses, `PieceTray` (wrong pieces fade), Cross the bridge, hint/explanation card, collapse animation on the 3rd wrong try; then a writing panel (single text field, check result message, spelling underline); Quick Facts popover from tapping the conjunction; foundations stack under the deck; car crosses; resume support |
-| Level 3 | Toll gate scene; map with 5 pins (tap → car moves to the pin); montage: 5 images, ~4 s each, Ken Burns zoom + crossfade, caption bar, music via `just_audio`, Skip after the first pass; instructions notebook; code form for the teacher's code; ending |
+| Level 3 | Toll gate scene; map with 5 pins (tap → car moves to the pin); montage: 5 images, ~4 s each, Ken Burns zoom + crossfade, caption bar, music via `just_audio`, Map always shown, Next beside it after the first pass; instructions with the chosen place, Choose another place, Watch again and Next; code form for the teacher's code; ending |
 | Journey sheet | Levels done + car position along a simple path |
 
 Text from the screens gets the typo fixes in client PRD Section 9.
