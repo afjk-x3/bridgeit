@@ -6,7 +6,7 @@ Context for picking up this work in a new session. Read the latest session below
 
 ### Start here next session
 
-**State:** all eight items of the client's review are done. `v2` is pushed. The newest public build is [v0.2.1-test.4](https://github.com/afjk-x3/bridgeit/releases/tag/v0.2.1-test.4) (version `0.2.1+3`), which holds all of this work. Its APK was replaced on 24 December with a build of `a29ec1d` (long titles shown in full, Credits introduction corrected); the tag still points at `451868d`. Codes: `BRIDGE2`, `BRIDGE3` and `FINISH3` are all final (owner, 23 December).
+**State:** all eight items of the client's review are done. `v2` is pushed. The newest public build is [v0.2.2-test.5](https://github.com/afjk-x3/bridgeit/releases/tag/v0.2.2-test.5) (version `0.2.2+4`, 24 December), built from `379ca7e`, which the tag points at. It adds the free choice of Level 3 place to everything in test build 4. Codes: `BRIDGE2`, `BRIDGE3` and `FINISH3` are all final (owner, 23 December).
 
 **Background music: keep `background.mp3`.** The client needs the instrumental of the FANBOYS song (owner, 23 December), so do not replace it with another tune. The owner had heard lyrics in it. The measurements of 23 December found no singing, so the track has not been changed:
 - Demucs (`htdemucs`) on the whole file: no half-second has a vocal part louder than 20 dB below the music.
@@ -19,12 +19,12 @@ The likely cause, not confirmed, is that the track is the theme song's own backi
 
 **Next steps, in order**
 1. Listen on a real phone, using the list below. It needs a person; the emulator proved playback and volume only. The levels are constants: `_musicVolume` and `_loweredVolume` in `lib/audio/background_music.dart`.
-2. Send the client the link to test build 4. For the next build, raise the version in `pubspec.yaml` together with `appVersion` in `lib/report/answer_report.dart`.
+2. Send the client the link to test build 5. For the next build, raise the version in `pubspec.yaml` together with `appVersion` in `lib/report/answer_report.dart`.
 3. When the owner sends the two uploaders' full names, put them in `assets/content/credits.txt` and `docs/MEDIA-CREDITS.md`.
 
 **Improvements done after the review (23 December):** Level 1 opens at the MatchIt question once the song has been heard three times, and the intro car waits at the stop reached (owner request); the Level 3 ending signs fit at 320 px with 1.3x text; the "unlocked" message closes when a level opens; Credits has the sound button; the voice stops at the tap (`VoiceStopper` in `lib/audio/voice.dart`); `docs/DEV-PRD.md` and `docs/MEDIA-CREDITS.md` are up to date. The owner did not pick the clip 23 repeat, so it stays.
 
-**Level 3 place lock removed (24 December, client feedback, tried by the owner on the emulator, not in a released build yet):** a watched montage no longer ties the student to that place. Map stays beside Next, and the instructions name the place and offer Choose another place and Watch again. Level 3 still reopens at the instructions for the last place watched in full (`level3_resume_v1`, format unchanged). This supersedes the "place held" notes in the older sessions below.
+**Level 3 place lock removed (24 December, client feedback, tried by the owner on the emulator, released in test build 5):** a watched montage no longer ties the student to that place. Map stays beside Next, and the instructions name the place and offer Choose another place and Watch again. Level 3 still reopens at the instructions for the last place watched in full (`level3_resume_v1`, format unchanged). This supersedes the "place held" notes in the older sessions below.
 
 **Confirmed by the owner (23 December):** the nine beach photos show Fort Ilocandia. The lyric timing, our hints and examples, and the redrawn logo are approved. Each photo was taken by the person who uploaded it to the shared Drive folder, on their own device.
 
