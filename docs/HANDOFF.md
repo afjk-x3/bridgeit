@@ -6,7 +6,7 @@ Context for picking up this work in a new session. Read the latest session below
 
 ### Start here next session
 
-**State:** all eight items of the client's review are done. `v2` is pushed. The newest public build is [v0.2.2-test.5](https://github.com/afjk-x3/bridgeit/releases/tag/v0.2.2-test.5) (version `0.2.2+4`, 24 December), built from `379ca7e`, which the tag points at. It adds the free choice of Level 3 place to everything in test build 4. Codes: `BRIDGE2`, `BRIDGE3` and `FINISH3` are all final (owner, 23 December).
+**State:** all eight items of the client's review are done. `v2` is pushed. The newest public build is [v0.2.3-test.6](https://github.com/afjk-x3/bridgeit/releases/tag/v0.2.3-test.6) (version `0.2.3+5`, 25 December), built from `d66a3a1`, which the tag points at. It adds the contributor names and a shorter introduction in Credits to everything in test build 5. Codes: `BRIDGE2`, `BRIDGE3` and `FINISH3` are all final (owner, 23 December).
 
 **Background music: keep `background.mp3`.** The client needs the instrumental of the FANBOYS song (owner, 23 December), so do not replace it with another tune. The owner had heard lyrics in it. The measurements of 23 December found no singing, so the track has not been changed:
 - Demucs (`htdemucs`) on the whole file: no half-second has a vocal part louder than 20 dB below the music.
@@ -19,7 +19,7 @@ The likely cause, not confirmed, is that the track is the theme song's own backi
 
 **Next steps, in order**
 1. Listen on a real phone, using the list below. It needs a person; the emulator proved playback and volume only. The levels are constants: `_musicVolume` and `_loweredVolume` in `lib/audio/background_music.dart`.
-2. Send the client the link to test build 5. For the next build, raise the version in `pubspec.yaml` together with `appVersion` in `lib/report/answer_report.dart`.
+2. Send the client the link to test build 6. For the next build, raise the version in `pubspec.yaml` together with `appVersion` in `lib/report/answer_report.dart`.
 
 **Improvements done after the review (23 December):** Level 1 opens at the MatchIt question once the song has been heard three times, and the intro car waits at the stop reached (owner request); the Level 3 ending signs fit at 320 px with 1.3x text; the "unlocked" message closes when a level opens; Credits has the sound button; the voice stops at the tap (`VoiceStopper` in `lib/audio/voice.dart`); `docs/DEV-PRD.md` and `docs/MEDIA-CREDITS.md` are up to date. The owner did not pick the clip 23 repeat, so it stays.
 
@@ -27,7 +27,7 @@ The likely cause, not confirmed, is that the track is the theme song's own backi
 
 **Confirmed by the owner (23 December):** the nine beach photos show Fort Ilocandia. The lyric timing, our hints and examples, and the redrawn logo are approved. Each photo was taken by the person who uploaded it to the shared Drive folder, on their own device.
 
-**Credits names added (25 December, not in test build 5):** the photos are by Allyza Mae Agustin and Aiza Jhoana Colobong, and the voice is Michelle Tapia. The in-app Credits name them in one line each instead of one row per photo.
+**Credits names added (25 December, released in test build 6):** the photos are by Allyza Mae Agustin and Aiza Jhoana Colobong, and the voice is Michelle Tapia. The in-app Credits name them in one line each instead of one row per photo.
 
 **Still open:** distribution permission for the photos, song and recordings.
 
