@@ -47,7 +47,9 @@ class _LevelDonePanelState extends State<LevelDonePanel> {
         ),
         const SizedBox(height: 4),
         Text(
-          'Level ${widget.level} done! Ask your teacher for the code.',
+          play == null
+              ? 'Level ${widget.level} done! Ask your teacher for the code.'
+              : 'Level ${widget.level} done!',
           textAlign: TextAlign.center,
           style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
         ),

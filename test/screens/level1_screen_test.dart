@@ -326,6 +326,8 @@ void main() {
     await tester.enterText(find.byType(TextField), 'BRIDGE2');
     await tester.tap(find.text('Unlock'));
     await tester.pumpAndSettle();
+    expect(find.text('Level 1 done!'), findsOneWidget);
+    expect(find.text(_done), findsNothing);
     await tester.tap(find.text('Play level 2'));
     await tester.pumpAndSettle();
 
