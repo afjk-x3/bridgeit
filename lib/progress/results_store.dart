@@ -26,7 +26,7 @@ class Level2Resume {
   final String? bridgeId;
   final List<List<String>> written;
 
-  /// Each bridge's numbers for the report, one map per bridge so far.
+  /// Each bridge's numbers, one map per bridge so far.
   final List<Map<String, dynamic>> stats;
 }
 
@@ -39,8 +39,8 @@ class Level3Resume {
   final String draft;
 }
 
-/// Owns what the student enters: their profile, shown on the answer report,
-/// and their place in Levels 2 and 3.
+/// Owns what the student enters: their profile and
+/// their place in Levels 2 and 3.
 class ResultsStore extends ChangeNotifier {
   ResultsStore(this._prefs) : _profile = _readProfile(_prefs);
 
@@ -158,7 +158,7 @@ class ResultsStore extends ChangeNotifier {
 
   Future<void> clearLevel1Plays() => _prefs.remove(_level1PlaysKey);
 
-  /// Finished levels' results for the report, keyed by level number. A
+  /// Finished levels' results, keyed by level number. A
   /// corrupt value reads as no results.
   Map<String, dynamic> get results {
     final raw = _prefs.getString(_resultsKey);

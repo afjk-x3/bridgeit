@@ -13,7 +13,7 @@ BridgeIt is a game for Android phones. It teaches students the seven coordinatin
 
 A girl character is going on a road trip and needs the student's help to reach her destination. Along the way, the student learns the conjunctions through a song, repairs broken bridges by joining two clauses with the right conjunction, strengthens the bridges with sentences of their own, and finally writes a travelogue on paper about a place in Ilocos Norte.
 
-The game is used in class as part of a study led by teacher-researchers. The teacher gives a code that opens each next level and a last code that finishes Level 3, and the students send their answers to the teacher for the study.
+The game is used in class as part of a study led by teacher-researchers. The teacher gives a code that opens each next level and a last code that finishes Level 3.
 
 # 2. What students will learn
 
@@ -35,7 +35,7 @@ After playing all three levels, the student should be able to:
 | Who | What they need |
 |------|----------------|
 | Students | A simple, encouraging game with clear feedback and a chance to try again. Grade level: **To confirm** |
-| Teacher-researchers | Control over when students move to the next level, using codes. A report of each student's answers and results for the study (Section 7). |
+| Teacher-researchers | Control over when students move to the next level, using codes. |
 
 # 4. Where it runs
 
@@ -48,14 +48,14 @@ After playing all three levels, the student should be able to:
 # 5. How the game flows
 
 1. **Start screen.** The BridgeIt logo and a play button.
-2. **Welcome.** The character greets the student ("Hi, Bridge Builder!") and explains the journey. The student types their name and section once; these appear on their answer report.
+2. **Welcome.** The character greets the student ("Hi, Bridge Builder!") and explains the journey. The student types their name and section once.
 3. **Level menu.** Shows the three levels. Levels 2 and 3 stay locked until the student enters the teacher's code in the menu. Completed levels show a tick.
 4. **Levels 1 to 3**, described in Section 6.
 5. **Finish.** After Level 3, the character thanks the student and the journey ends.
 
 A small map icon at the top of each level screen shows the journey so far: the levels done and where the car is.
 
-A finished level can be played again for practice. **Our proposal:** the answer report keeps the student's first completed attempt, so replays do not change the research data.
+A finished level can be played again for practice. **Our proposal:** the app keeps the student's first completed attempt, so replays do not change the research data.
 
 # 6. The three levels
 
@@ -137,23 +137,7 @@ The travelogue is written on paper, so the app does not check it. The teacher do
 
 **Spelling warning.** Misspelled words are underlined so the student can fix them. They do not block the student.
 
-**What the app does not check.** Grammar beyond the rules above, meaning and word choice. For example, "She go to school, for she want to learn." passes the checks. The teacher reviews these in the answer report.
-
-## Answer report for the teacher and researchers
-
-When Level 2 is finished, the student taps **Send my answers**. Levels 1 and 3 do not show this button. The app creates a **PDF report** and opens the phone's share menu, so the student can send it to the teacher by Messenger, email, Google Drive, Bluetooth or Nearby Share. The app itself stays offline.
-
-The report includes everything the student has done so far. Level 3 results are included only if the student finishes Level 2 again after Level 3:
-
-| Part | Contents |
-|----|----------------|
-| Student | Name, section, date and the app version |
-| Level 1 | MatchIt result: number of Submit attempts, and which pairs were wrong on each attempt. Number of song plays. Time spent |
-| Level 2 | For each of the 7 bridges: wrong tries, how many times the bridge collapsed, time spent, and each written sentence with the number of attempts it took and any spelling warnings |
-| Level 3 | The place chosen and time spent. Entries typed in an older version of the app are still included |
-| Totals | Time spent on each level and in total |
-
-Time spent counts only while the level is open on screen; it pauses when the student leaves the app.
+**What the app does not check.** Grammar beyond the rules above, meaning and word choice. For example, "She go to school, for she want to learn." passes the checks.
 
 ## Checklist
 
@@ -164,7 +148,6 @@ Time spent counts only while the level is open on screen; it pauses when the stu
 - Level 3: toll gate, map, montage with captions and music, writing instructions, and the teacher's code that finishes the level.
 - Background music on every screen, and the character's recorded voice for her speech bubbles.
 - Map icon showing the journey so far.
-- Send my answers (Level 2): PDF report shared through the phone's share menu.
 - Sound on and off.
 - Let the team change sentences, hints, similar words, captions, limits and codes without changing the app's code.
 
@@ -230,7 +213,7 @@ Right and wrong answers are also shown with icons, words and movement, not only 
 
 - Level 2: slower crossing with a cheerful sound, and Quick Facts words shown with their punctuation.
 - Level 3: the travelogue is written on paper, and the teacher's code finishes the level. The map has five places.
-- Send my answers appears only after Level 2.
+- Send my answers and its PDF report are removed (25 December 2026). The app no longer sends answers to the teacher.
 - New: background music on every screen and the character's recorded voice.
 
 **From Version 2.0:**

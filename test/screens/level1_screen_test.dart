@@ -7,7 +7,6 @@ import 'package:provider/provider.dart';
 import 'package:bridgeit/content/models.dart';
 import 'package:bridgeit/progress/results_store.dart';
 import 'package:bridgeit/screens/level1_screen.dart';
-import 'package:bridgeit/widgets/send_answers_button.dart';
 import 'package:bridgeit/widgets/song_player.dart';
 
 import '../support/pump_app.dart';
@@ -343,7 +342,7 @@ void main() {
     await _tapText(tester, 'Submit');
 
     expect(find.text(_done), findsOneWidget);
-    expect(find.byType(SendAnswersButton), findsNothing);
+    expect(find.text('Send my answers'), findsNothing);
     final result =
         tester
                 .element(find.byType(Level1Screen))

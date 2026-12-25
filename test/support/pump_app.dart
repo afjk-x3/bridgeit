@@ -11,23 +11,8 @@ import 'package:bridgeit/content/lexicon.dart';
 import 'package:bridgeit/progress/progress_store.dart';
 import 'package:bridgeit/progress/results_store.dart';
 import 'package:bridgeit/progress/sound_settings.dart';
-import 'package:bridgeit/report/answer_sender.dart';
 
 import 'fake_player.dart';
-
-/// Records what would go to the share sheet, without touching the platform.
-class FakeSender extends AnswerSender {
-  FakeSender({this.fails = false});
-
-  final bool fails;
-  Map<String, dynamic>? sent;
-
-  @override
-  Future<void> send(ResultsStore store) async {
-    if (fails) throw Exception('no share sheet');
-    sent = store.results;
-  }
-}
 
 const _profile = {'profile_v1': '{"name":"Ana","section":"A"}'};
 
@@ -38,7 +23,6 @@ Future<void> pumpApp(
   Map<String, Object> prefs = const {},
   bool newStudent = false,
   bool silentSong = false,
-  AnswerSender sender = const AnswerSender(),
   AudioPlayer Function() newPlayer = FakePlayer.new,
 }) async {
   tester.view.physicalSize = const Size(411, 891);
@@ -77,7 +61,6 @@ Future<void> pumpApp(
       results: results,
       sound: sound,
       writing: writing,
-      sender: sender,
       newPlayer: newPlayer,
     ),
   );

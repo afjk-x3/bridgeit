@@ -19,7 +19,7 @@ The likely cause, not confirmed, is that the track is the theme song's own backi
 
 **Next steps, in order**
 1. Listen on a real phone, using the list below. It needs a person; the emulator proved playback and volume only. The levels are constants: `_musicVolume` and `_loweredVolume` in `lib/audio/background_music.dart`.
-2. Send the client the link to test build 6. For the next build, raise the version in `pubspec.yaml` together with `appVersion` in `lib/report/answer_report.dart`.
+2. Send the client the link to test build 6. For the next build, raise the version in `pubspec.yaml`.
 
 **Improvements done after the review (23 December):** Level 1 opens at the MatchIt question once the song has been heard three times, and the intro car waits at the stop reached (owner request); the Level 3 ending signs fit at 320 px with 1.3x text; the "unlocked" message closes when a level opens; Credits has the sound button; the voice stops at the tap (`VoiceStopper` in `lib/audio/voice.dart`); `docs/DEV-PRD.md` and `docs/MEDIA-CREDITS.md` are up to date. The owner did not pick the clip 23 repeat, so it stays.
 
@@ -28,6 +28,8 @@ The likely cause, not confirmed, is that the track is the theme song's own backi
 **Confirmed by the owner (23 December):** the nine beach photos show Fort Ilocandia. The lyric timing, our hints and examples, and the redrawn logo are approved. Each photo was taken by the person who uploaded it to the shared Drive folder, on their own device.
 
 **Credits names added (25 December, released in test build 6):** the photos are by Allyza Mae Agustin and Aiza Jhoana Colobong, and the voice is Michelle Tapia. The in-app Credits name them in one line each instead of one row per photo.
+
+**Send my answers removed (25 December, owner, not in test build 6):** the Level 2 button, the PDF report, the welcome line "Your teacher sees these with your answers." and the packages `pdf`, `share_plus` and `path_provider` are gone. Results are still saved on the phone (`results_v1`), but nothing shows or sends them. This supersedes the notes on the report and `appVersion` in the older sessions below.
 
 **Still open:** distribution permission for the photos, song and recordings.
 

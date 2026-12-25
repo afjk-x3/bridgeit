@@ -98,7 +98,7 @@ class _Level2ScreenState extends State<Level2Screen> {
   late final List<String> _order;
   final _written = <String, List<String>>{};
   late final Map<String, Bridge> _byConjunction;
-  // Each bridge's numbers for the report.
+  // Each bridge's numbers, saved with the results.
   final _stats = <String, Map<String, dynamic>>{};
   final _clock = LevelClock();
   // This bridge's time from before the clock started.

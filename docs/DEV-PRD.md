@@ -30,7 +30,7 @@ Sources: client PRD v2.0, the design review doc with the client's red answers, a
 | `Level3Screen`, `SynonymRound` | **Replace** with the Travelogue flow. Delete `SynonymRound` and its tests |
 | `BridgeScene`, `PieceTray`, `ConjunctionPiece`, `BridgeGap`, `HintCard` | Reuse; restyle to the Canva art; `BridgeScene` gains foundation layers under the deck |
 | `StrengthBar` | Drop unless a screen needs it |
-| `LevelDonePanel` | Rework into the end-of-level panel with **Send my answers** |
+| `LevelDonePanel` | Rework into the end-of-level panel |
 | `ContentRepository`, `models.dart` | Rewrite for the v2 schema (Section 4) with the same `ContentException` path messages |
 
 ## 3. Navigation
@@ -208,20 +208,15 @@ Stopwatch per level and per bridge, paused by an `AppLifecycleListener` on `paus
 
 Wrap reads in try/catch and treat bad JSON as empty, so a corrupt value can't brick the app. A `ResultsStore` (ChangeNotifier) beside `ProgressStore` owns `profile_v1`, `results_v1` and `level2_resume_v1`.
 
-## 7. Answer report (PDF)
+## 7. Answer report (removed)
 
-- **Trigger:** **Send my answers** on each end-of-level panel and on the ending screen. Builds the report from `results_v1` (all levels done so far) and opens the system share sheet.
-- **Build:** `pdf` package with the built-in Helvetica, because it can't use the variable Nunito. It covers Latin-1, so characters outside it print as `?`; *ñ* is fine, Baybayin or emoji are not.
-- **File:** written to the temp dir (`path_provider`), shared with `share_plus` as `BridgeIt_<section>_<name>_<yyyy-mm-dd>.pdf`, with names sanitised to `[A-Za-z0-9_-]`.
-- **Contents:**
+The **Send my answers** button and its PDF report were removed on 25 December 2026 (owner). `results_v1` still records these fields on the phone:
 
-| Section | Fields |
+| Level | Fields |
 |---|---|
-| Header | name, section, date/time, app version (a build-time constant) |
 | Level 1 | song plays, MatchIt attempts with the wrong pairs per attempt, active time |
 | Level 2 | per bridge: conjunction, wrong tries, collapses, active time, each written sentence (final text, attempts, spelling warnings, unsure flag) |
 | Level 3 | place, active time. The answers are on paper |
-| Totals | active time per level and overall |
 
 ## 8. Screens
 
@@ -239,13 +234,7 @@ Text from the screens gets the typo fixes in client PRD Section 9.
 
 ## 9. Dependencies to add
 
-| Package | Why |
-|---|---|
-| `pdf` | Build the answer report offline |
-| `share_plus` | Open the Android share sheet (Messenger, email, Drive, Bluetooth, Nearby Share) |
-| `path_provider` | Temp file for the PDF before sharing |
-
-Pin exact versions that support Dart 3.13 and add them in one commit with a note in `PROJECT_NOTES.md`.
+None. `pdf`, `share_plus` and `path_provider` were removed with the answer report.
 
 ## 10. Assets
 
@@ -285,10 +274,9 @@ The client owes only the 7 sentence pairs, the song and its timings; the art is 
   - drag and tap in MatchIt
   - fade and collapse in Level 2
   - right, wrong and double-submitted teacher's code in Level 3
-  - Send my answers builds a PDF (share mocked)
 - **Remove:** the `BlanksRound`/`SynonymRound` tests and the old Level 1/3 screen tests.
 - **CI:** unchanged (`flutter analyze`, `flutter test`).
-- **Manual on a real phone:** 360×640, text scale 1.3×, keyboard over the writing field, back gesture mid-drag, app backgrounded during the song and the montage (timer pauses), and the share sheet to Messenger and Bluetooth.
+- **Manual on a real phone:** 360×640, text scale 1.3×, keyboard over the writing field, back gesture mid-drag, app backgrounded during the song and the montage (timer pauses).
 
 ## 13. Build order and estimate (working days)
 
@@ -301,7 +289,7 @@ The client owes only the 7 sentence pairs, the song and its timings; the art is 
 | 5 | `SpellChecker` + word list | 1–2 | Done |
 | 6 | Level 2: 7-bridge flow, collapse, writing steps, Quick Facts, foundations, resume | 4–5 | Done, needs art |
 | 7 | Level 3: toll gate, map, montage player, instructions, teacher's code, ending | 4–5 | Done |
-| 8 | `ActiveTimer`, `ResultsStore` results, PDF report, share | 3 | Done |
+| 8 | `ActiveTimer`, `ResultsStore` results (the PDF report was later removed) | 3 | Done |
 | 9 | Art: character poses, scenes, car, bridge parts, map, 23 client photos in 25 slots, app icon | 4–6 | Done |
 | 10 | Swap in client song, timings, sentences | 1 | |
 | 11 | Real-phone testing, fixes, one client review round | 3–4 | |

@@ -213,11 +213,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               ),
             ),
           ),
-          const SizedBox(height: 8),
-          const Text(
-            'Your teacher sees these with your answers.',
-            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-          ),
         ],
       ),
     );

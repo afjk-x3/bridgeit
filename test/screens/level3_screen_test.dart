@@ -10,7 +10,6 @@ import 'package:bridgeit/progress/results_store.dart';
 import 'package:bridgeit/screens/level3_screen.dart';
 import 'package:bridgeit/screens/start_screen.dart';
 import 'package:bridgeit/widgets/montage_player.dart';
-import 'package:bridgeit/widgets/send_answers_button.dart';
 import 'package:bridgeit/widgets/unlock_code_form.dart';
 
 import '../support/pump_app.dart';
@@ -227,7 +226,7 @@ void main() {
       'place': 'Saud Beach, Pagudpud',
       'activeMs': isA<int>(),
     });
-    expect(find.byType(SendAnswersButton), findsNothing);
+    expect(find.text('Send my answers'), findsNothing);
     expect(find.byTooltip('Journey'), findsNothing);
 
     await _tap(tester, 'Back to levels');
