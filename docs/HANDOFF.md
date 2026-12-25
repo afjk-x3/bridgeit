@@ -20,7 +20,6 @@ The likely cause, not confirmed, is that the track is the theme song's own backi
 **Next steps, in order**
 1. Listen on a real phone, using the list below. It needs a person; the emulator proved playback and volume only. The levels are constants: `_musicVolume` and `_loweredVolume` in `lib/audio/background_music.dart`.
 2. Send the client the link to test build 5. For the next build, raise the version in `pubspec.yaml` together with `appVersion` in `lib/report/answer_report.dart`.
-3. When the owner sends the two uploaders' full names, put them in `assets/content/credits.txt` and `docs/MEDIA-CREDITS.md`.
 
 **Improvements done after the review (23 December):** Level 1 opens at the MatchIt question once the song has been heard three times, and the intro car waits at the stop reached (owner request); the Level 3 ending signs fit at 320 px with 1.3x text; the "unlocked" message closes when a level opens; Credits has the sound button; the voice stops at the tap (`VoiceStopper` in `lib/audio/voice.dart`); `docs/DEV-PRD.md` and `docs/MEDIA-CREDITS.md` are up to date. The owner did not pick the clip 23 repeat, so it stays.
 
@@ -28,7 +27,9 @@ The likely cause, not confirmed, is that the track is the theme song's own backi
 
 **Confirmed by the owner (23 December):** the nine beach photos show Fort Ilocandia. The lyric timing, our hints and examples, and the redrawn logo are approved. Each photo was taken by the person who uploaded it to the shared Drive folder, on their own device.
 
-**Still open:** the full names to print for the two uploaders (Drive shows only account names; one account uploaded Paoay photo 3, the other uploaded the remaining 22), so both credits files still say the photographer is to be confirmed; distribution permission for the photos, song and recordings.
+**Credits names added (25 December, not in test build 5):** the photos are by Allyza Mae Agustin and Aiza Jhoana Colobong, and the voice is Michelle Tapia. The in-app Credits name them in one line each instead of one row per photo.
+
+**Still open:** distribution permission for the photos, song and recordings.
 
 **Working tree:** `test/progress/sound_settings_test.dart` may show as modified. It is a line-ending difference only; leave it out of commits.
 

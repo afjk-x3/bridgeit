@@ -9,7 +9,7 @@ import 'package:bridgeit/theme/app_theme.dart';
 import 'support/pump_app.dart';
 
 void main() {
-  testWidgets('credits name the photo and word list sources', (tester) async {
+  testWidgets('credits name the photo, voice, music and word list sources', (tester) async {
     await pumpApp(tester);
 
     await tester.tap(find.text('Credits'));
@@ -18,6 +18,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(find.textContaining('Allyza Mae Agustin'), findsOneWidget);
+    expect(find.textContaining('Aiza Jhoana Colobong'), findsOneWidget);
+    expect(find.textContaining('Michelle Tapia'), findsOneWidget);
     expect(find.textContaining('Kevin MacLeod'), findsOneWidget);
     expect(find.textContaining('WordNet'), findsOneWidget);
 

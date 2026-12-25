@@ -256,7 +256,7 @@ Pin exact versions that support Dart 3.13 and add them in one commit with a note
 | Lyric pictures | `assets/images/lyrics/<word>.svg` | Done: one per FANBOYS line, set in `level1.lyrics` |
 | App icon | `android/app/src/main/res/mipmap-*` | We make a simplified icon-only logo; hangers get too dense at small sizes |
 | Scenes, car, bridge parts | `assets/images/scenes/…` | We make them, SVG, in the same outline style |
-| Montage pictures (23 files, 25 slots) | `assets/images/places/<id>/1..5.jpg` (Paoay `1..3.jpg`) | Done: client photos for Saud, Bangui, Laoag Sinking Bell Tower, Fort Ilocandia and Paoay. The uploaders took them; their full names and the distribution permission are pending; see `docs/MEDIA-CREDITS.md` and the in-app Credits |
+| Montage pictures (23 files, 25 slots) | `assets/images/places/<id>/1..5.jpg` (Paoay `1..3.jpg`) | Done: client photos for Saud, Bangui, Laoag Sinking Bell Tower, Fort Ilocandia and Paoay. The uploaders, Allyza Mae Agustin and Aiza Jhoana Colobong, took them; the distribution permission is pending; see `docs/MEDIA-CREDITS.md` and the in-app Credits |
 | Map | `assets/images/map.svg` | We make it. `level3` pins are placeholders until then |
 | Theme song | `assets/audio/theme_song.mp3` | Client, expected 7 November, with line timings |
 | Background music | `assets/audio/background.mp3` | Done: supplied by the client |
