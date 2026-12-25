@@ -31,7 +31,9 @@ The likely cause, not confirmed, is that the track is the theme song's own backi
 
 **Send my answers removed (25 December, owner, released in test build 7):** the Level 2 button, the PDF report, the welcome line "Your teacher sees these with your answers." and the packages `pdf`, `share_plus` and `path_provider` are gone. Results are still saved on the phone (`results_v1`), but nothing shows or sends them. This supersedes the notes on the report and `appVersion` in the older sessions below.
 
-**Still open:** distribution permission for the photos, song and recordings.
+**Confirmed by the owner (25 December 2026):** they and the client checked the sound on a real phone, Levels 1 and 3, and the permission to share the photos, song and recordings.
+
+**Test progress cleared (25 December 2026, owner):** the first start of 1.0.0 clears everything a test build saved, once (`_clearTestProgress` in `lib/main.dart`). It then writes `released_v1`; never remove or rename that key, or an update would erase students' progress.
 
 **Working tree:** `test/progress/sound_settings_test.dart` may show as modified. It is a line-ending difference only; leave it out of commits.
 

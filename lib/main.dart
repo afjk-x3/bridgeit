@@ -13,6 +13,16 @@ import 'progress/sound_settings.dart';
 import 'screens/content_error_screen.dart';
 import 'theme/app_theme.dart';
 
+/// Test builds never wrote this key, so the first start of 1.0.0 or later
+/// clears their progress once. Later updates keep it.
+const _releasedKey = 'released_v1';
+
+Future<void> _clearTestProgress(SharedPreferences prefs) async {
+  if (prefs.containsKey(_releasedKey)) return;
+  await prefs.clear();
+  await prefs.setBool(_releasedKey, true);
+}
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
@@ -25,6 +35,7 @@ Future<void> main() async {
   }
   try {
     final prefs = await SharedPreferences.getInstance();
+    await _clearTestProgress(prefs);
     final content = await loadGameContent(rootBundle);
     runApp(
       BridgeItApp(

@@ -11,8 +11,12 @@ void main() {
 
   /// Starts the real app, with [temp] or an error as the phone's temporary
   /// folder.
-  Future<void> start(WidgetTester tester, {bool noFolder = false}) async {
-    SharedPreferences.setMockInitialValues({});
+  Future<void> start(
+    WidgetTester tester, {
+    bool noFolder = false,
+    Map<String, Object> prefs = const {},
+  }) async {
+    SharedPreferences.setMockInitialValues(prefs);
     // The bridge on the start screen loops.
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
@@ -43,6 +47,33 @@ void main() {
     expect(stale.existsSync(), isFalse);
     expect(other.existsSync(), isTrue);
     expect(find.byTooltip('Play'), findsOneWidget);
+  });
+
+  testWidgets('progress from a test build is cleared once', (tester) async {
+    await start(
+      tester,
+      prefs: {
+        'unlocked_levels': ['2', '3'],
+        'completed_levels': ['1', '2'],
+        'profile_v1': '{"name":"Ana","section":"A"}',
+        'sound_on_v1': false,
+      },
+    );
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getKeys(), {'released_v1'});
+    expect(find.byTooltip('Play'), findsOneWidget);
+  });
+
+  testWidgets('progress made since the release is kept', (tester) async {
+    await start(
+      tester,
+      prefs: {
+        'released_v1': true,
+        'unlocked_levels': ['2'],
+      },
+    );
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getStringList('unlocked_levels'), ['2']);
   });
 
   testWidgets('the app starts before anything is cached', (tester) async {
